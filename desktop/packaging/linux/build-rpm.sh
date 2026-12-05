@@ -90,7 +90,7 @@ Recommends:     fuse3
 %global _build_id_links none
 
 %description
-NectarLink links your Android phone and Linux desktop over your local
+Syndic links your Android phone and Linux desktop over your local
 network with end-to-end encryption: clipboard sync, notification
 mirroring, file transfer, screen, camera and audio streaming, and texts
 and calls.
