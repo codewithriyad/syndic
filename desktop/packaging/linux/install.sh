@@ -1,7 +1,7 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# Installs NectarLink on Linux, with everything it needs, and shows each step
+# Installs Syndic on Linux, with everything it needs, and shows each step
 # as it goes:
 #
 #   curl --retry 5 --retry-delay 3 --retry-all-errors -fsSL https://github.com/codewithriyad/syndic/releases/latest/download/install.sh | sh
@@ -14,7 +14,7 @@
 # firewall, for your local network only.
 #
 # Options, after `sh -s --` when piped:
-#   --uninstall        Remove NectarLink and the system settings this added
+#   --uninstall        Remove Syndic and the system settings this added
 #   --no-extras        Install the app only
 #   --version X.Y.Z    Install that release instead of the latest
 #   --package KIND     deb, rpm or tarball, instead of the one that fits
@@ -31,7 +31,7 @@ DATA_PORT=7718
 MDNS_PORT=5353
 LOCALSEND_PORT=53317
 MIN_GLIBC="2.39"
-WEBCAM_NAME="NectarLink Webcam"
+WEBCAM_NAME="Syndic Webcam"
 VCAM_MODULES_CONF="/etc/modules-load.d/nectarlink-vcam.conf"
 VCAM_MODPROBE_CONF="/etc/modprobe.d/nectarlink-vcam.conf"
 UINPUT_RULE="/etc/udev/rules.d/70-nectarlink-uinput.rules"
@@ -64,7 +64,7 @@ good() { printf '      %s%s%s\n' "$GREEN" "$1" "$RESET"; }
 note() { printf '      %s%s%s\n' "$YELLOW" "$1" "$RESET"; }
 
 fail() {
-    printf '\n%sCould not install NectarLink:%s %s\n' "$RED" "$RESET" "$1" >&2
+    printf '\n%sCould not install Syndic:%s %s\n' "$RED" "$RESET" "$1" >&2
     [ -n "${2:-}" ] && printf '%s\n' "$2" >&2
     exit 1
 }
@@ -103,13 +103,13 @@ admin() {
 
 usage() {
     cat <<EOF
-Installs NectarLink on Linux, with everything it needs.
+Installs Syndic on Linux, with everything it needs.
 
   curl --retry 5 --retry-delay 3 --retry-all-errors -fsSL https://github.com/$REPO/releases/latest/download/install.sh | sh
   curl --retry 5 --retry-delay 3 --retry-all-errors -fsSL https://github.com/$REPO/releases/latest/download/install.sh | sh -s -- [options]
 
 Options:
-  --uninstall        Remove NectarLink and the system settings this added
+  --uninstall        Remove Syndic and the system settings this added
   --no-extras        Install the app only (no webcam, keyboard or firewall setup)
   --version X.Y.Z    Install that release instead of the latest
   --package KIND     deb, rpm or tarball, instead of the one that fits
@@ -165,7 +165,7 @@ find_admin() {
     fi
 }
 
-# The user NectarLink runs as: whoever ran this, also through sudo.
+# The user Syndic runs as: whoever ran this, also through sudo.
 find_user() {
     TARGET_USER="$(id -un)"
     TARGET_HOME="$HOME"
@@ -182,8 +182,8 @@ check_system() {
     ARCH="$(uname -m)"
     case "$ARCH" in
         x86_64|amd64) ARCH="x86_64"; DEB_ARCH="amd64" ;;
-        aarch64|arm64) fail "NectarLink for Linux is built for 64-bit Intel and AMD PCs so far, not ARM." ;;
-        *) fail "NectarLink for Linux needs a 64-bit Intel or AMD PC (this is $ARCH)." ;;
+        aarch64|arm64) fail "Syndic for Linux is built for 64-bit Intel and AMD PCs so far, not ARM." ;;
+        *) fail "Syndic for Linux needs a 64-bit Intel or AMD PC (this is $ARCH)." ;;
     esac
 
     OS_NAME="Linux"
@@ -193,8 +193,8 @@ check_system() {
     fi
 
     GLIBC="$(getconf GNU_LIBC_VERSION 2>/dev/null | awk '{print $2}')"
-    [ -n "$GLIBC" ] || fail "NectarLink needs glibc, and this system uses another C library (such as musl on Alpine)."
-    version_at_least "$GLIBC" "$MIN_GLIBC" || fail "this system is too old for NectarLink (glibc $GLIBC; it needs $MIN_GLIBC or newer)." \
+    [ -n "$GLIBC" ] || fail "Syndic needs glibc, and this system uses another C library (such as musl on Alpine)."
+    version_at_least "$GLIBC" "$MIN_GLIBC" || fail "this system is too old for Syndic (glibc $GLIBC; it needs $MIN_GLIBC or newer)." \
         "It runs on Ubuntu 24.04 or newer, Debian 13, Fedora 40 or newer, and other distributions from 2024 on."
 
     good "$OS_NAME, $ARCH, glibc $GLIBC"
@@ -212,7 +212,7 @@ check_system() {
     find_user
     if [ "$HAVE_ADMIN" -eq 0 ]; then
         if [ "$PACKAGE" != "tarball" ]; then
-            note "Neither sudo nor doas is here, so NectarLink goes into your home folder instead."
+            note "Neither sudo nor doas is here, so Syndic goes into your home folder instead."
             PACKAGE="tarball"
         fi
         if [ "$EXTRAS" -eq 1 ]; then
@@ -229,7 +229,7 @@ check_system() {
         say "Some steps need administrator rights; $SUDO may ask for your password."
         # Asked once, up front, rather than in the middle of a step. sudo
         # reads the password from the terminal, not from the piped script.
-        "$SUDO" true || fail "administrator rights are needed to install NectarLink."
+        "$SUDO" true || fail "administrator rights are needed to install Syndic."
     fi
 }
 
@@ -242,7 +242,7 @@ fetch() {
     elif has wget; then
         wget -q -O "$2" "$1"
     else
-        fail "this needs curl or wget to download NectarLink." "Install one of them and run this again."
+        fail "this needs curl or wget to download Syndic." "Install one of them and run this again."
     fi
 }
 
@@ -268,7 +268,7 @@ find_release() {
         rpm) ASSET="syndic-${VERSION}-1.${ARCH}.rpm" ;;
         tarball) ASSET="Syndic-${VERSION}-linux-${ARCH}.tar.gz" ;;
     esac
-    good "NectarLink $VERSION"
+    good "Syndic $VERSION"
 }
 
 download() {
@@ -293,14 +293,14 @@ download() {
 install_tarball_dependencies() {
     if has pacman; then
         admin pacman -S --needed --noconfirm libglvnd libx11 libxcb libxkbcommon wayland fontconfig freetype2 dbus \
-            || note "Some libraries didn't install; NectarLink may not start until they do."
+            || note "Some libraries didn't install; Syndic may not start until they do."
     else
         say "Make sure OpenGL, X11 or Wayland, fontconfig, freetype and D-Bus libraries are installed."
     fi
 }
 
 install_app() {
-    step "Installing NectarLink"
+    step "Installing Syndic"
     case "$PACKAGE" in
         deb)
             admin env DEBIAN_FRONTEND=noninteractive apt-get update || note "Couldn't refresh the package lists; trying with what's there."
@@ -329,7 +329,7 @@ install_app() {
             fi
             ;;
     esac
-    good "NectarLink $VERSION is installed, with its entry in your app menu"
+    good "Syndic $VERSION is installed, with its entry in your app menu"
 }
 
 # Whether the kernel can load modules here (not in most containers).
@@ -345,7 +345,7 @@ setup_webcam() {
         return 0
     fi
     if ! modinfo v4l2loopback >/dev/null 2>&1; then
-        say "Installing the v4l2loopback driver, which gives apps the NectarLink Webcam"
+        say "Installing the v4l2loopback driver, which gives apps the Syndic Webcam"
         if has apt-get; then
             admin env DEBIAN_FRONTEND=noninteractive apt-get install -y "linux-headers-$(uname -r)" \
                 || note "No kernel headers for $(uname -r); the driver may not build."
@@ -374,7 +374,7 @@ setup_webcam() {
         return 0
     fi
     if admin modprobe v4l2loopback exclusive_caps=1 "card_label=$WEBCAM_NAME"; then
-        good "Ready: apps list the NectarLink Webcam"
+        good "Ready: apps list the Syndic Webcam"
     elif has mokutil && mokutil --sb-state 2>/dev/null | grep -q enabled; then
         note "Secure Boot blocks the new driver until its key is enrolled. Run:"
         note "  sudo mokutil --import /var/lib/dkms/mok.pub"
@@ -457,20 +457,20 @@ setup_firewall() {
     if [ "$EXTRAS" -eq 0 ]; then say "Skipped."; return 0; fi
     case "$(firewall_kind)" in
         ufw)
-            say "Opening NectarLink's ports to your local network only"
+            say "Opening Syndic's ports to your local network only"
             ufw_rules "" | while IFS= read -r rule; do
                 # IPv6 rules fail where ufw has IPv6 turned off; that's fine.
                 # shellcheck disable=SC2086
                 admin $rule || case "$rule" in *fe80::*) ;; *) exit 1 ;; esac
-            done || { note "Some rules didn't apply; NectarLink's Settings can fix this later."; return 0; }
+            done || { note "Some rules didn't apply; Syndic's Settings can fix this later."; return 0; }
             remember_firewall
             good "Ready: phones on your network can reach this PC"
             ;;
         firewalld)
-            say "Opening NectarLink's ports to your local network only"
+            say "Opening Syndic's ports to your local network only"
             firewalld_rules add > "$WORK/firewalld.sh"
             echo "firewall-cmd --reload" >> "$WORK/firewalld.sh"
-            admin sh -e "$WORK/firewalld.sh" || { note "Some rules didn't apply; NectarLink's Settings can fix this later."; return 0; }
+            admin sh -e "$WORK/firewalld.sh" || { note "Some rules didn't apply; Syndic's Settings can fix this later."; return 0; }
             remember_firewall
             good "Ready: phones on your network can reach this PC"
             ;;
@@ -481,7 +481,7 @@ setup_firewall() {
 }
 
 finish() {
-    printf '\n%sNectarLink %s is ready.%s\n' "$BOLD" "$VERSION" "$RESET"
+    printf '\n%sSyndic %s is ready.%s\n' "$BOLD" "$VERSION" "$RESET"
     echo "Open it from your app menu, or run nectarlink-desktop. Then install the"
     echo "Android app and pair: https://github.com/$REPO#get-started"
     echo "It updates itself from now on. If it was already open, quit and open it again."
@@ -491,15 +491,15 @@ uninstall() {
     STEPS=3
     find_admin
     find_user
-    step "Removing NectarLink"
+    step "Removing Syndic"
     removed=0
     if has dpkg && dpkg -s syndic >/dev/null 2>&1; then
         admin env DEBIAN_FRONTEND=noninteractive apt-get remove -y syndic && removed=1
     fi
     if has rpm && rpm -q --quiet syndic 2>/dev/null; then
         if has dnf; then admin dnf remove -y syndic && removed=1
-        elif has zypper; then admin zypper --non-interactive remove nectarlink && removed=1
-        else admin rpm -e nectarlink && removed=1
+        elif has zypper; then admin zypper --non-interactive remove syndic && removed=1
+        else admin rpm -e syndic && removed=1
         fi
     fi
     if [ -d /opt/nectarlink ]; then
@@ -508,8 +508,8 @@ uninstall() {
             /usr/share/icons/hicolor/512x512/apps/nectarlink.png && removed=1
     fi
     user_share="${XDG_DATA_HOME:-$TARGET_HOME/.local/share}"
-    if [ -d "$user_share/nectarlink-app" ]; then
-        run rm -rf "$user_share/nectarlink-app" "$TARGET_HOME/.local/bin/nectarlink-desktop" \
+    if [ -d "$user_share/syndic-app" ] || [ -d "$user_share/nectarlink-app" ]; then
+        run rm -rf "$user_share/syndic-app" "$user_share/nectarlink-app" "$TARGET_HOME/.local/bin/nectarlink-desktop" \
             "$user_share/metainfo/org.nectarlink.desktop.metainfo.xml" && removed=1
     fi
     # The menu entry and icon the app keeps for itself, and starting with the computer.
@@ -534,19 +534,19 @@ uninstall() {
                 # shellcheck disable=SC2086
                 admin $rule || true
             done
-            good "NectarLink's ports are closed again"
+            good "Syndic's ports are closed again"
             ;;
         firewalld)
             firewalld_rules remove | sed 's/$/ || true/' > "$WORK/firewalld.sh"
             echo "firewall-cmd --reload" >> "$WORK/firewalld.sh"
             admin sh "$WORK/firewalld.sh" || true
-            good "NectarLink's ports are closed again"
+            good "Syndic's ports are closed again"
             ;;
         *) say "No firewall is on." ;;
     esac
 
-    printf '\n%sNectarLink is removed.%s\n' "$BOLD" "$RESET"
-    echo "Your settings and paired devices are still in ${user_share}/Nectarlink;"
+    printf '\n%sSyndic is removed.%s\n' "$BOLD" "$RESET"
+    echo "Your settings and paired devices are still in ${user_share}/Syndic;"
     echo "delete that folder to remove them too."
 }
 
@@ -560,12 +560,12 @@ main() {
     trap 'exit 130' INT TERM
 
     if [ "$UNINSTALL" -eq 1 ]; then
-        printf '%sNectarLink uninstaller%s\n' "$BOLD" "$RESET"
+        printf '%sSyndic uninstaller%s\n' "$BOLD" "$RESET"
         uninstall
         return 0
     fi
 
-    printf '%sNectarLink installer%s\n' "$BOLD" "$RESET"
+    printf '%sSyndic installer%s\n' "$BOLD" "$RESET"
     check_system
     find_release
     download
