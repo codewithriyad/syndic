@@ -14,8 +14,8 @@ Syndic connects your phone and desktop seamlessly. I build cool stuff
 in the open on [𝕏 @thisisriyad688007_](https://x.com/thisisriyad688007_), so come see what's next.
 Feedback, bugs or ideas? DM me directly.
 
-[![Latest release](https://img.shields.io/github/v/release/thisisriyad688007/syndic?label=download)](https://github.com/thisisriyad688007/syndic/releases/latest)
-[![CI](https://github.com/thisisriyad688007/syndic/actions/workflows/ci.yml/badge.svg)](https://github.com/thisisriyad688007/syndic/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/codewithriyad/syndic?label=download)](https://github.com/codewithriyad/syndic/releases/latest)
+[![CI](https://github.com/codewithriyad/syndic/actions/workflows/ci.yml/badge.svg)](https://github.com/codewithriyad/syndic/actions/workflows/ci.yml)
 [![Apps: GPL-3.0-or-later](https://img.shields.io/badge/apps-GPL--3.0--or--later-blue)](LICENSE)
 [![Core: MPL-2.0](https://img.shields.io/badge/core-MPL--2.0-blue)](LICENSE)
 
@@ -38,21 +38,22 @@ of new features I wanted that I think you'll enjoy having too.
 
 | | Download | Needs |
 |---|---|---|
-| **Windows (x64)** | [Installer (.exe)](https://github.com/thisisriyad688007/syndic/releases/download/v0.1.4/Syndic-0.1.4-x64-setup.exe) | Windows 10 (2004+) or 11, 64-bit Intel or AMD (Phone as webcam needs Windows 11) |
-| **Windows (ARM64)** | From the next release | Windows 11 on ARM (Snapdragon) |
-| **Linux (x86_64)** | From the next release: [one command](#on-linux), or a .deb, .rpm, AppImage or .tar.gz | Ubuntu 24.04 or newer, Debian 13, Fedora 40 or newer, 64-bit Intel or AMD |
-| **Android** | [App (.apk)](https://github.com/thisisriyad688007/syndic/releases/download/v0.1.4/syndic-0.1.4.apk) | Android 8.0 or newer |
+| **Windows (x64)** | [Installer (.exe)](https://github.com/codewithriyad/syndic/releases/download/v0.1.5/Syndic-0.1.5-x64-setup.exe) | Windows 10 (2004+) or 11, 64-bit Intel or AMD (Phone as webcam needs Windows 11) |
+| **Windows (ARM64)** | [Installer (.exe)](https://github.com/codewithriyad/syndic/releases/download/v0.1.5/Syndic-0.1.5-arm64-setup.exe) | Windows 11 on ARM (Snapdragon) |
+| **Linux (x86_64)** | [One command](#on-linux), or a [.deb](https://github.com/codewithriyad/syndic/releases/download/v0.1.5/syndic_0.1.5_amd64.deb), [.rpm](https://github.com/codewithriyad/syndic/releases/download/v0.1.5/syndic-0.1.5-1.x86_64.rpm), [AppImage](https://github.com/codewithriyad/syndic/releases/download/v0.1.5/Syndic-0.1.5-x86_64.AppImage) or [.tar.gz](https://github.com/codewithriyad/syndic/releases/download/v0.1.5/Syndic-0.1.5-linux-x86_64.tar.gz) | Ubuntu 24.04 or newer, Debian 13, Fedora 40 or newer, 64-bit Intel or AMD |
+| **macOS** | [App (.dmg)](https://github.com/codewithriyad/syndic/releases/download/v0.1.5/Syndic-0.1.5-macos.dmg) | macOS 14 or newer (Preview) |
+| **Android** | [App (.apk)](https://github.com/codewithriyad/syndic/releases/download/v0.1.5/Syndic-0.1.5-android.apk) | Android 8.0 or newer |
 
 The apps update themselves from GitHub Releases and check every download
 against its SHA-256 sums.
 
 ### On Linux
 
-From the next release, one command installs Syndic with everything it
-needs, and shows each step as it goes:
+One command installs Syndic with everything it needs, and shows each
+step as it goes:
 
 ```bash
-curl -fsSL https://github.com/thisisriyad688007/syndic/releases/latest/download/install.sh | sh
+curl -fsSL https://github.com/codewithriyad/syndic/releases/latest/download/install.sh | sh
 ```
 
 It picks the package for your system (.deb with apt, .rpm with dnf or zypper,
@@ -220,7 +221,7 @@ Windows backdrop; and **Graphite**, ink on paper. All in light and dark.
           │ UniFFI                                │ cxx-qt
           ▼                                       ▼
  ┌─────────────────────┐   QUIC (iroh),   ┌─────────────────────┐
- │  syndic-core    │◄────────────────►│  syndic-core    │
+ │ nectarlink-core │◄────────────────►│ nectarlink-core │
  │  pairing, sessions, │  end-to-end      │  pairing, sessions, │
  │  storage, features  │  encrypted       │  storage, features  │
  └─────────────────────┘                  └─────────────────────┘
@@ -240,11 +241,11 @@ Windows backdrop; and **Graphite**, ink on paper. All in light and dark.
 
 ```
 core/
-  syndic-protocol/   Message types, framing, pairing cryptography      (MPL-2.0)
-  syndic-core/       Identity, trust store, pairing, sessions, features (MPL-2.0)
-  syndic-ffi/        UniFFI bindings used by the Android app          (MPL-2.0)
-  syndic-adb/        Wireless debugging client for the phone's helper  (MPL-2.0)
-  syndic-cli/        Command-line client (`syndic`)                (GPL)
+  nectarlink-protocol/   Message types, framing, pairing cryptography      (MPL-2.0)
+  nectarlink-core/       Identity, trust store, pairing, sessions, features (MPL-2.0)
+  nectarlink-ffi/        UniFFI bindings used by the Android app          (MPL-2.0)
+  nectarlink-adb/        Wireless debugging client for the phone's helper  (MPL-2.0)
+  nectarlink-cli/       Command-line client (`nectarlink`)                (GPL)
 desktop/
   app/                   Windows app: Rust host, cxx-qt bridge, QML UI     (GPL)
   vcam/                  Windows 11 virtual camera Media Foundation DLL    (GPL)
@@ -278,14 +279,14 @@ hardware backend, the existing software H.264 path remains available. HEVC
 encoding requires hardware; if unavailable, screen sharing falls back to H.264.
 
 ```sh
-cargo test -p syndic-protocol -p syndic-core -p syndic-ffi   # core and tests
-cargo run -p syndic-cli -- --help                                     # command-line client
-cargo run -p syndic-desktop                                           # Windows app (Qt's bin on PATH)
+cargo test -p nectarlink-protocol -p nectarlink-core -p nectarlink-ffi   # core and tests
+cargo run -p nectarlink-cli -- --help                                     # command-line client
+cargo run -p nectarlink-desktop                                           # Windows app (Qt's bin on PATH)
 cd android && ./gradlew assembleDebug                                     # Android app
 ```
 
 ```powershell
-./scripts/package.ps1    # Windows installer: target\package\Nectarlink-<version>-x64-setup.exe
+./scripts/package.ps1    # Windows installer: target\package\Syndic-<version>-x64-setup.exe
 ./scripts/check.ps1      # every check CI runs; add -Android and -Arm64 for the full set
 ```
 
@@ -303,7 +304,7 @@ Releases are built by CI from a `v*` tag; see
 ## Questions and ideas
 
 Ask questions, share ideas and show your setup in
-[Discussions](https://github.com/thisisriyad688007/syndic/discussions). Issues are for
+[Discussions](https://github.com/codewithriyad/syndic/discussions). Issues are for
 bugs and agreed feature work.
 
 ## Contributing
