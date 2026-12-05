@@ -26,7 +26,6 @@ import io.github.muntashirakon.adb.AbsAdbConnectionManager
 import io.github.muntashirakon.adb.AdbPairingRequiredException
 import io.github.muntashirakon.adb.AdbStream
 import io.github.muntashirakon.adb.android.AdbMdns
-import kotlin.concurrent.thread
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -321,7 +320,9 @@ object Elevated {
             } else {
                 val port = discover(AdbMdns.SERVICE_TYPE_TLS_PAIRING)
                 if (port == null) {
-                    null
+                    // Some phones and networks never answer the mDNS lookup;
+                    // the pairing port is on this phone either way.
+                    pairOverLoopback(code.trim())
                 } else {
                     runCatching { connection().pair("127.0.0.1", port, code.trim()) }.getOrElse {
                         Log.w(TAG, "pairing failed", it)
@@ -347,6 +348,9 @@ object Elevated {
      * see [LoopbackAdb]), waiting a moment for it to start listening.
      */
     private suspend fun connectOverLoopback(adb: Connection): Boolean {
+        // With wireless debugging off nothing listens: no need to look through
+        // every port for 10 seconds on each retry.
+        if (!wirelessDebuggingOn()) return false
         val deadline = System.currentTimeMillis() + CONNECT_MS
         while (true) {
             val port = LoopbackAdb.connectPort(LoopbackAdb.openPorts())
@@ -355,6 +359,22 @@ object Elevated {
             delay(LOOPBACK_RETRY_MS)
         }
     }
+
+    /**
+     * Connects to wireless debugging found with mDNS, or else on 127.0.0.1:
+     * some phones and networks never answer the lookup, and adbd listens on
+     * this phone either way. A pairing adbd forgot is still reported, so the
+     * user is asked to pair again.
+     */
+    private suspend fun connectFoundOrLoopback(adb: Connection): Boolean =
+        LoopbackAdb.foundOrLoopback(
+            found = { adb.connectTls(context, CONNECT_MS) },
+            loopback = { connectOverLoopback(adb) },
+            onMissed = { Log.i(TAG, "wireless debugging wasn't found on the network; trying this phone directly", it) },
+        )
+
+    private fun wirelessDebuggingOn(): Boolean =
+        runCatching { Settings.Global.getInt(context.contentResolver, ADB_WIFI, 0) == 1 }.getOrDefault(false)
 
     /**
      * Pairs through the pairing port found on 127.0.0.1: any listening port
@@ -366,29 +386,26 @@ object Elevated {
         while (true) {
             val open = LoopbackAdb.openPorts()
             val connectPort = LoopbackAdb.connectPort(open)
-            val candidates = open.filter { it != connectPort }
-            for (port in candidates) {
-                if (pairOnPort(port, code)) return true
+            val helperPort = helper?.first
+            val candidates = open.filter { it != connectPort && it != helperPort }
+            if (candidates.isNotEmpty()) {
+                return LoopbackAdb.anySucceeds(candidates, PAIR_MS) { port -> pairOnPort(port, code) }
             }
-            if (candidates.isNotEmpty()) return false
             if (System.currentTimeMillis() >= deadline) return null
             delay(LOOPBACK_RETRY_MS)
         }
     }
 
-    /** One pairing attempt, given up after [PAIR_MS] (a port that isn't adb's may never answer). */
-    private suspend fun pairOnPort(port: Int, code: String): Boolean {
-        val result = CompletableDeferred<Boolean>()
-        thread(isDaemon = true, name = "adb-pair") {
-            result.complete(
-                runCatching { connection().pair(LoopbackAdb.HOST, port, code) }.getOrElse {
-                    Log.i(TAG, "no pairing on port $port", it)
-                    false
-                },
-            )
+    /**
+     * One pairing attempt on a connection of its own: the library holds a lock
+     * while pairing, with no timeout, so a port that never answers would block
+     * every attempt sharing that connection.
+     */
+    private fun pairOnPort(port: Int, code: String): Boolean =
+        runCatching { Connection(context).pair(LoopbackAdb.HOST, port, code) }.getOrElse {
+            Log.i(TAG, "no pairing on port $port", it)
+            false
         }
-        return withTimeoutOrNull(PAIR_MS) { result.await() } ?: false
-    }
 
     /** The port a wireless debugging service is announced on, if it shows up soon. */
     private suspend fun discover(service: String): Int? {
@@ -437,7 +454,7 @@ object Elevated {
             discardConnection()
             val adb = connection()
             val connected = try {
-                if (LoopbackAdb.preferred()) connectOverLoopback(adb) else adb.connectTls(context, CONNECT_MS)
+                if (LoopbackAdb.preferred()) connectOverLoopback(adb) else connectFoundOrLoopback(adb)
             } catch (e: AdbPairingRequiredException) {
                 // adbd forgot us (the user revoked the authorizations).
                 context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit { putBoolean(PAIRED, false) }
