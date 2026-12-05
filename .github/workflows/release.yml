@@ -35,6 +35,62 @@ jobs:
             exit 1
           fi
 
+  macos:
+    name: macOS app
+    needs: version
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install the pinned Rust toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: mac
+          target: desktop
+          arch: clang_64
+          aqtsource: git+https://github.com/miurahr/aqtinstall.git
+          cache: true
+      - name: Build the app
+        run: cargo build --locked --release -p nectarlink-desktop
+      - name: Package the app
+        run: |
+          version="${RELEASE_VERSION#v}"
+          app="dist/Nectarlink.app"
+          mkdir -p "$app/Contents/MacOS" "$app/Contents/Frameworks" "$app/Contents/Resources"
+          cp target/release/nectarlink-desktop "$app/Contents/MacOS/nectarlink-desktop"
+          if [ -f target/release/libnectarlink-video-ffmpeg.dylib ]; then
+            cp target/release/libnectarlink-video-ffmpeg.dylib "$app/Contents/Frameworks/"
+            install_name_tool -id "@rpath/libnectarlink-video-ffmpeg.dylib" "$app/Contents/Frameworks/libnectarlink-video-ffmpeg.dylib" || true
+            install_name_tool -add_rpath "@executable_path/../Frameworks" "$app/Contents/MacOS/nectarlink-desktop" || true
+          fi
+          cat > "$app/Contents/Info.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>CFBundleExecutable</key><string>nectarlink-desktop</string>
+            <key>CFBundleIdentifier</key><string>org.nectarlink.desktop</string>
+            <key>CFBundleName</key><string>Nectarlink</string>
+            <key>CFBundlePackageType</key><string>APPL</string>
+            <key>CFBundleShortVersionString</key><string>$version</string>
+            <key>CFBundleVersion</key><string>$version</string>
+            <key>NSHighResolutionCapable</key><true/>
+          </dict>
+          </plist>
+          EOF
+          macdeployqt="$QT_ROOT_DIR/bin/macdeployqt"
+          [ -x "$macdeployqt" ] || macdeployqt="$(command -v macdeployqt)"
+          "$macdeployqt" "$app" -qmldir=desktop/app/qml -always-overwrite
+          hdiutil create -volname Nectarlink -srcfolder "$app" -ov -format UDZO "dist/Nectarlink-$version-macos.dmg"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: macos
+          path: dist/*.dmg
+          if-no-files-found: error
+
   windows:
     name: Windows installer (x64)
     needs: version
@@ -220,7 +276,7 @@ jobs:
               hash -r; ! command -v nectarlink-desktop'
           done
           docker run --rm -v "$PWD/dist:/dist:ro" ubuntu:24.04 sh -euc '
-            DEBIAN_FRONTEND=noninteractive apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends libegl1 libglib2.0-0t64 libgssapi-krb5-2 libxkbcommon-x11-0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-xinerama0 libxcb-xkb1 libxcb-cursor0 libgl1 libopengl0 libgles2 libxkbcommon0 libfontconfig1 libfreetype6 libasound2t64 libpulse0 libudev1 libdbus-1-3 && useradd -m user
+            DEBIAN_FRONTEND=noninteractive apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends libegl1 libglib2.0-0t64 libgssapi-krb5-2 libxkbcommon-x11-0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-xinerama0 libxcb-xkb1 libxcb-cursor0 libx11-6 libxext6 libxrender1 libxi6 libxrandr2 libxfixes3 libxcomposite1 libxdamage1 libxcb1 libxcb-glx0 libxcb-xfixes0 libxcb-shape0 libxcb-randr0 libxcb-shm0 libxcb-sync1 libxcb-render0 libxcb-xinput0 libxcb-dri3-0 libxcb-present0 libwayland-client0 libwayland-egl1 libwayland-cursor0 libssl3t64 libzstd1 libpcre2-8-0 libdouble-conversion3 libharfbuzz0b libpng16-16t64 libb2-1 libgl1 libopengl0 libgles2 libxkbcommon0 libfontconfig1 libfreetype6 libasound2t64 libpulse0 libudev1 libdbus-1-3 && useradd -m user
             su user -c "NECTARLINK_ASSETS_DIR=/dist sh /dist/install.sh && ~/.local/bin/nectarlink-desktop --version"'
           rm dist/SHA256SUMS.txt
       - uses: actions/upload-artifact@v7
@@ -286,7 +342,7 @@ jobs:
 
   publish:
     name: Draft the release
-    needs: [windows, windows-arm64, linux, android]
+    needs: [windows, windows-arm64, macos, linux, android]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v8
@@ -308,7 +364,7 @@ jobs:
           name=$(awk '/^\[workspace.metadata.release\]/{f=1;next} /^\[/{f=0} f && /^name = /{print $3}' source/Cargo.toml | tr -d '"')
           title="Syndic ${RELEASE_VERSION#v}${name:+ $name}"
           cd files
-          sha256sum *.exe *.deb *.rpm *.AppImage *.tar.gz *.apk install.sh > SHA256SUMS.txt
+          sha256sum *.exe *.deb *.rpm *.AppImage *.tar.gz *.apk *.dmg install.sh > SHA256SUMS.txt
           cat SHA256SUMS.txt
           # The notes: this version's section of CHANGELOG.md ("## <version> ..."),
           # with its wrapped lines joined, or GitHub's generated notes when
@@ -316,5 +372,5 @@ jobs:
           awk -v v="${RELEASE_VERSION#v}" '$1=="##" && $2==v {f=1; next} f && /^## / {exit} f' \
             ../source/CHANGELOG.md | awk -f ../source/.github/scripts/unwrap-notes.awk > notes.md || true
           if [ -s notes.md ]; then notes=(--notes-file notes.md); else notes=(--generate-notes); fi
-          gh release create "v${RELEASE_VERSION#v}" *.exe *.deb *.rpm *.AppImage *.tar.gz *.apk install.sh SHA256SUMS.txt \
+          gh release create "v${RELEASE_VERSION#v}" *.exe *.deb *.rpm *.AppImage *.tar.gz *.apk *.dmg install.sh SHA256SUMS.txt \
             --repo "${{ github.repository }}" --draft "${notes[@]}" --title "$title"
