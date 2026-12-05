@@ -228,10 +228,10 @@ jobs:
         run: |
           cargo build --release -p nectarlink-desktop
           bash ./desktop/packaging/linux/build-ffmpeg-backends.sh
-          ./desktop/packaging/linux/build-deb.sh
-          ./desktop/packaging/linux/build-rpm.sh
-          ./desktop/packaging/linux/build-appimage.sh
-          ./desktop/packaging/linux/build-tarball.sh
+          bash ./desktop/packaging/linux/build-deb.sh
+          bash ./desktop/packaging/linux/build-rpm.sh
+          bash ./desktop/packaging/linux/build-appimage.sh
+          bash ./desktop/packaging/linux/build-tarball.sh
           cp desktop/packaging/linux/install.sh dist/install.sh
       - name: Check video adapters in each package
         env:
