@@ -13,9 +13,9 @@ plugins {
 
 develocity {
     buildScan {
-        termsOfServiceUrl.set("https://gradle.com/terms-of-service")
-        termsOfServiceAgree.set("yes")
-        publishing.onlyIf { it.isEmpty() }
+        termsOfUseUrl.set("https://gradle.com/help/legal-terms-of-use")
+        termsOfUseAgree.set("yes")
+        publishing.onlyIf { it.buildResult.failures.isEmpty() }
     }
 }
 
