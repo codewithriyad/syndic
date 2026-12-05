@@ -206,7 +206,7 @@ jobs:
           shellcheck -s sh desktop/packaging/linux/install.sh
           shellcheck desktop/packaging/linux/build-rpm.sh desktop/packaging/linux/test-install.sh
       - name: Install and remove each package with install.sh
-        run: desktop/packaging/linux/test-install.sh
+        run: bash desktop/packaging/linux/test-install.sh
 
   android:
     name: Android app
