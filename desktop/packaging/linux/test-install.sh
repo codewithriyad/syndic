@@ -29,9 +29,9 @@ EOF
 chmod +x "${WORK}/qmake"
 
 export BIN_PATH="${WORK}/nectarlink-desktop" QMAKE="${WORK}/qmake" OUT_DIR="${DIST}" VERSION=9.9.9
-"${SCRIPT_DIR}/build-deb.sh" >/dev/null
-"${SCRIPT_DIR}/build-rpm.sh" >/dev/null
-"${SCRIPT_DIR}/build-tarball.sh" >/dev/null
+bash "${SCRIPT_DIR}/build-deb.sh" >/dev/null
+bash "${SCRIPT_DIR}/build-rpm.sh" >/dev/null
+bash "${SCRIPT_DIR}/build-tarball.sh" >/dev/null
 cp "${SCRIPT_DIR}/install.sh" "${DIST}/install.sh"
 (cd "${DIST}" && sha256sum ./*.deb ./*.rpm ./*.tar.gz | sed 's| \./| |' > SHA256SUMS.txt)
 chmod -R a+rX "${WORK}"
