@@ -7,11 +7,18 @@ name: Release
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version"
+        required: true
+        default: "0.1.5"
 
 permissions:
   contents: write
 
 env:
+  RELEASE_VERSION: ${{ inputs.version || github.ref_name }}
   CARGO_TERM_COLOR: always
   QT_VERSION: "6.12.0"
 
@@ -139,8 +146,8 @@ jobs:
           echo "APPIMAGE_RUNTIME=/tmp/runtime-x86_64" >> "$GITHUB_ENV"
       - name: Validate desktop entry and AppStream metadata
         run: |
-          desktop-file-validate desktop/packaging/linux/syndic.desktop
-          appstreamcli validate --no-net desktop/packaging/linux/org.syndic.desktop.metainfo.xml
+          desktop-file-validate desktop/packaging/linux/nectarlink.desktop
+          appstreamcli validate --no-net desktop/packaging/linux/org.nectarlink.desktop.metainfo.xml
       - name: Check the install script
         run: shellcheck -s sh desktop/packaging/linux/install.sh
       - name: Cache FFmpeg source archives
@@ -153,7 +160,7 @@ jobs:
           APPIMAGE_EXTRACT_AND_RUN: "1"
           FFMPEG_SOURCE_CACHE: ${{ runner.temp }}/ffmpeg-sources
         run: |
-          cargo build --release -p syndic-desktop
+          cargo build --release -p nectarlink-desktop
           bash ./desktop/packaging/linux/build-ffmpeg-backends.sh
           ./desktop/packaging/linux/build-deb.sh
           ./desktop/packaging/linux/build-rpm.sh
@@ -167,9 +174,9 @@ jobs:
           dpkg-deb -c dist/*.deb > /tmp/syndic-deb-files
           rpm -qlp dist/*.rpm > /tmp/syndic-rpm-files
           tar -tzf dist/*.tar.gz > /tmp/syndic-tar-files
-          (cd /tmp && "$GITHUB_WORKSPACE"/dist/*.AppImage --appimage-extract 'usr/bin/libsyndic-video-ffmpeg*.so')
+          (cd /tmp && "$GITHUB_WORKSPACE"/dist/*.AppImage --appimage-extract 'usr/bin/libnectarlink-video-ffmpeg*.so')
           for major in 7 8 9; do
-            adapter="libsyndic-video-ffmpeg${major}.so"
+            adapter="libnectarlink-video-ffmpeg${major}.so"
             grep -F "$adapter" /tmp/syndic-deb-files
             grep -F "$adapter" /tmp/syndic-rpm-files
             grep -F "$adapter" /tmp/syndic-tar-files
@@ -183,13 +190,13 @@ jobs:
           docker run --rm -v "$PWD/dist:/dist:ro" ubuntu:24.04 bash -euc '
             apt-get update -qq
             DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends /dist/*.deb >/dev/null
-            syndic-desktop --version'
+            nectarlink-desktop --version'
           docker run --rm -v "$PWD/dist:/dist:ro" fedora:40 bash -euc '
             dnf install -y -q --nogpgcheck /dist/*.rpm >/dev/null
-            syndic-desktop --version'
+            nectarlink-desktop --version'
           APPIMAGE_EXTRACT_AND_RUN=1 ./dist/*.AppImage --version
           mkdir -p /tmp/tarball && tar -xzf dist/*.tar.gz -C /tmp/tarball
-          /tmp/tarball/*/syndic-desktop --version
+          /tmp/tarball/*/nectarlink-desktop --version
       - name: Check that install.sh installs and removes each package
         # The one-line install, from these files instead of GitHub: the .deb on
         # Ubuntu, the .rpm on Fedora, and the tarball in a home folder.
@@ -198,13 +205,13 @@ jobs:
           for image in ubuntu:24.04 fedora:40; do
             docker run --rm -v "$PWD/dist:/dist:ro" -e NECTARLINK_ASSETS_DIR=/dist "$image" sh -euc '
               sh /dist/install.sh
-              syndic-desktop --version
+              nectarlink-desktop --version
               sh /dist/install.sh --uninstall
-              ! command -v syndic-desktop'
+              ! command -v nectarlink-desktop'
           done
           docker run --rm -v "$PWD/dist:/dist:ro" ubuntu:24.04 sh -euc '
             useradd -m user
-            su user -c "NECTARLINK_ASSETS_DIR=/dist sh /dist/install.sh && ~/.local/bin/syndic-desktop --version"'
+            su user -c "NECTARLINK_ASSETS_DIR=/dist sh /dist/install.sh && ~/.local/bin/nectarlink-desktop --version"'
           rm dist/SHA256SUMS.txt
       - uses: actions/upload-artifact@v7
         with:
@@ -241,8 +248,11 @@ jobs:
         env:
           KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
         run: |
-          echo "No keystore secret provided, continuing build..."
-          echo "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/release.jks"
+          if [ -n "$KEYSTORE" ]; then
+            echo "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/release.jks"
+          else
+            echo "No keystore secret; building with debug signing."
+          fi
       - name: Build
         working-directory: android
         env:
@@ -255,7 +265,7 @@ jobs:
           apk=android/app/build/outputs/apk/release/app-release.apk
           "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --print-certs "$apk"
           mkdir -p out
-          cp "$apk" "out/Syndic-${GITHUB_REF_NAME#v}-android.apk"
+          cp "$apk" "out/Syndic-${RELEASE_VERSION#v}-android.apk"
       - name: Forget the key
         if: always()
         run: rm -f "$RUNNER_TEMP/release.jks"
@@ -286,15 +296,15 @@ jobs:
         run: |
           # The release's name, if Cargo.toml gives one ([workspace.metadata.release]).
           name=$(awk '/^\[workspace.metadata.release\]/{f=1;next} /^\[/{f=0} f && /^name = /{print $3}' source/Cargo.toml | tr -d '"')
-          title="Syndic ${GITHUB_REF_NAME#v}${name:+ $name}"
+          title="Syndic ${RELEASE_VERSION#v}${name:+ $name}"
           cd files
           sha256sum *.exe *.deb *.rpm *.AppImage *.tar.gz *.apk install.sh > SHA256SUMS.txt
           cat SHA256SUMS.txt
           # The notes: this version's section of CHANGELOG.md ("## <version> ..."),
           # with its wrapped lines joined, or GitHub's generated notes when
           # there isn't one.
-          awk -v v="${GITHUB_REF_NAME#v}" '$1=="##" && $2==v {f=1; next} f && /^## / {exit} f' \
+          awk -v v="${RELEASE_VERSION#v}" '$1=="##" && $2==v {f=1; next} f && /^## / {exit} f' \
             ../source/CHANGELOG.md | awk -f ../source/.github/scripts/unwrap-notes.awk > notes.md || true
           if [ -s notes.md ]; then notes=(--notes-file notes.md); else notes=(--generate-notes); fi
-          gh release create "${{ github.ref_name }}" *.exe *.deb *.rpm *.AppImage *.tar.gz *.apk install.sh SHA256SUMS.txt \
+          gh release create "v${RELEASE_VERSION#v}" *.exe *.deb *.rpm *.AppImage *.tar.gz *.apk install.sh SHA256SUMS.txt \
             --repo "${{ github.repository }}" --draft "${notes[@]}" --title "$title"
