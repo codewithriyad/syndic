@@ -58,7 +58,7 @@ jobs:
       - name: Package the app
         run: |
           version="${RELEASE_VERSION#v}"
-          app="dist/Nectarlink.app"
+          app="dist/Syndic.app"
           mkdir -p "$app/Contents/MacOS" "$app/Contents/Frameworks" "$app/Contents/Resources"
           cp target/release/nectarlink-desktop "$app/Contents/MacOS/nectarlink-desktop"
           if [ -f target/release/libnectarlink-video-ffmpeg.dylib ]; then
@@ -73,7 +73,7 @@ jobs:
           <dict>
             <key>CFBundleExecutable</key><string>nectarlink-desktop</string>
             <key>CFBundleIdentifier</key><string>org.nectarlink.desktop</string>
-            <key>CFBundleName</key><string>Nectarlink</string>
+            <key>CFBundleName</key><string>Syndic</string>
             <key>CFBundlePackageType</key><string>APPL</string>
             <key>CFBundleShortVersionString</key><string>$version</string>
             <key>CFBundleVersion</key><string>$version</string>
@@ -84,7 +84,7 @@ jobs:
           macdeployqt="$QT_ROOT_DIR/bin/macdeployqt"
           [ -x "$macdeployqt" ] || macdeployqt="$(command -v macdeployqt)"
           "$macdeployqt" "$app" -qmldir=desktop/app/qml -always-overwrite
-          hdiutil create -volname Nectarlink -srcfolder "$app" -ov -format UDZO "dist/Nectarlink-$version-macos.dmg"
+          hdiutil create -volname Syndic -srcfolder "$app" -ov -format UDZO "dist/Syndic-$version-macos.dmg"
       - uses: actions/upload-artifact@v7
         with:
           name: macos
