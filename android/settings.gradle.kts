@@ -7,6 +7,18 @@ pluginManagement {
     }
 }
 
+plugins {
+    id("com.gradle.develocity") version "4.6.1"
+}
+
+develocity {
+    buildScan {
+        termsOfServiceUrl.set("https://gradle.com/terms-of-service")
+        termsOfServiceAgree.set("yes")
+        publishing.onlyIf { it.isEmpty() }
+    }
+}
+
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
