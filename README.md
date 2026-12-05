@@ -221,7 +221,7 @@ Windows backdrop; and **Graphite**, ink on paper. All in light and dark.
           │ UniFFI                                │ cxx-qt
           ▼                                       ▼
  ┌─────────────────────┐   QUIC (iroh),   ┌─────────────────────┐
- │ nectarlink-core │◄────────────────►│ nectarlink-core │
+ │  syndic-core    │◄────────────────►│  syndic-core    │
  │  pairing, sessions, │  end-to-end      │  pairing, sessions, │
  │  storage, features  │  encrypted       │  storage, features  │
  └─────────────────────┘                  └─────────────────────┘
@@ -241,11 +241,11 @@ Windows backdrop; and **Graphite**, ink on paper. All in light and dark.
 
 ```
 core/
-  nectarlink-protocol/   Message types, framing, pairing cryptography      (MPL-2.0)
-  nectarlink-core/       Identity, trust store, pairing, sessions, features (MPL-2.0)
-  nectarlink-ffi/        UniFFI bindings used by the Android app          (MPL-2.0)
-  nectarlink-adb/        Wireless debugging client for the phone's helper  (MPL-2.0)
-  nectarlink-cli/       Command-line client (`nectarlink`)                (GPL)
+  syndic-protocol/   Message types, framing, pairing cryptography      (MPL-2.0)
+  syndic-core/       Identity, trust store, pairing, sessions, features (MPL-2.0)
+  syndic-ffi/        UniFFI bindings used by the Android app          (MPL-2.0)
+  syndic-adb/        Wireless debugging client for the phone's helper  (MPL-2.0)
+  syndic-cli/        Command-line client (`syndic`)                (GPL)
 desktop/
   app/                   Windows app: Rust host, cxx-qt bridge, QML UI     (GPL)
   vcam/                  Windows 11 virtual camera Media Foundation DLL    (GPL)
@@ -279,9 +279,9 @@ hardware backend, the existing software H.264 path remains available. HEVC
 encoding requires hardware; if unavailable, screen sharing falls back to H.264.
 
 ```sh
-cargo test -p nectarlink-protocol -p nectarlink-core -p nectarlink-ffi   # core and tests
-cargo run -p nectarlink-cli -- --help                                     # command-line client
-cargo run -p nectarlink-desktop                                           # Windows app (Qt's bin on PATH)
+cargo test -p syndic-protocol -p syndic-core -p syndic-ffi   # core and tests
+cargo run -p syndic-cli -- --help                                     # command-line client
+cargo run -p syndic-desktop                                           # Windows app (Qt's bin on PATH)
 cd android && ./gradlew assembleDebug                                     # Android app
 ```
 
