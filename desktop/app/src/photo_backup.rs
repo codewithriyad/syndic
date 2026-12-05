@@ -20,8 +20,8 @@ use std::{
     time::{Duration, Instant, SystemTime, UNIX_EPOCH},
 };
 
-use syndic_core::{DeviceId, Error, LinkState, NodeEvent, PhotoItem, Transfer, TransferState};
 use serde::{Deserialize, Serialize};
+use syndic_core::{DeviceId, Error, LinkState, NodeEvent, PhotoItem, Transfer, TransferState};
 use tokio::sync::Notify;
 
 use crate::{core_host, state::Changes};

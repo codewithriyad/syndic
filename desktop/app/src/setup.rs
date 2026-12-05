@@ -419,13 +419,7 @@ pub fn remove(installed: &Path, mut on_event: impl FnMut(Event)) -> Outcome {
     } else {
         crate::win::elevated::run_elevated(
             Path::new("rm"),
-            &[
-                "-rf",
-                "--",
-                "/opt/syndic",
-                "/usr/local/bin/syndic-desktop",
-                "/usr/bin/syndic-desktop",
-            ],
+            &["-rf", "--", "/opt/syndic", "/usr/local/bin/syndic-desktop", "/usr/bin/syndic-desktop"],
         )
     };
     match res {

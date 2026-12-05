@@ -23,10 +23,6 @@ use std::{
     time::{Duration, Instant},
 };
 
-use syndic_protocol::{
-    DeviceId,
-    messages::{DeviceInfo, DeviceKind, files},
-};
 use ring::{
     rand::{SecureRandom, SystemRandom},
     signature::{ECDSA_P256_SHA256_ASN1_SIGNING, EcdsaKeyPair, KeyPair},
@@ -40,6 +36,10 @@ use rustls_pki_types::{CertificateDer, PrivateKeyDer, PrivatePkcs8KeyDer, Server
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use socket2::{Domain, Protocol, Socket, Type};
+use syndic_protocol::{
+    DeviceId,
+    messages::{DeviceInfo, DeviceKind, files},
+};
 use tokio::{
     io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt},
     net::{TcpListener, TcpStream, UdpSocket},

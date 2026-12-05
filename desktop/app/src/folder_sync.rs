@@ -12,8 +12,8 @@ use std::{
     time::{Duration, SystemTime, UNIX_EPOCH},
 };
 
-use syndic_core::{DeviceId, Node};
 use serde::{Deserialize, Serialize};
+use syndic_core::{DeviceId, Node};
 
 use crate::{core_host, settings};
 

@@ -1206,10 +1206,7 @@ impl qobject::AppController {
                 .send_queue
                 .iter()
                 .filter(|i| {
-                    matches!(
-                        i.status,
-                        syndic_core::QueueStatus::Waiting | syndic_core::QueueStatus::Sending
-                    )
+                    matches!(i.status, syndic_core::QueueStatus::Waiting | syndic_core::QueueStatus::Sending)
                 })
                 .count();
             (

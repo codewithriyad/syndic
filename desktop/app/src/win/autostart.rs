@@ -91,9 +91,7 @@ mod tests {
 
     #[test]
     fn builds_are_not_installed_copies() {
-        assert!(!is_installed(Path::new(
-            r"C:\Users\me\src\syndic\target\release\syndic-desktop.exe"
-        )));
+        assert!(!is_installed(Path::new(r"C:\Users\me\src\syndic\target\release\syndic-desktop.exe")));
         if let Ok(dir) = std::env::var("ProgramFiles") {
             assert!(is_installed(&Path::new(&dir).join("Syndic").join("syndic-desktop.exe")));
         }

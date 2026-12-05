@@ -1520,8 +1520,8 @@ mod imp {
 mod imp {
     #![allow(dead_code)]
 
-    use syndic_core::{DeviceId, NodeEvent};
     use std::path::{Path, PathBuf};
+    use syndic_core::{DeviceId, NodeEvent};
 
     pub fn start() {}
 

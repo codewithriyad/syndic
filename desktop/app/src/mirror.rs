@@ -1354,10 +1354,7 @@ pub fn drop_files(raw_urls: &[String]) {
 pub fn request_control(key: &str) {
     let Some(window) = Window::parse(key) else { return };
     set_notice(window, "On your phone, tap Allow / turn on Control from your PC in Syndic");
-    input(
-        window,
-        syndic_core::MirrorInput::Touch { action: syndic_core::TouchAction::Up, x: 0.5, y: 0.5 },
-    );
+    input(window, syndic_core::MirrorInput::Touch { action: syndic_core::TouchAction::Up, x: 0.5, y: 0.5 });
 }
 
 /// Notifies PC-to-phone cursor/keyboard Flow when the mouse enters `key`.

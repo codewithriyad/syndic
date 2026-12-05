@@ -12,8 +12,8 @@
 use crate::i18n::tr;
 use std::{collections::HashSet, path::PathBuf, sync::Mutex, time::Instant};
 
-use syndic_core::{ClipboardItemKind, DeviceId, LinkState, PhoneToggleValue, TimelineKind};
 use serde_json::{Value, json};
+use syndic_core::{ClipboardItemKind, DeviceId, LinkState, PhoneToggleValue, TimelineKind};
 
 use crate::{
     bridge::app::{describe, show_message},
@@ -1100,10 +1100,7 @@ fn build_candidates() -> Vec<PaletteCandidate> {
         }
 
         let timeline_entries = node
-            .timeline_page(&syndic_core::TimelineQuery {
-                limit: 20,
-                ..syndic_core::TimelineQuery::default()
-            })
+            .timeline_page(&syndic_core::TimelineQuery { limit: 20, ..syndic_core::TimelineQuery::default() })
             .map(|p| p.entries)
             .unwrap_or_default();
         for item in timeline_entries.into_iter().take(12) {

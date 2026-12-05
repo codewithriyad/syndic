@@ -178,9 +178,7 @@ mod tests {
         assert!(is_installed(Path::new("/usr/bin/syndic-desktop")));
         assert!(is_installed(Path::new("/usr/local/bin/syndic-desktop")));
         assert!(is_installed(Path::new("/opt/syndic/syndic-desktop")));
-        assert!(is_installed_location(Path::new(
-            "/home/user/.local/share/syndic-app/syndic-desktop"
-        )));
+        assert!(is_installed_location(Path::new("/home/user/.local/share/syndic-app/syndic-desktop")));
         assert!(is_installed_location(Path::new("/home/user/.local/bin/syndic-desktop")));
         assert!(!is_installed(Path::new("/home/user/repo/target/debug/syndic-desktop")));
         assert!(!is_installed(Path::new("/home/user/repo/target/release/syndic-desktop")));
@@ -203,9 +201,6 @@ mod tests {
     #[test]
     fn command_escapes_desktop_entry_special_characters() {
         let exe = Path::new("/opt/my \"quoted\" $dir`1`\\bin%20/syndic-desktop");
-        assert_eq!(
-            command(exe),
-            r#""/opt/my \"quoted\" \$dir\`1\`\\bin%%20/syndic-desktop" --minimized"#
-        );
+        assert_eq!(command(exe), r#""/opt/my \"quoted\" \$dir\`1\`\\bin%%20/syndic-desktop" --minimized"#);
     }
 }

@@ -277,10 +277,7 @@ mod imp {
 
     pub fn on_event(event: &syndic_core::NodeEvent) {
         match event {
-            syndic_core::NodeEvent::LinkChanged {
-                device,
-                link: syndic_core::LinkState::Offline { .. },
-            }
+            syndic_core::NodeEvent::LinkChanged { device, link: syndic_core::LinkState::Offline { .. } }
             | syndic_core::NodeEvent::DeviceRemoved(device) => {
                 stop_for(device);
             }

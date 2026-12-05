@@ -1882,9 +1882,7 @@ impl From<core::Error> for SyndicError {
             core::Error::Network(reason) => SyndicError::Network { reason },
             core::Error::Storage(reason) => SyndicError::Storage { reason },
             core::Error::Io(e) => SyndicError::Storage { reason: e.to_string() },
-            core::Error::Protocol(reason) | core::Error::Internal(reason) => {
-                SyndicError::Internal { reason }
-            }
+            core::Error::Protocol(reason) | core::Error::Internal(reason) => SyndicError::Internal { reason },
         }
     }
 }
@@ -2367,9 +2365,7 @@ fn file_to_send(file: FileToSend) -> Result<core::OutgoingFile> {
         }
         #[cfg(not(unix))]
         FileToSend::Fd { .. } => {
-            return Err(SyndicError::Internal {
-                reason: "file descriptors exist only on Android".into(),
-            });
+            return Err(SyndicError::Internal { reason: "file descriptors exist only on Android".into() });
         }
     })
 }
@@ -4410,9 +4406,10 @@ impl SyndicNode {
         let mac_bytes = core::parse_mac(&mac)
             .ok_or_else(|| SyndicError::Internal { reason: "invalid MAC address".into() })?;
         let bcast = match broadcast.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
-            Some(s) => Some(s.parse::<std::net::Ipv4Addr>().map_err(|_| SyndicError::Internal {
-                reason: "invalid broadcast IPv4 address".into(),
-            })?),
+            Some(s) => Some(
+                s.parse::<std::net::Ipv4Addr>()
+                    .map_err(|_| SyndicError::Internal { reason: "invalid broadcast IPv4 address".into() })?,
+            ),
             None => None,
         };
         let node = self.node.clone();

@@ -30,8 +30,8 @@ use std::{
     time::Duration,
 };
 
-use syndic_protocol::DeviceId;
 use serde::{Deserialize, Serialize};
+use syndic_protocol::DeviceId;
 use tokio::{
     io::{AsyncReadExt, AsyncWriteExt},
     net::{TcpListener, TcpStream, UdpSocket},

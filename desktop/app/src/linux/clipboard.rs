@@ -1004,8 +1004,7 @@ mod tests {
         );
         assert_eq!(from_file_uri("# comment line"), None);
 
-        let paths =
-            vec![PathBuf::from("/tmp/syndic_a.txt"), PathBuf::from("/tmp/syndic dir/b café.png")];
+        let paths = vec![PathBuf::from("/tmp/syndic_a.txt"), PathBuf::from("/tmp/syndic dir/b café.png")];
         let list = format_uri_list(&paths);
         assert_eq!(parse_uri_list(&list), paths);
 

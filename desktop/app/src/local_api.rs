@@ -26,9 +26,9 @@ use std::{
 };
 
 use data_encoding::HEXLOWER;
-use syndic_core::{DeviceId, LinkState, TaskNotify};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
+use syndic_core::{DeviceId, LinkState, TaskNotify};
 use tokio::{
     io::{AsyncReadExt, AsyncWriteExt},
     net::{TcpListener, TcpStream},
