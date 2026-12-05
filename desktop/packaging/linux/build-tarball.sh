@@ -92,7 +92,7 @@ bundle_private_qt_if_needed() {
         "libQt6WaylandClient.so*" \
         "libQt6WaylandEglClientHwIntegration.so*" \
         "libQt6WlShellIntegration.so*" \
-        "libQt6ShaderTools.so*" "libQt6LabsStyleKit*.so*" \
+        "libQt6ShaderTools.so*" "libQt6Labs*.so*" \
         "libicui18n.so*" \
         "libicuuc.so*" \
         "libicudata.so*"
