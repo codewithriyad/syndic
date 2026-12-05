@@ -30,16 +30,16 @@
 # UniFFI generated bindings & callback interfaces (Platform, EventHandler, etc.)
 -keep class uniffi.** { *; }
 -keep interface uniffi.** { *; }
--keep class app.nectarlink.core.** { *; }
--keep interface app.nectarlink.core.** { *; }
+-keep class app.syndic.core.** { *; }
+-keep interface app.syndic.core.** { *; }
 
-# InputServer is invoked via app_process from adb/root shell (`app.nectarlink.android.elevated.InputServer`)
--keep class app.nectarlink.android.elevated.InputServer {
+# InputServer is invoked via app_process from adb/root shell (`app.syndic.android.elevated.InputServer`)
+-keep class app.syndic.android.elevated.InputServer {
     public static void main(java.lang.String[]);
 }
--keep class app.nectarlink.android.elevated.SurfaceControl { *; }
+-keep class app.syndic.android.elevated.SurfaceControl { *; }
 # Shizuku creates the Elevated service by name, with a Context (ShizukuShell.kt).
--keep class app.nectarlink.android.elevated.ShizukuShell {
+-keep class app.syndic.android.elevated.ShizukuShell {
     public <init>(android.content.Context);
 }
 

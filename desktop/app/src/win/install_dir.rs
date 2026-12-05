@@ -2,7 +2,7 @@
 //! Where setup installs the app (#102): Program Files by default, or a
 //! folder the user picks.
 //!
-//! Updates run a task as SYSTEM that starts `nectarlink-desktop.exe` from the
+//! Updates run a task as SYSTEM that starts `syndic-desktop.exe` from the
 //! install folder, and the installer runs it with administrator rights to
 //! close the old copy. That's only safe where nobody but administrators can
 //! change what's at that path. The installer locks the install folder (and
@@ -242,7 +242,7 @@ mod tests {
     fn the_app_goes_in_its_own_folder() {
         assert_eq!(target_dir(Path::new(r"D:\")), Path::new(r"D:\Syndic"));
         assert_eq!(target_dir(Path::new(r"D:\Apps")), Path::new(r"D:\Apps\Syndic"));
-        assert_eq!(target_dir(Path::new(r"D:\Apps\nectarlink")), Path::new(r"D:\Apps\nectarlink"));
+        assert_eq!(target_dir(Path::new(r"D:\Apps\syndic")), Path::new(r"D:\Apps\syndic"));
         assert!(default_dir().ends_with(FOLDER_NAME));
     }
 

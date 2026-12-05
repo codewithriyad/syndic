@@ -78,7 +78,7 @@ if (-not (Test-Path $windeployqt)) {
 }
 if (-not (Test-Path $windeployqt)) { throw "windeployqt not found under $hostKit or $QtRoot; pass -QtRoot" }
 
-$arm64ToolDir = Join-Path $env:LOCALAPPDATA "Nectarlink\dev\qmake-arm64"
+$arm64ToolDir = Join-Path $env:LOCALAPPDATA "Syndic\dev\qmake-arm64"
 if ($isArm64) {
     & (Join-Path $PSScriptRoot "qmake-arm64.ps1") -QtRoot $qtBase -OutDir $arm64ToolDir | Out-Null
     $qtpaths = Join-Path $arm64ToolDir 'qtpaths.exe'
@@ -98,23 +98,23 @@ if (-not $SkipBuild) {
     if ($isArm64) {
         $env:QMAKE = Join-Path $arm64ToolDir "qmake6.exe"
         if (-not (Test-Path $env:QMAKE)) { $env:QMAKE = Join-Path $arm64ToolDir "qmake.exe" }
-        Invoke-Native "the build" { cargo build --locked --release --target aarch64-pc-windows-msvc -p nectarlink-desktop -p nectarlink-vcam }
+        Invoke-Native "the build" { cargo build --locked --release --target aarch64-pc-windows-msvc -p syndic-desktop -p syndic-vcam }
     } else {
         $env:PATH = "$(Join-Path $targetKit 'bin');$env:PATH"
-        Invoke-Native "the build" { cargo build --locked --release -p nectarlink-desktop -p nectarlink-vcam }
+        Invoke-Native "the build" { cargo build --locked --release -p syndic-desktop -p syndic-vcam }
     }
 }
-$exe = Join-Path $targetDir 'nectarlink-desktop.exe'
+$exe = Join-Path $targetDir 'syndic-desktop.exe'
 if (-not (Test-Path $exe)) { throw "no release build at $exe" }
-$vcamDll = Join-Path $targetDir 'nectarlink_vcam.dll'
+$vcamDll = Join-Path $targetDir 'syndic_vcam.dll'
 if (-not (Test-Path $vcamDll)) { throw "no release build at $vcamDll" }
 
 # ---- Stage ----
 Step "Stage"
 $package = Join-Path $root 'target\package'
-$stage = Join-Path $package 'Nectarlink'
+$stage = Join-Path $package 'Syndic'
 if (Test-Path $stage) {
-    $stagedVcam = Join-Path $stage 'nectarlink_vcam.dll'
+    $stagedVcam = Join-Path $stage 'syndic_vcam.dll'
     if (Test-Path $stagedVcam) {
         & regsvr32.exe /s /u $stagedVcam 2>$null | Out-Null
         try {
@@ -124,7 +124,7 @@ if (Test-Path $stage) {
             # NTFS allows moving a mapped file on the same volume so staging stays clean.
             $trashDir = Join-Path $root 'target\package-locked'
             New-Item -ItemType Directory -Force $trashDir | Out-Null
-            Move-Item $stagedVcam (Join-Path $trashDir "nectarlink_vcam.$([DateTime]::UtcNow.Ticks).dll") -Force -ErrorAction SilentlyContinue
+            Move-Item $stagedVcam (Join-Path $trashDir "syndic_vcam.$([DateTime]::UtcNow.Ticks).dll") -Force -ErrorAction SilentlyContinue
         }
     }
     Remove-Item $stage -Recurse -Force
@@ -149,11 +149,11 @@ Invoke-Native "windeployqt" {
         }
         $env:PATH = "$arm64ToolDir;$(Join-Path $hostKit 'bin');$env:PATH"
     }
-    & $windeployqt @deployArgs (Join-Path $stage 'nectarlink-desktop.exe')
+    & $windeployqt @deployArgs (Join-Path $stage 'syndic-desktop.exe')
 }
 
 # Translations. windeployqt stages Qt's own .qm files (in translations/, so its
-# file dialogs and standard buttons follow the system language). NectarLink's
+# file dialogs and standard buttons follow the system language). Syndic's
 # are compiled from the .ts files the repository keeps; they land beside the
 # executable, which is where the app looks for them.
 # Only the languages Settings offers (i18n::LANGUAGES) ship: a catalogue still being
@@ -164,7 +164,7 @@ $offeredLanguages = @([regex]::Matches(($i18nSource -split 'pub const LANGUAGES'
 $translationSources = @()
 if (Test-Path (Join-Path $root 'desktop\app\i18n')) {
     $translationSources = @(Get-ChildItem (Join-Path $root 'desktop\app\i18n') -Filter '*.ts' |
-        Where-Object { $offeredLanguages -contains ($_.BaseName -replace '^nectarlink_', '') })
+        Where-Object { $offeredLanguages -contains ($_.BaseName -replace '^syndic_', '') })
 }
 if ($translationSources.Count -gt 0) {
     # A host tool: the x64 kit's, as an ARM64 kit's own can't run here.
@@ -218,7 +218,7 @@ Copy-Item (Join-Path $root 'LICENSE') (Join-Path $stage 'LICENSE.txt')
 Invoke-Native "writing the notices" { cargo xtask notices (Join-Path $stage 'THIRD-PARTY-NOTICES.txt') }
 
 # The icon build.rs drew for the .exe, and Sparse Package assets for Windows Share sheet.
-$icon = Get-ChildItem (Join-Path $targetDir 'build') -Recurse -Filter 'nectarlink.ico' |
+$icon = Get-ChildItem (Join-Path $targetDir 'build') -Recurse -Filter 'syndic.ico' |
     Sort-Object LastWriteTime -Descending | Select-Object -First 1
 if (-not $icon) { throw "the app icon isn't built" }
 $assetsDir = Join-Path $stage 'Assets'
@@ -246,12 +246,12 @@ Set-Content -Path (Join-Path $stage 'AppxManifest.xml') -Value $manifest -Encodi
 $makeappx = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\makeappx.exe" -ErrorAction SilentlyContinue |
     Sort-Object { [version]$_.Directory.Parent.Name } -Descending | Select-Object -First 1
 if ($makeappx) {
-    $check = Join-Path ([IO.Path]::GetTempPath()) "nectarlink-appx-$PID"
+    $check = Join-Path ([IO.Path]::GetTempPath()) "syndic-appx-$PID"
     try {
         New-Item -ItemType Directory -Force (Join-Path $check 'content') | Out-Null
         Copy-Item (Join-Path $stage 'AppxManifest.xml'), $assetsDir -Destination (Join-Path $check 'content') -Recurse
         # The app is outside the package (its install folder); any file stands in for it.
-        Set-Content (Join-Path $check 'content\nectarlink-desktop.exe') 'app'
+        Set-Content (Join-Path $check 'content\syndic-desktop.exe') 'app'
         Invoke-Native "the package manifest check" {
             & $makeappx.FullName pack /o /d (Join-Path $check 'content') /p (Join-Path $check 'check.msix')
         }
@@ -274,6 +274,6 @@ if (-not (Test-Path $makensis)) { throw "NSIS (makensis) not found" }
 $out = Join-Path $package "Syndic-$version-$Arch-setup.exe"
 Invoke-Native "makensis" {
     & $makensis /V2 "/DVERSION=$numeric" "/DDISPLAY_VERSION=$version" "/DARCH=$Arch" "/DSTAGE=$stage" `
-        "/DICON=$($icon.FullName)" "/DOUTFILE=$out" (Join-Path $root 'desktop\installer\nectarlink.nsi')
+        "/DICON=$($icon.FullName)" "/DOUTFILE=$out" (Join-Path $root 'desktop\installer\syndic.nsi')
 }
 Write-Host ("Installer: {0} ({1:N1} MB)" -f $out, ((Get-Item $out).Length / 1MB))

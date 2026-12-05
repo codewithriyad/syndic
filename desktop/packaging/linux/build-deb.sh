@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Builds a Debian/Ubuntu .deb package for NectarLink Desktop:
+# Builds a Debian/Ubuntu .deb package for Syndic Desktop:
 #   dist/syndic_<version>_<arch>.deb
 
 set -euo pipefail
@@ -32,57 +32,57 @@ if [[ -z "${QMAKE:-}" ]]; then
     fi
 fi
 
-BIN_PATH="${BIN_PATH:-${REPO_ROOT}/target/release/nectarlink-desktop}"
+BIN_PATH="${BIN_PATH:-${REPO_ROOT}/target/release/syndic-desktop}"
 if [[ ! -f "${BIN_PATH}" ]]; then
-    echo "Building nectarlink-desktop (release)..."
-    (cd "${REPO_ROOT}" && cargo build --release -p nectarlink-desktop)
+    echo "Building syndic-desktop (release)..."
+    (cd "${REPO_ROOT}" && cargo build --release -p syndic-desktop)
 fi
 
-STAGE_DIR="$(mktemp -d -t nectarlink-deb-XXXXXX)"
+STAGE_DIR="$(mktemp -d -t syndic-deb-XXXXXX)"
 trap 'rm -rf "${STAGE_DIR}"' EXIT
 
 PKG_ROOT="${STAGE_DIR}/syndic_${VERSION}_${DEB_ARCH}"
 mkdir -p \
     "${PKG_ROOT}/DEBIAN" \
     "${PKG_ROOT}/usr/bin" \
-    "${PKG_ROOT}/usr/lib/nectarlink" \
-    "${PKG_ROOT}/usr/share/nectarlink" \
+    "${PKG_ROOT}/usr/lib/syndic" \
+    "${PKG_ROOT}/usr/share/syndic" \
     "${PKG_ROOT}/usr/share/applications" \
     "${PKG_ROOT}/usr/share/metainfo" \
     "${PKG_ROOT}/usr/share/icons/hicolor/256x256/apps" \
     "${PKG_ROOT}/usr/share/icons/hicolor/512x512/apps" \
     "${PKG_ROOT}/usr/share/icons/hicolor/scalable/apps"
 
-install -m 0755 "${BIN_PATH}" "${PKG_ROOT}/usr/lib/nectarlink/nectarlink-desktop"
-for adapter in "$(dirname "${BIN_PATH}")"/libnectarlink-video-ffmpeg*.so; do
-    [[ ! -f "${adapter}" ]] || install -m 0755 "${adapter}" "${PKG_ROOT}/usr/lib/nectarlink/"
+install -m 0755 "${BIN_PATH}" "${PKG_ROOT}/usr/lib/syndic/syndic-desktop"
+for adapter in "$(dirname "${BIN_PATH}")"/libsyndic-video-ffmpeg*.so; do
+    [[ ! -f "${adapter}" ]] || install -m 0755 "${adapter}" "${PKG_ROOT}/usr/lib/syndic/"
 done
-cat > "${PKG_ROOT}/usr/bin/nectarlink-desktop" <<'EOF'
+cat > "${PKG_ROOT}/usr/bin/syndic-desktop" <<'EOF'
 #!/usr/bin/env sh
-if [ -d /usr/lib/nectarlink/lib ]; then
-    export LD_LIBRARY_PATH="/usr/lib/nectarlink/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
-    export QT_PLUGIN_PATH="/usr/lib/nectarlink/plugins${QT_PLUGIN_PATH:+:${QT_PLUGIN_PATH}}"
-    export QML2_IMPORT_PATH="/usr/lib/nectarlink/qml${QML2_IMPORT_PATH:+:${QML2_IMPORT_PATH}}"
+if [ -d /usr/lib/syndic/lib ]; then
+    export LD_LIBRARY_PATH="/usr/lib/syndic/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
+    export QT_PLUGIN_PATH="/usr/lib/syndic/plugins${QT_PLUGIN_PATH:+:${QT_PLUGIN_PATH}}"
+    export QML2_IMPORT_PATH="/usr/lib/syndic/qml${QML2_IMPORT_PATH:+:${QML2_IMPORT_PATH}}"
 fi
-exec /usr/lib/nectarlink/nectarlink-desktop "$@"
+exec /usr/lib/syndic/syndic-desktop "$@"
 EOF
-chmod 0755 "${PKG_ROOT}/usr/bin/nectarlink-desktop"
+chmod 0755 "${PKG_ROOT}/usr/bin/syndic-desktop"
 
-for qm in "$(dirname "${BIN_PATH}")"/nectarlink_*.qm; do
+for qm in "$(dirname "${BIN_PATH}")"/syndic_*.qm; do
     if [[ -f "${qm}" ]]; then
-        install -m 0644 "${qm}" "${PKG_ROOT}/usr/share/nectarlink/$(basename "${qm}")"
+        install -m 0644 "${qm}" "${PKG_ROOT}/usr/share/syndic/$(basename "${qm}")"
     fi
 done
 
-install -m 0644 "${SCRIPT_DIR}/nectarlink.desktop" "${PKG_ROOT}/usr/share/applications/nectarlink.desktop"
-install -m 0644 "${SCRIPT_DIR}/org.nectarlink.desktop.metainfo.xml" "${PKG_ROOT}/usr/share/metainfo/org.nectarlink.desktop.metainfo.xml"
+install -m 0644 "${SCRIPT_DIR}/syndic.desktop" "${PKG_ROOT}/usr/share/applications/syndic.desktop"
+install -m 0644 "${SCRIPT_DIR}/org.syndic.desktop.metainfo.xml" "${PKG_ROOT}/usr/share/metainfo/org.syndic.desktop.metainfo.xml"
 
 if [[ -f "${REPO_ROOT}/assets/brand/icon-512.png" ]]; then
-    install -m 0644 "${REPO_ROOT}/assets/brand/icon-512.png" "${PKG_ROOT}/usr/share/icons/hicolor/512x512/apps/nectarlink.png"
-    install -m 0644 "${REPO_ROOT}/assets/brand/icon-512.png" "${PKG_ROOT}/usr/share/icons/hicolor/256x256/apps/nectarlink.png"
+    install -m 0644 "${REPO_ROOT}/assets/brand/icon-512.png" "${PKG_ROOT}/usr/share/icons/hicolor/512x512/apps/syndic.png"
+    install -m 0644 "${REPO_ROOT}/assets/brand/icon-512.png" "${PKG_ROOT}/usr/share/icons/hicolor/256x256/apps/syndic.png"
 fi
 if [[ -f "${REPO_ROOT}/assets/brand/icon.svg" ]]; then
-    install -m 0644 "${REPO_ROOT}/assets/brand/icon.svg" "${PKG_ROOT}/usr/share/icons/hicolor/scalable/apps/nectarlink.svg"
+    install -m 0644 "${REPO_ROOT}/assets/brand/icon.svg" "${PKG_ROOT}/usr/share/icons/hicolor/scalable/apps/syndic.svg"
 fi
 
 QT_DEPENDS=""
@@ -101,8 +101,8 @@ bundle_private_qt_if_needed() {
         return 0
     fi
 
-    echo "Bundling private Qt runtime from ${qt_libs} into /usr/lib/nectarlink..."
-    local dest="${PKG_ROOT}/usr/lib/nectarlink"
+    echo "Bundling private Qt runtime from ${qt_libs} into /usr/lib/syndic..."
+    local dest="${PKG_ROOT}/usr/lib/syndic"
     mkdir -p "${dest}/lib" "${dest}/plugins" "${dest}/qml"
 
     local pattern

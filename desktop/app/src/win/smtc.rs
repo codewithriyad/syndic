@@ -17,7 +17,7 @@ use std::{
     time::SystemTime,
 };
 
-use nectarlink_core::{DeviceId, MediaAction};
+use syndic_core::{DeviceId, MediaAction};
 use windows::{
     Foundation::{TimeSpan, TypedEventHandler},
     Media::{

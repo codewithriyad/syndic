@@ -15,7 +15,7 @@ use std::{
 };
 
 use data_encoding::BASE64;
-use nectarlink_core::{
+use syndic_core::{
     CLIP_MAX_IMAGE_BYTES, ClipKind, ClipSuggestion, ClipboardItemKind, DeviceId, Error, FeatureState,
     LinkState, Node, NodeEvent,
 };
@@ -404,7 +404,7 @@ pub fn run_last_suggestion() {
             Ok(())
         }
         ClipKind::TrackingNumber => {
-            crate::win::shell::open_url(&nectarlink_core::tracking_search_url(&suggestion.target))
+            crate::win::shell::open_url(&syndic_core::tracking_search_url(&suggestion.target))
         }
         ClipKind::Email => crate::win::shell::open_mailto(&suggestion.target),
     };

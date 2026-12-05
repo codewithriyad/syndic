@@ -589,9 +589,9 @@ impl cxx_qt::Initialize for qobject::Preferences {
             .on_timeline_retention_days_changed(|p| {
                 let days = p.timeline_retention_days.max(0) as u32;
                 if let Some(node) = core_host::node() {
-                    let _ = node.set_timeline_retention(nectarlink_core::TimelineRetention {
+                    let _ = node.set_timeline_retention(syndic_core::TimelineRetention {
                         max_days: days,
-                        max_entries: nectarlink_core::DEFAULT_TIMELINE_MAX_ENTRIES,
+                        max_entries: syndic_core::DEFAULT_TIMELINE_MAX_ENTRIES,
                     });
                 }
                 p.save();

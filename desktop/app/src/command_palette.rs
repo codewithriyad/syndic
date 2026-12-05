@@ -12,7 +12,7 @@
 use crate::i18n::tr;
 use std::{collections::HashSet, path::PathBuf, sync::Mutex, time::Instant};
 
-use nectarlink_core::{ClipboardItemKind, DeviceId, LinkState, PhoneToggleValue, TimelineKind};
+use syndic_core::{ClipboardItemKind, DeviceId, LinkState, PhoneToggleValue, TimelineKind};
 use serde_json::{Value, json};
 
 use crate::{
@@ -605,19 +605,19 @@ fn build_candidates() -> Vec<PaletteCandidate> {
     });
     let (link_title, link_sub, link_badge, link_keywords) = match crate::links::handoff_from_clipboard() {
         Some(h) => match h.kind {
-            nectarlink_core::HandoffKind::MapLocation => (
+            syndic_core::HandoffKind::MapLocation => (
                 tr!("CommandPalette", "Open copied location in Maps on phone"),
                 h.label,
                 tr!("CommandPalette", "Handoff · Map"),
                 "open copied link map location address directions geo handoff phone".to_owned(),
             ),
-            nectarlink_core::HandoffKind::VideoLink => (
+            syndic_core::HandoffKind::VideoLink => (
                 tr!("CommandPalette", "Continue copied video on phone"),
                 h.label,
                 tr!("CommandPalette", "Handoff · Video"),
                 "open copied link video youtube timestamp watch continue handoff phone".to_owned(),
             ),
-            nectarlink_core::HandoffKind::WebLink => (
+            syndic_core::HandoffKind::WebLink => (
                 tr!("CommandPalette", "Open copied link on phone"),
                 h.label,
                 "Handoff".to_owned(),
@@ -1100,9 +1100,9 @@ fn build_candidates() -> Vec<PaletteCandidate> {
         }
 
         let timeline_entries = node
-            .timeline_page(&nectarlink_core::TimelineQuery {
+            .timeline_page(&syndic_core::TimelineQuery {
                 limit: 20,
-                ..nectarlink_core::TimelineQuery::default()
+                ..syndic_core::TimelineQuery::default()
             })
             .map(|p| p.entries)
             .unwrap_or_default();
@@ -1152,8 +1152,8 @@ fn build_candidates() -> Vec<PaletteCandidate> {
 /// list: copy a number anywhere, open the palette with its shortcut, press
 /// Enter (#83). Nothing when the clipboard holds no number or no phone is paired.
 fn clipboard_number_candidates(candidates: &[PaletteCandidate], clip: &str) -> Vec<PaletteCandidate> {
-    let Some(number) = nectarlink_core::classify_clip(clip)
-        .filter(|s| s.kind == nectarlink_core::ClipKind::PhoneNumber)
+    let Some(number) = syndic_core::classify_clip(clip)
+        .filter(|s| s.kind == syndic_core::ClipKind::PhoneNumber)
         .map(|s| s.target)
     else {
         return Vec::new();

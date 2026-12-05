@@ -31,49 +31,49 @@ if [[ -z "${QMAKE:-}" ]]; then
     fi
 fi
 
-BIN_PATH="${BIN_PATH:-${REPO_ROOT}/target/release/nectarlink-desktop}"
+BIN_PATH="${BIN_PATH:-${REPO_ROOT}/target/release/syndic-desktop}"
 if [[ ! -f "${BIN_PATH}" ]]; then
-    echo "Building nectarlink-desktop (release)..."
-    (cd "${REPO_ROOT}" && cargo build --release -p nectarlink-desktop)
+    echo "Building syndic-desktop (release)..."
+    (cd "${REPO_ROOT}" && cargo build --release -p syndic-desktop)
 fi
 
-STAGE_DIR="$(mktemp -d -t nectarlink-appimage-XXXXXX)"
+STAGE_DIR="$(mktemp -d -t syndic-appimage-XXXXXX)"
 trap 'rm -rf "${STAGE_DIR}"' EXIT
 
-APPDIR="${STAGE_DIR}/NectarLink.AppDir"
+APPDIR="${STAGE_DIR}/Syndic.AppDir"
 mkdir -p \
     "${APPDIR}/usr/bin" \
     "${APPDIR}/usr/lib" \
-    "${APPDIR}/usr/share/nectarlink" \
+    "${APPDIR}/usr/share/syndic" \
     "${APPDIR}/usr/share/applications" \
     "${APPDIR}/usr/share/metainfo" \
     "${APPDIR}/usr/share/icons/hicolor/256x256/apps" \
     "${APPDIR}/usr/share/icons/hicolor/512x512/apps" \
     "${APPDIR}/usr/share/icons/hicolor/scalable/apps"
 
-install -m 0755 "${BIN_PATH}" "${APPDIR}/usr/bin/nectarlink-desktop"
-for adapter in "$(dirname "${BIN_PATH}")"/libnectarlink-video-ffmpeg*.so; do
+install -m 0755 "${BIN_PATH}" "${APPDIR}/usr/bin/syndic-desktop"
+for adapter in "$(dirname "${BIN_PATH}")"/libsyndic-video-ffmpeg*.so; do
     [[ ! -f "${adapter}" ]] || install -m 0755 "${adapter}" "${APPDIR}/usr/bin/"
 done
 
-for qm in "$(dirname "${BIN_PATH}")"/nectarlink_*.qm; do
+for qm in "$(dirname "${BIN_PATH}")"/syndic_*.qm; do
     if [[ -f "${qm}" ]]; then
-        install -m 0644 "${qm}" "${APPDIR}/usr/share/nectarlink/$(basename "${qm}")"
+        install -m 0644 "${qm}" "${APPDIR}/usr/share/syndic/$(basename "${qm}")"
     fi
 done
 
-install -m 0644 "${SCRIPT_DIR}/nectarlink.desktop" "${APPDIR}/usr/share/applications/nectarlink.desktop"
-install -m 0644 "${SCRIPT_DIR}/nectarlink.desktop" "${APPDIR}/nectarlink.desktop"
-install -m 0644 "${SCRIPT_DIR}/org.nectarlink.desktop.metainfo.xml" "${APPDIR}/usr/share/metainfo/org.nectarlink.desktop.metainfo.xml"
+install -m 0644 "${SCRIPT_DIR}/syndic.desktop" "${APPDIR}/usr/share/applications/syndic.desktop"
+install -m 0644 "${SCRIPT_DIR}/syndic.desktop" "${APPDIR}/syndic.desktop"
+install -m 0644 "${SCRIPT_DIR}/org.syndic.desktop.metainfo.xml" "${APPDIR}/usr/share/metainfo/org.syndic.desktop.metainfo.xml"
 
 if [[ -f "${REPO_ROOT}/assets/brand/icon.svg" ]]; then
-    install -m 0644 "${REPO_ROOT}/assets/brand/icon.svg" "${APPDIR}/usr/share/icons/hicolor/scalable/apps/nectarlink.svg"
-    install -m 0644 "${REPO_ROOT}/assets/brand/icon.svg" "${APPDIR}/nectarlink.svg"
+    install -m 0644 "${REPO_ROOT}/assets/brand/icon.svg" "${APPDIR}/usr/share/icons/hicolor/scalable/apps/syndic.svg"
+    install -m 0644 "${REPO_ROOT}/assets/brand/icon.svg" "${APPDIR}/syndic.svg"
 fi
 if [[ -f "${REPO_ROOT}/assets/brand/icon-512.png" ]]; then
-    install -m 0644 "${REPO_ROOT}/assets/brand/icon-512.png" "${APPDIR}/usr/share/icons/hicolor/512x512/apps/nectarlink.png"
-    install -m 0644 "${REPO_ROOT}/assets/brand/icon-512.png" "${APPDIR}/usr/share/icons/hicolor/256x256/apps/nectarlink.png"
-    install -m 0644 "${REPO_ROOT}/assets/brand/icon-512.png" "${APPDIR}/nectarlink.png"
+    install -m 0644 "${REPO_ROOT}/assets/brand/icon-512.png" "${APPDIR}/usr/share/icons/hicolor/512x512/apps/syndic.png"
+    install -m 0644 "${REPO_ROOT}/assets/brand/icon-512.png" "${APPDIR}/usr/share/icons/hicolor/256x256/apps/syndic.png"
+    install -m 0644 "${REPO_ROOT}/assets/brand/icon-512.png" "${APPDIR}/syndic.png"
 fi
 
 bundle_qt_runtime() {
@@ -161,7 +161,7 @@ export PATH="${HERE}/usr/bin:${PATH}"
 export LD_LIBRARY_PATH="${HERE}/usr/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
 export QT_PLUGIN_PATH="${HERE}/usr/plugins${QT_PLUGIN_PATH:+:${QT_PLUGIN_PATH}}"
 export QML2_IMPORT_PATH="${HERE}/usr/qml${QML2_IMPORT_PATH:+:${QML2_IMPORT_PATH}}"
-exec "${HERE}/usr/bin/nectarlink-desktop" "$@"
+exec "${HERE}/usr/bin/syndic-desktop" "$@"
 EOF
 chmod 0755 "${APPDIR}/AppRun"
 

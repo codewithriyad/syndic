@@ -512,7 +512,7 @@ pub(crate) fn encode_cf_html(fragment: &str) -> Vec<u8> {
 pub(crate) fn decode_cf_html(bytes: &[u8]) -> Option<String> {
     let end = bytes.iter().rposition(|&b| b != 0).map_or(0, |i| i + 1);
     let raw = &bytes[..end];
-    if raw.is_empty() || raw.len() > nectarlink_core::CLIP_MAX_BYTES {
+    if raw.is_empty() || raw.len() > syndic_core::CLIP_MAX_BYTES {
         return None;
     }
     let text = std::str::from_utf8(raw).ok()?;
@@ -568,7 +568,7 @@ pub(crate) fn encode_cf_rtf(rtf: &str) -> Vec<u8> {
 pub(crate) fn decode_cf_rtf(bytes: &[u8]) -> Option<String> {
     let end = bytes.iter().rposition(|&b| b != 0).map_or(0, |i| i + 1);
     let raw = &bytes[..end];
-    if raw.is_empty() || raw.len() > nectarlink_core::CLIP_MAX_BYTES {
+    if raw.is_empty() || raw.len() > syndic_core::CLIP_MAX_BYTES {
         return None;
     }
     let s = std::str::from_utf8(raw).ok()?.trim();

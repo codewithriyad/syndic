@@ -69,7 +69,7 @@ pub struct Update {
 
 /// The scheduled task the installer registers (see the module docs).
 pub const TASK: &str = "Syndic Update";
-/// What the task runs: `nectarlink-desktop.exe --update-service`.
+/// What the task runs: `syndic-desktop.exe --update-service`.
 pub const SERVICE_ARG: &str = "--update-service";
 /// How long nobody may have used the PC before an update installs by itself.
 const QUIET_FOR: Duration = Duration::from_secs(10 * 60);
@@ -256,13 +256,13 @@ fn detect_linux_install_kind() -> LinuxInstallKind {
     }
     if let Ok(exe) = std::env::current_exe() {
         let resolved = std::fs::canonicalize(&exe).unwrap_or(exe);
-        if resolved.starts_with("/opt/nectarlink")
-            || resolved.parent().and_then(|p| p.file_name()).is_some_and(|n| n == "nectarlink-app")
+        if resolved.starts_with("/opt/syndic")
+            || resolved.parent().and_then(|p| p.file_name()).is_some_and(|n| n == "syndic-app")
         {
             return LinuxInstallKind::Tarball;
         }
     }
-    if Path::new("/var/lib/dpkg/info/nectarlink.list").is_file() {
+    if Path::new("/var/lib/dpkg/info/syndic.list").is_file() {
         return LinuxInstallKind::Deb;
     }
     if rpm_installed() {
@@ -272,11 +272,11 @@ fn detect_linux_install_kind() -> LinuxInstallKind {
     LinuxInstallKind::Tarball
 }
 
-/// Whether the `nectarlink` RPM package is installed.
+/// Whether the `syndic` RPM package is installed.
 #[cfg(target_os = "linux")]
 fn rpm_installed() -> bool {
     std::process::Command::new("rpm")
-        .args(["-q", "--quiet", "nectarlink"])
+        .args(["-q", "--quiet", "syndic"])
         .stdin(std::process::Stdio::null())
         .stdout(std::process::Stdio::null())
         .stderr(std::process::Stdio::null())
@@ -337,8 +337,8 @@ fn newer_release_for(release: Release, current: &str, suffix: &str) -> Option<Up
     let installer = release.assets.iter().find(|a| {
         a.name.ends_with(suffix)
             && (a.name.starts_with("Syndic-")
-                || a.name.starts_with("nectarlink_")
-                || a.name.starts_with("nectarlink-"))
+                || a.name.starts_with("syndic_")
+                || a.name.starts_with("syndic-"))
             && a.name.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '.' | '_'))
             && !a.name.contains("..")
             && a.browser_download_url.starts_with(RELEASE_DOWNLOADS)
@@ -405,7 +405,7 @@ fn quiet() -> bool {
         s.transfers.iter().any(|t| {
             matches!(
                 t.transfer.state,
-                nectarlink_core::TransferState::Running | nectarlink_core::TransferState::Waiting
+                syndic_core::TransferState::Running | syndic_core::TransferState::Waiting
             )
         })
     });
@@ -513,10 +513,10 @@ fn current_euid() -> u32 {
 #[cfg(not(windows))]
 fn staging_dir() -> PathBuf {
     if let Some(base) = dirs::cache_dir().filter(|p| p.is_absolute()) {
-        base.join("nectarlink").join("updates")
+        base.join("syndic").join("updates")
     } else {
         let uid = current_euid();
-        std::env::temp_dir().join(format!("nectarlink-{uid}")).join("updates")
+        std::env::temp_dir().join(format!("syndic-{uid}")).join("updates")
     }
 }
 
@@ -803,7 +803,7 @@ fn remove_old_service_dirs(parent: &Path) {
     let Ok(entries) = std::fs::read_dir(parent) else { return };
     for entry in entries.flatten() {
         let is_dir = entry.file_type().is_ok_and(|t| t.is_dir() && !t.is_symlink());
-        if is_dir && entry.file_name().to_string_lossy().starts_with("nectarlink-update-") {
+        if is_dir && entry.file_name().to_string_lossy().starts_with("syndic-update-") {
             let _ = std::fs::remove_dir_all(entry.path());
         }
     }
@@ -822,7 +822,7 @@ fn service_dir() -> std::io::Result<PathBuf> {
     if !crate::win::secure_random(&mut random) {
         return Err(std::io::Error::other("no secure random source"));
     }
-    let name = format!("nectarlink-update-{}", random.iter().map(|b| format!("{b:02x}")).collect::<String>());
+    let name = format!("syndic-update-{}", random.iter().map(|b| format!("{b:02x}")).collect::<String>());
     let dir = parent.join(name);
     std::fs::create_dir(&dir)?;
     Ok(dir)
@@ -837,7 +837,7 @@ fn service_dir() -> std::io::Result<PathBuf> {
     if !crate::win::secure_random(&mut random) {
         return Err(std::io::Error::other("no secure random source"));
     }
-    let name = format!("nectarlink-update-{}", random.iter().map(|b| format!("{b:02x}")).collect::<String>());
+    let name = format!("syndic-update-{}", random.iter().map(|b| format!("{b:02x}")).collect::<String>());
     let dir = parent.join(name);
     std::fs::DirBuilder::new().mode(0o700).create(&dir)?;
     Ok(dir)
@@ -895,16 +895,16 @@ fn install_with_prompt(update: &Update, staged: &Path) -> Result<(), String> {
 }
 
 /// Root-executed shell script that copies a user-staged `.deb` into a
-/// root-owned `0700` directory (`/var/cache/nectarlink-update`), verifies its
+/// root-owned `0700` directory (`/var/cache/syndic-update`), verifies its
 /// SHA-256 digest as root on the root-owned copy, and only then runs
 /// `dpkg -i`. Prevents TOCTOU replacement in the user-writable cache directory.
 #[cfg(target_os = "linux")]
 const PRIVILEGED_DEB_INSTALL_SCRIPT: &str = "\
-dir=\"/var/cache/nectarlink-update\"\n\
+dir=\"/var/cache/syndic-update\"\n\
 rm -rf -- \"$dir\"\n\
 install -d -m 0700 -o 0 -g 0 \"$dir\"\n\
 trap 'rm -rf -- \"$dir\"' EXIT\n\
-dst=\"$dir/nectarlink-update.deb\"\n\
+dst=\"$dir/syndic-update.deb\"\n\
 install -m 0600 -o 0 -g 0 \"$1\" \"$dst\"\n\
 printf '%s  %s\\n' \"$2\" \"$dst\" | sha256sum -c --status -\n\
 apt-get install -y -- \"$dst\" || dpkg -i -- \"$dst\"\n";
@@ -920,11 +920,11 @@ else rpm -U --replacepkgs -- \"$1\"; fi";
 /// The `.rpm` counterpart of [`PRIVILEGED_DEB_INSTALL_SCRIPT`].
 #[cfg(target_os = "linux")]
 const PRIVILEGED_RPM_INSTALL_SCRIPT: &str = "\
-dir=\"/var/cache/nectarlink-update\"\n\
+dir=\"/var/cache/syndic-update\"\n\
 rm -rf -- \"$dir\"\n\
 install -d -m 0700 -o 0 -g 0 \"$dir\"\n\
 trap 'rm -rf -- \"$dir\"' EXIT\n\
-dst=\"$dir/nectarlink-update.rpm\"\n\
+dst=\"$dir/syndic-update.rpm\"\n\
 install -m 0600 -o 0 -g 0 \"$1\" \"$dst\"\n\
 printf '%s  %s\\n' \"$2\" \"$dst\" | sha256sum -c --status -\n\
 set -- \"$dst\"\n\
@@ -934,11 +934,11 @@ else rpm -U --replacepkgs -- \"$1\"; fi\n";
 
 #[cfg(target_os = "linux")]
 const PRIVILEGED_TAR_INSTALL_SCRIPT: &str = "\
-dir=\"/var/cache/nectarlink-update\"\n\
+dir=\"/var/cache/syndic-update\"\n\
 rm -rf -- \"$dir\"\n\
 install -d -m 0700 -o 0 -g 0 \"$dir\"\n\
 trap 'rm -rf -- \"$dir\"' EXIT\n\
-dst=\"$dir/nectarlink-update.tar.gz\"\n\
+dst=\"$dir/syndic-update.tar.gz\"\n\
 install -m 0600 -o 0 -g 0 \"$1\" \"$dst\"\n\
 printf '%s  %s\\n' \"$2\" \"$dst\" | sha256sum -c --status -\n\
 tar -C \"$dir\" -xzf \"$dst\"\n\
@@ -1205,12 +1205,12 @@ mod tests {
                         "https://github.com/codewithriyad/syndic/releases/download/v9/appimage-x64".into(),
                 },
                 Asset {
-                    name: "nectarlink_9.0.0_amd64.deb".into(),
+                    name: "syndic_9.0.0_amd64.deb".into(),
                     browser_download_url:
                         "https://github.com/codewithriyad/syndic/releases/download/v9/deb-amd64".into(),
                 },
                 Asset {
-                    name: "nectarlink-9.0.0-1.x86_64.rpm".into(),
+                    name: "syndic-9.0.0-1.x86_64.rpm".into(),
                     browser_download_url:
                         "https://github.com/codewithriyad/syndic/releases/download/v9/rpm-x86_64".into(),
                 },
@@ -1226,16 +1226,16 @@ mod tests {
     #[test]
     fn the_relauncher_waits_for_the_version_then_opens_the_app() {
         let script = relauncher_script(
-            r"C:\Program Files\Syndic\nectarlink-desktop.exe",
+            r"C:\Program Files\Syndic\syndic-desktop.exe",
             "0.2.0",
             "--minimized --updated",
         );
         assert!(script.contains("$installed -eq '0.2.0'"));
         assert!(script.contains("Syndic-*-setup"));
         assert!(script.contains(
-            r"Start-Process -FilePath 'C:\Program Files\Syndic\nectarlink-desktop.exe' -ArgumentList '--minimized --updated'"
+            r"Start-Process -FilePath 'C:\Program Files\Syndic\syndic-desktop.exe' -ArgumentList '--minimized --updated'"
         ));
-        let shown = relauncher_script(r"C:\Program Files\Syndic\nectarlink-desktop.exe", "0.2.0", "");
+        let shown = relauncher_script(r"C:\Program Files\Syndic\syndic-desktop.exe", "0.2.0", "");
         assert!(!shown.contains("-ArgumentList"));
     }
 
@@ -1258,9 +1258,9 @@ mod tests {
 
     #[test]
     fn the_relauncher_refuses_paths_and_versions_that_could_break_its_quotes() {
-        let odd = Path::new(r"C:\Program Files\it's\nectarlink-desktop.exe");
+        let odd = Path::new(r"C:\Program Files\it's\syndic-desktop.exe");
         assert!(spawn_relauncher(odd, "0.2.0", false).is_err());
-        let fine = Path::new(r"C:\Program Files\Syndic\nectarlink-desktop.exe");
+        let fine = Path::new(r"C:\Program Files\Syndic\syndic-desktop.exe");
         assert!(spawn_relauncher(fine, "0.2.0'; Remove-Item x; '", false).is_err());
     }
 
@@ -1297,7 +1297,7 @@ mod tests {
         assert!(newer_release(no_sums, "0.0.1").is_none());
         // Files anywhere but our own releases are never downloaded.
         for elsewhere in
-            ["https://example.com/setup", "https://github.com/someone/nectarlink/releases/download/v9/setup"]
+            ["https://example.com/setup", "https://github.com/someone/syndic/releases/download/v9/setup"]
         {
             let mut moved = release("v9.0.0");
             moved.assets[0].browser_download_url = elsewhere.into();
@@ -1322,7 +1322,7 @@ mod tests {
         assert_eq!(
             (deb.installer_name.as_str(), deb.installer_url.as_str()),
             (
-                "nectarlink_9.0.0_amd64.deb",
+                "syndic_9.0.0_amd64.deb",
                 "https://github.com/codewithriyad/syndic/releases/download/v9/deb-amd64"
             )
         );
@@ -1336,7 +1336,7 @@ mod tests {
             assert!(PRIVILEGED_DEB_INSTALL_SCRIPT.contains("sha256sum -c --status -"));
             assert!(PRIVILEGED_DEB_INSTALL_SCRIPT.contains("dpkg -i -- \"$dst\""));
             let rpm = newer_release_linux_kind(release("v9.0.0"), "0.0.1", LinuxInstallKind::Rpm).unwrap();
-            assert_eq!(rpm.installer_name, "nectarlink-9.0.0-1.x86_64.rpm");
+            assert_eq!(rpm.installer_name, "syndic-9.0.0-1.x86_64.rpm");
             assert!(PRIVILEGED_RPM_INSTALL_SCRIPT.contains("sha256sum -c --status -"));
             assert!(PRIVILEGED_RPM_INSTALL_SCRIPT.contains("dnf install -y --nogpgcheck -- \"$1\""));
             // An RPM install never falls back to a tarball, a second copy in /opt.
@@ -1351,7 +1351,7 @@ mod tests {
     }
 
     #[test]
-    fn linux_staging_dir_is_absolute_and_under_nectarlink_updates() {
+    fn linux_staging_dir_is_absolute_and_under_syndic_updates() {
         let dir = staging_dir();
         assert!(dir.is_absolute(), "staging_dir must be absolute: {}", dir.display());
         assert!(dir.ends_with("updates"));

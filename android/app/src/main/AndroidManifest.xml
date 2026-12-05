@@ -128,7 +128,7 @@
     <uses-feature android:name="android.hardware.sensor.gyroscope" android:required="false" />
 
     <application
-        android:name=".NectarlinkApplication"
+        android:name=".SyndicApplication"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -153,7 +153,7 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="nectarlink" android:host="pair" />
+                <data android:scheme="syndic" android:host="pair" />
             </intent-filter>
         </activity>
 

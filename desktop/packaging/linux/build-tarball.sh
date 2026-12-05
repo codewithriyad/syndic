@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Builds a portable Linux tarball for NectarLink Desktop:
+# Builds a portable Linux tarball for Syndic Desktop:
 #   dist/Syndic-<version>-linux-<arch>.tar.gz
 # including install.sh and uninstall.sh helper scripts.
 
@@ -27,38 +27,38 @@ if [[ -z "${QMAKE:-}" ]]; then
     fi
 fi
 
-BIN_PATH="${BIN_PATH:-${REPO_ROOT}/target/release/nectarlink-desktop}"
+BIN_PATH="${BIN_PATH:-${REPO_ROOT}/target/release/syndic-desktop}"
 if [[ ! -f "${BIN_PATH}" ]]; then
-    echo "Building nectarlink-desktop (release)..."
-    (cd "${REPO_ROOT}" && cargo build --release -p nectarlink-desktop)
+    echo "Building syndic-desktop (release)..."
+    (cd "${REPO_ROOT}" && cargo build --release -p syndic-desktop)
 fi
 
-STAGE_DIR="$(mktemp -d -t nectarlink-tar-XXXXXX)"
+STAGE_DIR="$(mktemp -d -t syndic-tar-XXXXXX)"
 trap 'rm -rf "${STAGE_DIR}"' EXIT
 
 BUNDLE_NAME="Syndic-${VERSION}-linux-${ARCH}"
 BUNDLE_DIR="${STAGE_DIR}/${BUNDLE_NAME}"
-mkdir -p "${BUNDLE_DIR}/share/applications" "${BUNDLE_DIR}/share/metainfo" "${BUNDLE_DIR}/share/icons" "${BUNDLE_DIR}/share/nectarlink"
+mkdir -p "${BUNDLE_DIR}/share/applications" "${BUNDLE_DIR}/share/metainfo" "${BUNDLE_DIR}/share/icons" "${BUNDLE_DIR}/share/syndic"
 
-install -m 0755 "${BIN_PATH}" "${BUNDLE_DIR}/nectarlink-desktop"
-for adapter in "$(dirname "${BIN_PATH}")"/libnectarlink-video-ffmpeg*.so; do
+install -m 0755 "${BIN_PATH}" "${BUNDLE_DIR}/syndic-desktop"
+for adapter in "$(dirname "${BIN_PATH}")"/libsyndic-video-ffmpeg*.so; do
     [[ ! -f "${adapter}" ]] || install -m 0755 "${adapter}" "${BUNDLE_DIR}/"
 done
 printf '%s\n' "${VERSION}" > "${BUNDLE_DIR}/VERSION"
-for qm in "$(dirname "${BIN_PATH}")"/nectarlink_*.qm; do
+for qm in "$(dirname "${BIN_PATH}")"/syndic_*.qm; do
     if [[ -f "${qm}" ]]; then
         install -m 0644 "${qm}" "${BUNDLE_DIR}/$(basename "${qm}")"
-        install -m 0644 "${qm}" "${BUNDLE_DIR}/share/nectarlink/$(basename "${qm}")"
+        install -m 0644 "${qm}" "${BUNDLE_DIR}/share/syndic/$(basename "${qm}")"
     fi
 done
-install -m 0644 "${SCRIPT_DIR}/nectarlink.desktop" "${BUNDLE_DIR}/share/applications/nectarlink.desktop"
-install -m 0644 "${SCRIPT_DIR}/org.nectarlink.desktop.metainfo.xml" "${BUNDLE_DIR}/share/metainfo/org.nectarlink.desktop.metainfo.xml"
+install -m 0644 "${SCRIPT_DIR}/syndic.desktop" "${BUNDLE_DIR}/share/applications/syndic.desktop"
+install -m 0644 "${SCRIPT_DIR}/org.syndic.desktop.metainfo.xml" "${BUNDLE_DIR}/share/metainfo/org.syndic.desktop.metainfo.xml"
 
 if [[ -f "${REPO_ROOT}/assets/brand/icon.svg" ]]; then
-    install -m 0644 "${REPO_ROOT}/assets/brand/icon.svg" "${BUNDLE_DIR}/share/icons/nectarlink.svg"
+    install -m 0644 "${REPO_ROOT}/assets/brand/icon.svg" "${BUNDLE_DIR}/share/icons/syndic.svg"
 fi
 if [[ -f "${REPO_ROOT}/assets/brand/icon-512.png" ]]; then
-    install -m 0644 "${REPO_ROOT}/assets/brand/icon-512.png" "${BUNDLE_DIR}/share/icons/nectarlink.png"
+    install -m 0644 "${REPO_ROOT}/assets/brand/icon-512.png" "${BUNDLE_DIR}/share/icons/syndic.png"
 fi
 
 bundle_private_qt_if_needed() {
@@ -146,15 +146,15 @@ set -euo pipefail
 SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 if [[ "${EUID:-$(id -u)}" -eq 0 ]]; then
-    PREFIX="/opt/nectarlink"
-    BIN_LINK="/usr/local/bin/nectarlink-desktop"
+    PREFIX="/opt/syndic"
+    BIN_LINK="/usr/local/bin/syndic-desktop"
     APPS_DIR="/usr/share/applications"
     META_DIR="/usr/share/metainfo"
     ICON_DIR="/usr/share/icons/hicolor/scalable/apps"
     PNG_ICON_DIR="/usr/share/icons/hicolor/512x512/apps"
 else
     PREFIX="${XDG_DATA_HOME:-$HOME/.local/share}/syndic-app"
-    BIN_LINK="${HOME}/.local/bin/nectarlink-desktop"
+    BIN_LINK="${HOME}/.local/bin/syndic-desktop"
     APPS_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
     META_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/metainfo"
     ICON_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor/scalable/apps"
@@ -162,8 +162,8 @@ else
 fi
 
 mkdir -p "${PREFIX}" "$(dirname "${BIN_LINK}")" "${APPS_DIR}" "${META_DIR}" "${ICON_DIR}" "${PNG_ICON_DIR}"
-install -m 0755 "${SELF_DIR}/nectarlink-desktop" "${PREFIX}/nectarlink-desktop"
-for adapter in "${SELF_DIR}"/libnectarlink-video-ffmpeg*.so; do
+install -m 0755 "${SELF_DIR}/syndic-desktop" "${PREFIX}/syndic-desktop"
+for adapter in "${SELF_DIR}"/libsyndic-video-ffmpeg*.so; do
     [[ ! -f "${adapter}" ]] || install -m 0755 "${adapter}" "${PREFIX}/"
 done
 [[ -f "${SELF_DIR}/VERSION" ]] && install -m 0644 "${SELF_DIR}/VERSION" "${PREFIX}/VERSION"
@@ -174,7 +174,7 @@ for dir in lib plugins qml; do
         cp -a "${SELF_DIR}/${dir}" "${PREFIX}/${dir}"
     fi
 done
-for qm in "${SELF_DIR}"/nectarlink_*.qm; do
+for qm in "${SELF_DIR}"/syndic_*.qm; do
     [[ -f "${qm}" ]] && install -m 0644 "${qm}" "${PREFIX}/$(basename "${qm}")"
 done
 if [[ -d "${PREFIX}/lib" ]]; then
@@ -186,16 +186,16 @@ if [[ -d "${PREFIX}/lib" ]]; then
 export LD_LIBRARY_PATH="${PREFIX}/lib\${LD_LIBRARY_PATH:+:\${LD_LIBRARY_PATH}}"
 export QT_PLUGIN_PATH="${PREFIX}/plugins\${QT_PLUGIN_PATH:+:\${QT_PLUGIN_PATH}}"
 export QML2_IMPORT_PATH="${PREFIX}/qml\${QML2_IMPORT_PATH:+:\${QML2_IMPORT_PATH}}"
-exec "${PREFIX}/nectarlink-desktop" "\$@"
+exec "${PREFIX}/syndic-desktop" "\$@"
 WRAPEOF
     chmod 0755 "${BIN_LINK}"
 else
-    ln -sf "${PREFIX}/nectarlink-desktop" "${BIN_LINK}"
+    ln -sf "${PREFIX}/syndic-desktop" "${BIN_LINK}"
 fi
-install -m 0644 "${SELF_DIR}/share/applications/nectarlink.desktop" "${APPS_DIR}/nectarlink.desktop"
-install -m 0644 "${SELF_DIR}/share/metainfo/org.nectarlink.desktop.metainfo.xml" "${META_DIR}/org.nectarlink.desktop.metainfo.xml"
-[[ -f "${SELF_DIR}/share/icons/nectarlink.svg" ]] && install -m 0644 "${SELF_DIR}/share/icons/nectarlink.svg" "${ICON_DIR}/nectarlink.svg"
-[[ -f "${SELF_DIR}/share/icons/nectarlink.png" ]] && install -m 0644 "${SELF_DIR}/share/icons/nectarlink.png" "${PNG_ICON_DIR}/nectarlink.png"
+install -m 0644 "${SELF_DIR}/share/applications/syndic.desktop" "${APPS_DIR}/syndic.desktop"
+install -m 0644 "${SELF_DIR}/share/metainfo/org.syndic.desktop.metainfo.xml" "${META_DIR}/org.syndic.desktop.metainfo.xml"
+[[ -f "${SELF_DIR}/share/icons/syndic.svg" ]] && install -m 0644 "${SELF_DIR}/share/icons/syndic.svg" "${ICON_DIR}/syndic.svg"
+[[ -f "${SELF_DIR}/share/icons/syndic.png" ]] && install -m 0644 "${SELF_DIR}/share/icons/syndic.png" "${PNG_ICON_DIR}/syndic.png"
 
 if command -v update-desktop-database >/dev/null 2>&1; then
     update-desktop-database -q "${APPS_DIR}" || true
@@ -209,20 +209,20 @@ cat > "${BUNDLE_DIR}/uninstall.sh" <<'EOF'
 set -euo pipefail
 
 if [[ "${EUID:-$(id -u)}" -eq 0 ]]; then
-    rm -rf /opt/nectarlink
-    rm -f /usr/local/bin/nectarlink-desktop
-    rm -f /usr/share/applications/nectarlink.desktop
-    rm -f /usr/share/metainfo/org.nectarlink.desktop.metainfo.xml
-    rm -f /usr/share/icons/hicolor/scalable/apps/nectarlink.svg
-    rm -f /usr/share/icons/hicolor/512x512/apps/nectarlink.png
+    rm -rf /opt/syndic
+    rm -f /usr/local/bin/syndic-desktop
+    rm -f /usr/share/applications/syndic.desktop
+    rm -f /usr/share/metainfo/org.syndic.desktop.metainfo.xml
+    rm -f /usr/share/icons/hicolor/scalable/apps/syndic.svg
+    rm -f /usr/share/icons/hicolor/512x512/apps/syndic.png
 else
     PREFIX="${XDG_DATA_HOME:-$HOME/.local/share}/syndic-app"
     rm -rf "${PREFIX}"
-    rm -f "${HOME}/.local/bin/nectarlink-desktop"
-    rm -f "${XDG_DATA_HOME:-$HOME/.local/share}/applications/nectarlink.desktop"
-    rm -f "${XDG_DATA_HOME:-$HOME/.local/share}/metainfo/org.nectarlink.desktop.metainfo.xml"
-    rm -f "${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor/scalable/apps/nectarlink.svg"
-    rm -f "${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor/512x512/apps/nectarlink.png"
+    rm -f "${HOME}/.local/bin/syndic-desktop"
+    rm -f "${XDG_DATA_HOME:-$HOME/.local/share}/applications/syndic.desktop"
+    rm -f "${XDG_DATA_HOME:-$HOME/.local/share}/metainfo/org.syndic.desktop.metainfo.xml"
+    rm -f "${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor/scalable/apps/syndic.svg"
+    rm -f "${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor/512x512/apps/syndic.png"
 fi
 echo "Uninstalled Syndic."
 EOF

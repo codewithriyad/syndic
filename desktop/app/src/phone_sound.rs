@@ -9,7 +9,7 @@ use std::{
     time::Duration,
 };
 
-use nectarlink_core::{
+use syndic_core::{
     DeviceId, Error, FeatureState, LinkState, MIRROR_SCREEN, MirrorAudioConfig, MirrorConfig, MirrorSink,
     MirrorStart,
 };

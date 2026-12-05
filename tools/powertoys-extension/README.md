@@ -1,6 +1,6 @@
-# NectarLink PowerToys Command Palette / PowerToys Run Extension (`nectarlink-ptrun`)
+# Syndic PowerToys Command Palette / PowerToys Run Extension (`syndic-ptrun`)
 
-`nectarlink-ptrun` is a standalone, zero-dependency Rust helper that connects Windows launcher tools (PowerToys Command Palette, PowerToys Run, Flow Launcher, Raycast for Windows) to NectarLink's [Local Authenticated API](../../docs/api.md).
+`syndic-ptrun` is a standalone, zero-dependency Rust helper that connects Windows launcher tools (PowerToys Command Palette, PowerToys Run, Flow Launcher, Raycast for Windows) to Syndic's [Local Authenticated API](../../docs/api.md).
 
 ## Building
 
@@ -10,17 +10,17 @@ cargo build --release --manifest-path tools/powertoys-extension/Cargo.toml
 
 ## Prerequisites
 
-1. Open **NectarLink → Settings → Local automation API** and turn on **Enable local automation API**.
-2. NectarLink writes `%LOCALAPPDATA%\Nectarlink\api-token.json` containing the loopback port (`53320`) and a 256-bit Bearer token.
+1. Open **Syndic → Settings → Local automation API** and turn on **Enable local automation API**.
+2. Syndic writes `%LOCALAPPDATA%\Syndic\api-token.json` containing the loopback port (`53320`) and a 256-bit Bearer token.
 
 ## Usage
 
 ### Querying Palette Items
 
 ```powershell
-nectarlink-ptrun query ""
-nectarlink-ptrun query "ring"
-nectarlink-ptrun query "https://nectarlink.dev"
+syndic-ptrun query ""
+syndic-ptrun query "ring"
+syndic-ptrun query "https://syndic.dev"
 ```
 
 Outputs a JSON array of palette commands (`send-clipboard`, `ring`, `camera` `photo`/`scan`, `send-url`, `send-text`, plus recent timeline items).
@@ -28,11 +28,11 @@ Outputs a JSON array of palette commands (`send-clipboard`, `ring`, `camera` `ph
 ### Invoking an Action
 
 ```powershell
-nectarlink-ptrun invoke ring
-nectarlink-ptrun invoke send-clipboard
-nectarlink-ptrun invoke camera photo
-nectarlink-ptrun invoke camera scan
-nectarlink-ptrun invoke send-url "https://nectarlink.dev"
-nectarlink-ptrun invoke send-text "Copied from PowerToys"
-nectarlink-ptrun invoke send-file "C:\Users\Alice\Desktop\notes.pdf"
+syndic-ptrun invoke ring
+syndic-ptrun invoke send-clipboard
+syndic-ptrun invoke camera photo
+syndic-ptrun invoke camera scan
+syndic-ptrun invoke send-url "https://syndic.dev"
+syndic-ptrun invoke send-text "Copied from PowerToys"
+syndic-ptrun invoke send-file "C:\Users\Alice\Desktop\notes.pdf"
 ```

@@ -20,7 +20,7 @@
 #   --package KIND     deb, rpm or tarball, instead of the one that fits
 #   --help             Show this
 #
-# NECTARLINK_ASSETS_DIR=/path takes the release files from a folder instead
+# SYNDIC_ASSETS_DIR=/path takes the release files from a folder instead
 # of GitHub (for testing).
 
 # Everything is in functions, called on the last line: piped into sh, the
@@ -32,10 +32,10 @@ MDNS_PORT=5353
 LOCALSEND_PORT=53317
 MIN_GLIBC="2.39"
 WEBCAM_NAME="Syndic Webcam"
-VCAM_MODULES_CONF="/etc/modules-load.d/nectarlink-vcam.conf"
-VCAM_MODPROBE_CONF="/etc/modprobe.d/nectarlink-vcam.conf"
-UINPUT_RULE="/etc/udev/rules.d/70-nectarlink-uinput.rules"
-UINPUT_MODULES_CONF="/etc/modules-load.d/nectarlink-uinput.conf"
+VCAM_MODULES_CONF="/etc/modules-load.d/syndic-vcam.conf"
+VCAM_MODPROBE_CONF="/etc/modprobe.d/syndic-vcam.conf"
+UINPUT_RULE="/etc/udev/rules.d/70-syndic-uinput.rules"
+UINPUT_MODULES_CONF="/etc/modules-load.d/syndic-uinput.conf"
 PRIVATE_NETS="192.168.0.0/16 10.0.0.0/8 172.16.0.0/12"
 
 STEP=0
@@ -235,8 +235,8 @@ check_system() {
 
 # Fetches $1 to file $2.
 fetch() {
-    if [ -n "${NECTARLINK_ASSETS_DIR:-}" ]; then
-        cp "$NECTARLINK_ASSETS_DIR/${1##*/}" "$2"
+    if [ -n "${SYNDIC_ASSETS_DIR:-}" ]; then
+        cp "$SYNDIC_ASSETS_DIR/${1##*/}" "$2"
     elif has curl; then
         curl --retry 5 --retry-delay 3 --retry-all-errors -fsSL --retry 3 -o "$2" "$1"
     elif has wget; then
@@ -250,8 +250,8 @@ find_release() {
     step "Finding the release"
     if [ -n "$WANT_VERSION" ]; then
         VERSION="$WANT_VERSION"
-    elif [ -n "${NECTARLINK_ASSETS_DIR:-}" ]; then
-        for f in "$NECTARLINK_ASSETS_DIR"/Syndic-*-linux-x86_64.tar.gz; do
+    elif [ -n "${SYNDIC_ASSETS_DIR:-}" ]; then
+        for f in "$SYNDIC_ASSETS_DIR"/Syndic-*-linux-x86_64.tar.gz; do
             [ -f "$f" ] || continue
             VERSION="${f##*/Syndic-}"
             VERSION="${VERSION%-linux-x86_64.tar.gz}"
@@ -324,7 +324,7 @@ install_app() {
                 run "$WORK/Syndic-$VERSION-linux-$ARCH/install.sh" || fail "the tarball's installer failed." "The messages above say why."
                 case ":$PATH:" in
                     *":$HOME/.local/bin:"*) ;;
-                    *) note "Add ~/.local/bin to your PATH to start it with nectarlink-desktop from a terminal." ;;
+                    *) note "Add ~/.local/bin to your PATH to start it with syndic-desktop from a terminal." ;;
                 esac
             fi
             ;;
@@ -482,7 +482,7 @@ setup_firewall() {
 
 finish() {
     printf '\n%sSyndic %s is ready.%s\n' "$BOLD" "$VERSION" "$RESET"
-    echo "Open it from your app menu, or run nectarlink-desktop. Then install the"
+    echo "Open it from your app menu, or run syndic-desktop. Then install the"
     echo "Android app and pair: https://github.com/$REPO#get-started"
     echo "It updates itself from now on. If it was already open, quit and open it again."
 }
@@ -502,20 +502,20 @@ uninstall() {
         else admin rpm -e syndic && removed=1
         fi
     fi
-    if [ -d /opt/nectarlink ]; then
-        admin rm -rf /opt/nectarlink /usr/local/bin/nectarlink-desktop /usr/share/applications/nectarlink.desktop \
-            /usr/share/metainfo/org.nectarlink.desktop.metainfo.xml /usr/share/icons/hicolor/scalable/apps/nectarlink.svg \
-            /usr/share/icons/hicolor/512x512/apps/nectarlink.png && removed=1
+    if [ -d /opt/syndic ]; then
+        admin rm -rf /opt/syndic /usr/local/bin/syndic-desktop /usr/share/applications/syndic.desktop \
+            /usr/share/metainfo/org.syndic.desktop.metainfo.xml /usr/share/icons/hicolor/scalable/apps/syndic.svg \
+            /usr/share/icons/hicolor/512x512/apps/syndic.png && removed=1
     fi
     user_share="${XDG_DATA_HOME:-$TARGET_HOME/.local/share}"
-    if [ -d "$user_share/syndic-app" ] || [ -d "$user_share/nectarlink-app" ]; then
-        run rm -rf "$user_share/syndic-app" "$user_share/nectarlink-app" "$TARGET_HOME/.local/bin/nectarlink-desktop" \
-            "$user_share/metainfo/org.nectarlink.desktop.metainfo.xml" && removed=1
+    if [ -d "$user_share/syndic-app" ] || [ -d "$user_share/syndic-app" ]; then
+        run rm -rf "$user_share/syndic-app" "$user_share/syndic-app" "$TARGET_HOME/.local/bin/syndic-desktop" \
+            "$user_share/metainfo/org.syndic.desktop.metainfo.xml" && removed=1
     fi
     # The menu entry and icon the app keeps for itself, and starting with the computer.
-    run rm -f "$user_share/applications/nectarlink.desktop" "$user_share/icons/hicolor/256x256/apps/nectarlink.png" \
-        "$user_share/icons/hicolor/512x512/apps/nectarlink.png" "$user_share/icons/hicolor/scalable/apps/nectarlink.svg" \
-        "${XDG_CONFIG_HOME:-$TARGET_HOME/.config}/autostart/nectarlink.desktop"
+    run rm -f "$user_share/applications/syndic.desktop" "$user_share/icons/hicolor/256x256/apps/syndic.png" \
+        "$user_share/icons/hicolor/512x512/apps/syndic.png" "$user_share/icons/hicolor/scalable/apps/syndic.svg" \
+        "${XDG_CONFIG_HOME:-$TARGET_HOME/.config}/autostart/syndic.desktop"
     if [ "$removed" -eq 1 ]; then good "The app is removed"; else say "The app wasn't installed by a package or the tarball."; fi
 
     step "Removing the system settings"
@@ -555,7 +555,7 @@ main() {
     PATH="$PATH:/usr/sbin:/sbin"
     setup_output
     parse_args "$@"
-    WORK="$(mktemp -d "${TMPDIR:-/tmp}/nectarlink-install.XXXXXX")" || fail "couldn't create a temporary folder."
+    WORK="$(mktemp -d "${TMPDIR:-/tmp}/syndic-install.XXXXXX")" || fail "couldn't create a temporary folder."
     trap 'rm -rf "$WORK"' EXIT
     trap 'exit 130' INT TERM
 

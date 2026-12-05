@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! `nectarlink_vcam`: Windows 11 Media Foundation virtual camera media source
+//! `syndic_vcam`: Windows 11 Media Foundation virtual camera media source
 //! COM DLL and shared-memory frame transport (`docs/protocol/webcam.md`).
 
 #![allow(linker_messages)]
@@ -33,10 +33,10 @@ pub use source::{SAMPLE_DURATION_100NS, VcamClassFactory, VcamMediaSource, VcamM
 /// CLSID of the Syndic Virtual Camera Media Foundation media source:
 /// `{8E6C3B74-5D4A-4B9E-9A12-7C8F1E2D3A40}`.
 #[cfg(windows)]
-pub const CLSID_NECTARLINK_VCAM: GUID = GUID::from_u128(0x8e6c3b74_5d4a_4b9e_9a12_7c8f1e2d3a40);
+pub const CLSID_SYNDIC_VCAM: GUID = GUID::from_u128(0x8e6c3b74_5d4a_4b9e_9a12_7c8f1e2d3a40);
 
 /// Standard COM DLL entry point returning an `IClassFactory` for
-/// [`CLSID_NECTARLINK_VCAM`].
+/// [`CLSID_SYNDIC_VCAM`].
 ///
 /// # Safety
 /// `rclsid`, `riid`, and `ppv` must be valid pointers as specified by COM.
@@ -56,7 +56,7 @@ pub unsafe extern "system" fn DllGetClassObject(
         return E_INVALIDARG;
     }
     let clsid = unsafe { *rclsid };
-    if clsid != CLSID_NECTARLINK_VCAM {
+    if clsid != CLSID_SYNDIC_VCAM {
         return CLASS_E_CLASSNOTAVAILABLE;
     }
     let _ = unsafe { MFStartup(MF_VERSION, MFSTARTUP_NOSOCKET) };
@@ -113,7 +113,7 @@ mod tests {
     fn dll_get_class_object_activates_media_source_in_process() {
         unsafe {
             let mut raw = std::ptr::null_mut();
-            let hr = DllGetClassObject(&CLSID_NECTARLINK_VCAM, &IClassFactory::IID, &mut raw);
+            let hr = DllGetClassObject(&CLSID_SYNDIC_VCAM, &IClassFactory::IID, &mut raw);
             assert_eq!(hr, S_OK);
             assert!(!raw.is_null());
             let factory: IClassFactory = IClassFactory::from_raw(raw);

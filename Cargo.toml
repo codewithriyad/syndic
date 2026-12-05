@@ -1,11 +1,11 @@
 [workspace]
 resolver = "3"
 members = [
-    "core/nectarlink-adb",
-    "core/nectarlink-protocol",
-    "core/nectarlink-core",
-    "core/nectarlink-cli",
-    "core/nectarlink-ffi",
+    "core/syndic-adb",
+    "core/syndic-protocol",
+    "core/syndic-core",
+    "core/syndic-cli",
+    "core/syndic-ffi",
     "desktop/app",
     "desktop/vcam",
     "tools/xtask",
@@ -13,11 +13,11 @@ members = [
 ]
 
 [workspace.package]
-version = "0.1.5"
+version = "0.1.6"
 edition = "2024"
 rust-version = "1.97"
-authors = ["The NectarLink contributors"]
-repository = "https://github.com/thtbee/nectarlink"
+authors = ["The Syndic contributors"]
+repository = "https://github.com/codewithriyad/syndic"
 
 # Each release's name, from a bee's life (0.1 Pollen, …); the release
 # workflow puts it in the release's title.
@@ -25,10 +25,10 @@ repository = "https://github.com/thtbee/nectarlink"
 name = "Pollen"
 
 [workspace.dependencies]
-nectarlink-adb = { path = "core/nectarlink-adb", version = "0.1.4" }
-nectarlink-protocol = { path = "core/nectarlink-protocol", version = "0.1.4" }
-nectarlink-core = { path = "core/nectarlink-core", version = "0.1.4" }
-nectarlink-vcam = { path = "desktop/vcam", version = "0.1.4" }
+syndic-adb = { path = "core/syndic-adb", version = "0.1.4" }
+syndic-protocol = { path = "core/syndic-protocol", version = "0.1.4" }
+syndic-core = { path = "core/syndic-core", version = "0.1.4" }
+syndic-vcam = { path = "desktop/vcam", version = "0.1.4" }
 
 anyhow = "1"
 ciborium = "0.2"

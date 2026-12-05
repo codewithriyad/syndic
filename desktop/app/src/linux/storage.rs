@@ -18,7 +18,7 @@ use std::{
     time::{Duration, Instant, SystemTime, UNIX_EPOCH},
 };
 
-use nectarlink_core::{DeviceId, LinkState, NodeEvent, StorageEntry};
+use syndic_core::{DeviceId, LinkState, NodeEvent, StorageEntry};
 
 use crate::core_host;
 use crate::state::{Changes, CoreStatus};
@@ -485,7 +485,7 @@ pub fn upsert_xbel_bookmarks_content(existing: &str, mount_path: &Path, device_n
     let uri = escape_xml(&format_file_uri(mount_path));
     let label = escape_xml(&format!("{} (Syndic)", sanitize_folder_name(device_name)));
     let entry = format!(
-        " <bookmark href=\"{uri}\" id=\"nectarlink\"><title>{label}</title><info><metadata owner=\"http://freedesktop.org\"><bookmark:icon name=\"smartphone\"/></metadata></info></bookmark>"
+        " <bookmark href=\"{uri}\" id=\"syndic\"><title>{label}</title><info><metadata owner=\"http://freedesktop.org\"><bookmark:icon name=\"smartphone\"/></metadata></info></bookmark>"
     );
 
     if let Some(close_idx) = cleaned.rfind("</xbel>") {
@@ -868,7 +868,7 @@ pub(crate) fn is_listed_mount(mounts: &str, path: &Path) -> bool {
         let (_source, Some(point), Some(kind)) = (fields.next(), fields.next(), fields.next()) else {
             return false;
         };
-        kind == "fuse.nectarlink" && unescape(point) == wanted
+        kind == "fuse.syndic" && unescape(point) == wanted
     })
 }
 
@@ -975,7 +975,7 @@ fn open_fuse_mount(mount_path: &Path) -> Option<OwnedFd> {
 
     let child_res = Command::new(fusermount_bin)
         .env("_FUSE_COMMFD", child_sock.to_string())
-        .args(["-o", "rw,nosuid,nodev,default_permissions,fsname=nectarlink,subtype=nectarlink", "--"])
+        .args(["-o", "rw,nosuid,nodev,default_permissions,fsname=syndic,subtype=syndic", "--"])
         .arg(mount_path)
         .stdin(Stdio::null())
         .stdout(Stdio::null())
@@ -1958,7 +1958,7 @@ pub fn unregister_all() {
         && let Ok(existing) = fs::read_to_string(&xbel_file)
     {
         let updated = remove_xbel_blocks_matching(&existing, |b| {
-            b.contains("id=\"nectarlink\"") || b.contains("(Syndic)</title>")
+            b.contains("id=\"syndic\"") || b.contains("(Syndic)</title>")
         });
         let _ = fs::write(&xbel_file, updated);
     }
@@ -2055,7 +2055,7 @@ mod tests {
     #[test]
     fn finds_a_mount_left_by_an_earlier_run() {
         let mounts = "sysfs /sys sysfs rw 0 0\n\
-                      nectarlink /home/bee/Syndic/Pixel\\0409 fuse.nectarlink rw,nosuid,nodev 0 0\n\
+                      syndic /home/bee/Syndic/Pixel\\0409 fuse.syndic rw,nosuid,nodev 0 0\n\
                       portal /run/user/1000/doc fuse.portal rw 0 0\n";
         assert!(is_listed_mount(mounts, Path::new("/home/bee/Syndic/Pixel 9")));
         assert!(!is_listed_mount(mounts, Path::new("/home/bee/Syndic/Galaxy")));

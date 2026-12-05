@@ -9,7 +9,7 @@ use std::{
     process::ExitCode,
 };
 
-use nectarlink_core::LinkState;
+use syndic_core::LinkState;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
@@ -319,13 +319,13 @@ mod tests {
             phone_name: "Pixel 9 Pro".into(),
             battery_level: Some(84),
             battery_charging: true,
-            last_clip_preview: "https://nectarlink.dev/docs".into(),
+            last_clip_preview: "https://syndic.dev/docs".into(),
         };
         let card_str = render_adaptive_card(&connected);
         let parsed: Value = serde_json::from_str(&card_str).unwrap();
         assert_eq!(parsed["body"][0]["text"], "Pixel 9 Pro · Connected");
         assert_eq!(parsed["body"][1]["text"], "Battery: 84% (Charging)");
-        assert_eq!(parsed["body"][3]["text"], "https://nectarlink.dev/docs");
+        assert_eq!(parsed["body"][3]["text"], "https://syndic.dev/docs");
     }
 
     #[test]

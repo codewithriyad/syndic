@@ -15,7 +15,7 @@ use cxx_qt::{CxxQtThread, CxxQtType, Threading};
 use cxx_qt_lib::{
     QHash, QHashPair_QString_QVariant, QList, QMap, QMapPair_QString_QVariant, QString, QVariant,
 };
-use nectarlink_core::{DeviceId, Error, FeatureState, LinkState, PhoneToggleValue, features::Upgrade};
+use syndic_core::{DeviceId, Error, FeatureState, LinkState, PhoneToggleValue, features::Upgrade};
 
 use crate::{
     core_host,
@@ -671,7 +671,7 @@ pub(crate) fn show_offline_queued_toast(device: DeviceId, item_id: Option<String
                         i.peer == device
                             && matches!(
                                 i.status,
-                                nectarlink_core::QueueStatus::Waiting | nectarlink_core::QueueStatus::Sending
+                                syndic_core::QueueStatus::Waiting | syndic_core::QueueStatus::Sending
                             )
                     })
                     .map(|i| i.id.clone())
@@ -751,7 +751,7 @@ impl cxx_qt::Initialize for qobject::AppController {
         self.as_mut().set_data_retention_summary(QString::default());
         self.as_mut().set_localsend_peers_json(QString::from("[]"));
         self.as_mut().set_shelf_items(QString::default());
-        if let Ok(qr) = crate::qr::encode("https://github.com/thtbee/nectarlink/releases/latest") {
+        if let Ok(qr) = crate::qr::encode("https://github.com/codewithriyad/syndic/releases/latest") {
             let svg = format!(
                 "data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 {size} {size}\" shape-rendering=\"crispEdges\"><rect width=\"{size}\" height=\"{size}\" fill=\"white\"/><path d=\"{path}\" fill=\"black\"/></svg>",
                 size = qr.size,
@@ -988,7 +988,7 @@ fn dispatch_jump_task(qt: &CxxQtThread<qobject::AppController>, action: String) 
 
 /// Formats the tray tooltip summary for a single connected phone: battery level,
 /// charging status, and optional Wi-Fi / cellular signal bars.
-pub(crate) fn format_tray_device_summary(name: &str, b: &nectarlink_core::Battery) -> String {
+pub(crate) fn format_tray_device_summary(name: &str, b: &syndic_core::Battery) -> String {
     let charging = if b.charging { ", charging" } else { "" };
     let mut parts = vec![format!("{name} · {}%{charging}", b.level)];
     if let Some(w) = b.wifi_bars {
@@ -1208,7 +1208,7 @@ impl qobject::AppController {
                 .filter(|i| {
                     matches!(
                         i.status,
-                        nectarlink_core::QueueStatus::Waiting | nectarlink_core::QueueStatus::Sending
+                        syndic_core::QueueStatus::Waiting | syndic_core::QueueStatus::Sending
                     )
                 })
                 .count();
@@ -2697,7 +2697,7 @@ fn unix_ms(ts: i64) -> i64 {
 }
 
 fn compute_shelf_items_json(current_device_idx: i32) -> String {
-    use nectarlink_core::{ClipboardItemKind, Direction, TimelineKind, TimelineQuery, TransferState};
+    use syndic_core::{ClipboardItemKind, Direction, TimelineKind, TimelineQuery, TransferState};
 
     let (device_opt, device_name, online) = resolve_shelf_device(current_device_idx);
     let node = core_host::node();
@@ -3071,7 +3071,7 @@ fn watch_home(device: Option<DeviceId>) {
     }
 }
 
-pub(crate) fn update_home_sms(device: DeviceId, threads: &[nectarlink_core::SmsThread]) {
+pub(crate) fn update_home_sms(device: DeviceId, threads: &[syndic_core::SmsThread]) {
     let changed = home_store(|s| {
         let entry = s.devices.entry(device).or_default();
         let unread_messages: u32 = threads.iter().map(|t| t.unread).sum();
@@ -3089,7 +3089,7 @@ pub(crate) fn update_home_sms(device: DeviceId, threads: &[nectarlink_core::SmsT
     }
 }
 
-pub(crate) fn update_home_calls(device: DeviceId, entries: &[nectarlink_core::CallLogEntry]) {
+pub(crate) fn update_home_calls(device: DeviceId, entries: &[syndic_core::CallLogEntry]) {
     let changed = home_store(|s| {
         let entry = s.devices.entry(device).or_default();
         let missed_calls = entries.iter().filter(|e| e.direction == "missed").count() as u32;
@@ -3110,8 +3110,8 @@ pub(crate) fn update_home_calls(device: DeviceId, entries: &[nectarlink_core::Ca
     }
 }
 
-pub(crate) fn on_home_event(event: &nectarlink_core::NodeEvent) {
-    use nectarlink_core::NodeEvent;
+pub(crate) fn on_home_event(event: &syndic_core::NodeEvent) {
+    use syndic_core::NodeEvent;
     let watched = home_store(|s| s.watched);
     let shelf_active = is_shelf_open();
     match event {
@@ -3370,9 +3370,9 @@ mod tests {
     fn phone_colors_come_from_the_connected_phone_when_an_old_pairing_shares_its_name() {
         let phone = |n: u8, accent: u32, online: bool| crate::state::DeviceView {
             id: DeviceId([n; 32]),
-            info: nectarlink_core::DeviceInfo {
+            info: syndic_core::DeviceInfo {
                 name: "Galaxy".into(),
-                kind: nectarlink_core::DeviceKind::Phone,
+                kind: syndic_core::DeviceKind::Phone,
                 os: "android".into(),
                 os_ver: "16".into(),
                 model: None,
@@ -3382,12 +3382,12 @@ mod tests {
             },
             paired_at: i64::from(n),
             link: if online {
-                LinkState::Online { path: nectarlink_core::ConnectionPath::Lan, rtt_ms: 4 }
+                LinkState::Online { path: syndic_core::ConnectionPath::Lan, rtt_ms: 4 }
             } else {
                 LinkState::Offline { last_seen: None }
             },
             battery: None,
-            power: nectarlink_core::PowerLevel::Basic,
+            power: syndic_core::PowerLevel::Basic,
             reconnect: true,
         };
         // The stale pairing is listed first and has its own (old) color.
@@ -3402,7 +3402,7 @@ mod tests {
 
     #[test]
     fn tray_summary_includes_battery_and_signal_strength() {
-        let b = nectarlink_core::Battery {
+        let b = syndic_core::Battery {
             level: 85,
             charging: true,
             plugged: Some("usb".into()),
@@ -3413,7 +3413,7 @@ mod tests {
         };
         assert_eq!(format_tray_device_summary("Pixel 9", &b), "Pixel 9 · 85%, charging · Wi-Fi 3/4 · 5G 4/4");
 
-        let basic = nectarlink_core::Battery {
+        let basic = syndic_core::Battery {
             level: 40,
             charging: false,
             plugged: None,

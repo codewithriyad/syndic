@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Builds a Fedora/openSUSE .rpm package for NectarLink Desktop from the .deb
+# Builds a Fedora/openSUSE .rpm package for Syndic Desktop from the .deb
 # that build-deb.sh made, so both install exactly the same files:
 #   dist/syndic-<version>-1.<arch>.rpm
 # Needs rpmbuild (the `rpm` package on Debian and Ubuntu) and dpkg-deb.
@@ -30,7 +30,7 @@ if [[ ! -f "${DEB}" ]]; then
     exit 1
 fi
 
-STAGE_DIR="$(mktemp -d -t nectarlink-rpm-XXXXXX)"
+STAGE_DIR="$(mktemp -d -t syndic-rpm-XXXXXX)"
 trap 'rm -rf "${STAGE_DIR}"' EXIT
 TREE="${STAGE_DIR}/tree"
 mkdir -p "${TREE}" "${STAGE_DIR}/rpmbuild"/{BUILD,RPMS,SOURCES,SPECS,SRPMS,BUILDROOT}
@@ -52,7 +52,7 @@ for f in "${ELF_FILES[@]}"; do
         [[ -n "${lib}" && -z "${BUNDLED[${lib}]:-}" ]] && NEEDED["${lib}"]=1
     done < <(readelf -d "${f}" 2>/dev/null | sed -n 's/.*(NEEDED).*\[\(.*\)\]/\1/p')
 done
-GLIBC="$(objdump -T "${TREE}/usr/lib/nectarlink/nectarlink-desktop" | grep -o 'GLIBC_[0-9.]*' | sort -V | tail -n 1)"
+GLIBC="$(objdump -T "${TREE}/usr/lib/syndic/syndic-desktop" | grep -o 'GLIBC_[0-9.]*' | sort -V | tail -n 1)"
 REQUIRES=""
 for lib in $(printf '%s\n' "${!NEEDED[@]}" | sort); do
     # The loader is required through libc itself.
@@ -99,12 +99,12 @@ and calls.
 cp -a "${TREE}/usr" "%{buildroot}/"
 
 %files
-/usr/bin/nectarlink-desktop
-/usr/lib/nectarlink
-/usr/share/nectarlink
-/usr/share/applications/nectarlink.desktop
-/usr/share/metainfo/org.nectarlink.desktop.metainfo.xml
-/usr/share/icons/hicolor/*/apps/nectarlink.*
+/usr/bin/syndic-desktop
+/usr/lib/syndic
+/usr/share/syndic
+/usr/share/applications/syndic.desktop
+/usr/share/metainfo/org.syndic.desktop.metainfo.xml
+/usr/share/icons/hicolor/*/apps/syndic.*
 
 %post
 update-desktop-database -q /usr/share/applications >/dev/null 2>&1 || :

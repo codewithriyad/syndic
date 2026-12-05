@@ -9,9 +9,9 @@
 /// to the first online phone when the PC itself turned the speaker on.
 #[cfg_attr(not(any(windows, target_os = "linux")), allow(dead_code))]
 fn pick_target(
-    wanted: Option<nectarlink_core::DeviceId>,
-    online: &[nectarlink_core::DeviceId],
-) -> Option<nectarlink_core::DeviceId> {
+    wanted: Option<syndic_core::DeviceId>,
+    online: &[syndic_core::DeviceId],
+) -> Option<syndic_core::DeviceId> {
     match wanted {
         Some(phone) => online.contains(&phone).then_some(phone),
         None => online.first().copied(),
@@ -21,7 +21,7 @@ fn pick_target(
 #[cfg(test)]
 mod tests {
     use super::pick_target;
-    use nectarlink_core::DeviceId;
+    use syndic_core::DeviceId;
 
     #[test]
     fn sound_never_moves_to_a_phone_that_did_not_ask() {
@@ -62,15 +62,15 @@ mod imp {
     static WORKER_RUNNING: AtomicBool = AtomicBool::new(false);
     /// The phone that last turned "Phone speaker" on. Audio goes only there; when
     /// the PC turned it on, to the first phone that is online.
-    static TARGET: std::sync::Mutex<Option<nectarlink_core::DeviceId>> = std::sync::Mutex::new(None);
+    static TARGET: std::sync::Mutex<Option<syndic_core::DeviceId>> = std::sync::Mutex::new(None);
 
     /// The phone the sound goes to first, if one asked.
-    pub fn target() -> Option<nectarlink_core::DeviceId> {
+    pub fn target() -> Option<syndic_core::DeviceId> {
         *TARGET.lock().unwrap_or_else(|e| e.into_inner())
     }
 
     /// Records which phone asked to be the speaker.
-    pub fn set_target(phone: Option<nectarlink_core::DeviceId>) {
+    pub fn set_target(phone: Option<syndic_core::DeviceId>) {
         *TARGET.lock().unwrap_or_else(|e| e.into_inner()) = phone;
     }
 
@@ -245,7 +245,7 @@ mod imp {
             return;
         }
         std::thread::Builder::new()
-            .name("nectarlink-pc-audio-loopback".into())
+            .name("syndic-pc-audio-loopback".into())
             .spawn(|| {
                 run_loopback_worker();
                 WORKER_RUNNING.store(false, Ordering::SeqCst);
@@ -322,7 +322,7 @@ mod imp {
             .paired_devices()
             .unwrap_or_default()
             .into_iter()
-            .filter(|d| matches!(d.link, nectarlink_core::LinkState::Online { .. }))
+            .filter(|d| matches!(d.link, syndic_core::LinkState::Online { .. }))
             .map(|d| d.id)
             .collect();
         let wanted = *TARGET.lock().unwrap_or_else(|e| e.into_inner());
@@ -437,7 +437,7 @@ mod imp {
             .paired_devices()
             .unwrap_or_default()
             .into_iter()
-            .filter(|d| matches!(d.link, nectarlink_core::LinkState::Online { .. }))
+            .filter(|d| matches!(d.link, syndic_core::LinkState::Online { .. }))
             .map(|d| d.id)
             .collect();
         let wanted = *TARGET.lock().unwrap_or_else(|e| e.into_inner());
@@ -644,11 +644,11 @@ mod imp {
 mod imp {
     #![allow(dead_code)]
 
-    pub fn target() -> Option<nectarlink_core::DeviceId> {
+    pub fn target() -> Option<syndic_core::DeviceId> {
         None
     }
 
-    pub fn set_target(_phone: Option<nectarlink_core::DeviceId>) {}
+    pub fn set_target(_phone: Option<syndic_core::DeviceId>) {}
 
     pub fn is_enabled() -> bool {
         false

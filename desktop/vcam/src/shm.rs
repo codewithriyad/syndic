@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! Shared-memory frame transport between `nectarlink-desktop.exe` and
-//! `nectarlink_vcam.dll`, plus placeholder frame rendering and RGB32/NV12
+//! Shared-memory frame transport between `syndic-desktop.exe` and
+//! `syndic_vcam.dll`, plus placeholder frame rendering and RGB32/NV12
 //! conversion.
 
 use std::sync::{
@@ -125,7 +125,7 @@ fn unix_shm_path(name: &str) -> std::path::PathBuf {
         .collect();
     // SAFETY: `geteuid` has no preconditions and is always safe to call on POSIX.
     let uid = unsafe { libc::geteuid() };
-    let file_name = format!("nectarlink_shm_{uid}_{sanitized}");
+    let file_name = format!("syndic_shm_{uid}_{sanitized}");
     if let Some(runtime_dir) = std::env::var_os("XDG_RUNTIME_DIR").map(std::path::PathBuf::from)
         && let Ok(meta) = std::fs::symlink_metadata(&runtime_dir)
         && meta.is_dir()
@@ -1197,7 +1197,7 @@ mod tests {
         assert!(
             path.file_name()
                 .and_then(|s| s.to_str())
-                .is_some_and(|s| s.starts_with(&format!("nectarlink_shm_{uid}_")))
+                .is_some_and(|s| s.starts_with(&format!("syndic_shm_{uid}_")))
         );
         let _mapping = SharedFrameMapping::open_or_create(&name).expect("create mapping");
         let meta = std::fs::symlink_metadata(&path).expect("shm file metadata");

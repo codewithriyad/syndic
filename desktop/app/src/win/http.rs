@@ -332,7 +332,7 @@ mod tests {
     fn fetches_over_https() {
         let body = get("https://api.github.com/repos/rust-lang/rust", 1024 * 1024).unwrap();
         assert!(String::from_utf8_lossy(&body).contains("\"full_name\""));
-        assert_eq!(get("https://api.github.com/does-not-exist-nectarlink", 1024).unwrap_err(), "HTTP 404");
+        assert_eq!(get("https://api.github.com/does-not-exist-syndic", 1024).unwrap_err(), "HTTP 404");
         assert_eq!(get("http://example.com", 1024).unwrap_err(), "only https");
     }
 
@@ -340,7 +340,7 @@ mod tests {
     #[test]
     #[ignore = "needs the internet"]
     fn resumes_a_download() {
-        let url = "https://github.com/thtbee/nectarlink/releases/download/v0.1.0/SHA256SUMS.txt";
+        let url = "https://github.com/codewithriyad/syndic/releases/download/v0.1.0/SHA256SUMS.txt";
         let dir = tempfile::tempdir().unwrap();
         let whole = dir.path().join("whole");
         download(url, &whole, 1 << 20, |_, _| {}).unwrap();
@@ -358,7 +358,7 @@ mod release_download {
     #[test]
     #[ignore = "needs the internet"]
     fn downloads_a_release_installer() {
-        let url = "https://github.com/thtbee/nectarlink/releases/download/v0.1.2/Syndic-0.1.2-x64-setup.exe";
+        let url = "https://github.com/codewithriyad/syndic/releases/download/v0.1.2/Syndic-0.1.2-x64-setup.exe";
         let dir = tempfile::tempdir().unwrap();
         let file = dir.path().join("setup.exe.part");
         let started = std::time::Instant::now();

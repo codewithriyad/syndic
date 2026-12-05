@@ -8,7 +8,7 @@ use std::{
     sync::{Mutex, OnceLock},
 };
 
-use nectarlink_core::{DeviceId, LinkState, NodeEvent};
+use syndic_core::{DeviceId, LinkState, NodeEvent};
 use serde::{Deserialize, Serialize};
 
 use crate::{deck, settings, win};

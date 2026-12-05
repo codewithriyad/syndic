@@ -17,7 +17,7 @@
 //! belong to the user and are kept.
 //!
 //! The renamed copies matter: the installer closes running copies of
-//! `nectarlink-desktop.exe` by name, which would otherwise include these.
+//! `syndic-desktop.exe` by name, which would otherwise include these.
 
 use crate::i18n::tr;
 #[cfg(windows)]
@@ -33,9 +33,9 @@ pub const INSTALLER_ARG: &str = "--installer";
 pub const INSTALLED_ARG: &str = "--installed";
 
 /// Where the Android app is downloaded (the done screen's QR code and link).
-pub const ANDROID_URL: &str = "https://github.com/thtbee/nectarlink/releases/latest";
+pub const ANDROID_URL: &str = "https://github.com/codewithriyad/syndic/releases/latest";
 
-const APP_EXE: &str = if cfg!(windows) { "nectarlink-desktop.exe" } else { "nectarlink-desktop" };
+const APP_EXE: &str = if cfg!(windows) { "syndic-desktop.exe" } else { "syndic-desktop" };
 #[cfg(windows)]
 const UNINSTALL_KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\Syndic";
 #[cfg(windows)]
@@ -74,21 +74,21 @@ pub fn installed() -> Option<Installed> {
 
 #[cfg(target_os = "linux")]
 pub fn installed() -> Option<Installed> {
-    if let Some(version) = dpkg_installed_version("nectarlink") {
+    if let Some(version) = dpkg_installed_version("syndic") {
         let dir = PathBuf::from("/usr/bin");
         if dir.join(APP_EXE).is_file() {
             return Some(Installed { dir, version });
         }
     }
     if let Some(local_data) = dirs::data_local_dir() {
-        let user_dir = local_data.join("nectarlink-app");
+        let user_dir = local_data.join("syndic-app");
         let exe = user_dir.join(APP_EXE);
         if exe.is_file() {
             let version = read_installed_version(&user_dir, &exe).unwrap_or_default();
             return Some(Installed { dir: user_dir, version });
         }
     }
-    for candidate in ["/opt/nectarlink", "/usr/local/bin", "/usr/bin"] {
+    for candidate in ["/opt/syndic", "/usr/local/bin", "/usr/bin"] {
         let dir = PathBuf::from(candidate);
         let exe = dir.join(APP_EXE);
         if exe.is_file() {
@@ -394,27 +394,27 @@ pub fn remove(installed: &Path, mut on_event: impl FnMut(Event)) -> Outcome {
 
     on_event(Event::Step(Step::Cleanup));
     if let Some(local_data) = dirs::data_local_dir() {
-        let user_app_dir = local_data.join("nectarlink-app");
+        let user_app_dir = local_data.join("syndic-app");
         if installed == user_app_dir {
             let _ = std::fs::remove_dir_all(&user_app_dir);
             if let Some(home) = dirs::home_dir() {
-                let _ = std::fs::remove_file(home.join(".local/bin/nectarlink-desktop"));
+                let _ = std::fs::remove_file(home.join(".local/bin/syndic-desktop"));
             }
-            let _ = std::fs::remove_file(local_data.join("applications/nectarlink.desktop"));
-            let _ = std::fs::remove_file(local_data.join("metainfo/org.nectarlink.desktop.metainfo.xml"));
+            let _ = std::fs::remove_file(local_data.join("applications/syndic.desktop"));
+            let _ = std::fs::remove_file(local_data.join("metainfo/org.syndic.desktop.metainfo.xml"));
             remove_user_data();
             on_event(Event::Done);
             return Outcome::Done;
         }
     }
-    let res = if dpkg_installed_version("nectarlink").is_some()
-        || Path::new("/var/lib/dpkg/info/nectarlink.list").is_file()
+    let res = if dpkg_installed_version("syndic").is_some()
+        || Path::new("/var/lib/dpkg/info/syndic.list").is_file()
     {
-        crate::win::elevated::run_elevated(Path::new("dpkg"), &["-r", "nectarlink"])
-    } else if installed == Path::new("/opt/nectarlink") {
+        crate::win::elevated::run_elevated(Path::new("dpkg"), &["-r", "syndic"])
+    } else if installed == Path::new("/opt/syndic") {
         crate::win::elevated::run_elevated(
             Path::new("rm"),
-            &["-rf", "--", "/opt/nectarlink", "/usr/local/bin/nectarlink-desktop"],
+            &["-rf", "--", "/opt/syndic", "/usr/local/bin/syndic-desktop"],
         )
     } else {
         crate::win::elevated::run_elevated(
@@ -422,9 +422,9 @@ pub fn remove(installed: &Path, mut on_event: impl FnMut(Event)) -> Outcome {
             &[
                 "-rf",
                 "--",
-                "/opt/nectarlink",
-                "/usr/local/bin/nectarlink-desktop",
-                "/usr/bin/nectarlink-desktop",
+                "/opt/syndic",
+                "/usr/local/bin/syndic-desktop",
+                "/usr/bin/syndic-desktop",
             ],
         )
     };
@@ -554,14 +554,14 @@ fn progress_file(what: &str) -> PathBuf {
         let dir = dirs::runtime_dir()
             .or_else(dirs::cache_dir)
             .filter(|p| p.is_absolute())
-            .map(|base| base.join("nectarlink"))
-            .unwrap_or_else(|| std::env::temp_dir().join(format!("nectarlink-{uid}")));
+            .map(|base| base.join("syndic"))
+            .unwrap_or_else(|| std::env::temp_dir().join(format!("syndic-{uid}")));
         let _ = std::fs::DirBuilder::new().recursive(true).mode(0o700).create(&dir);
-        dir.join(format!("nectarlink-{what}-{}.progress", std::process::id()))
+        dir.join(format!("syndic-{what}-{}.progress", std::process::id()))
     }
     #[cfg(not(target_os = "linux"))]
     {
-        std::env::temp_dir().join(format!("nectarlink-{what}-{}.progress", std::process::id()))
+        std::env::temp_dir().join(format!("syndic-{what}-{}.progress", std::process::id()))
     }
 }
 
@@ -614,7 +614,7 @@ pub fn hand_over_removal(installed: &Path) -> Result<bool, String> {
     let exe = std::env::current_exe().map_err(|e| e.to_string())?;
     let temp = std::env::temp_dir();
     if exe.starts_with(&temp)
-        || (cfg!(debug_assertions) && std::env::var_os("NECTARLINK_SETUP_PREVIEW").is_some())
+        || (cfg!(debug_assertions) && std::env::var_os("SYNDIC_SETUP_PREVIEW").is_some())
     {
         return Ok(false);
     }
@@ -773,7 +773,7 @@ mod tests {
 
     #[test]
     fn new_events_reads_only_what_was_added() {
-        let dir = std::env::temp_dir().join(format!("nectarlink-setup-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("syndic-setup-test-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let file = dir.join("p.progress");
         std::fs::write(&file, "step closing\nstep files\n").unwrap();
@@ -787,7 +787,7 @@ mod tests {
 
     #[test]
     fn copy_tree_copies_nested_files() {
-        let base = std::env::temp_dir().join(format!("nectarlink-copytree-{}", std::process::id()));
+        let base = std::env::temp_dir().join(format!("syndic-copytree-{}", std::process::id()));
         let from = base.join("from");
         std::fs::create_dir_all(from.join("qml/QtQuick")).unwrap();
         std::fs::write(from.join("a.dll"), b"a").unwrap();

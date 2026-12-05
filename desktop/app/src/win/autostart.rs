@@ -84,25 +84,25 @@ mod tests {
     #[test]
     fn starts_minimized_from_the_exe() {
         assert_eq!(
-            command(Path::new(r"C:\Program Files\Syndic\nectarlink-desktop.exe")),
-            r#""C:\Program Files\Syndic\nectarlink-desktop.exe" --minimized"#
+            command(Path::new(r"C:\Program Files\Syndic\syndic-desktop.exe")),
+            r#""C:\Program Files\Syndic\syndic-desktop.exe" --minimized"#
         );
     }
 
     #[test]
     fn builds_are_not_installed_copies() {
         assert!(!is_installed(Path::new(
-            r"C:\Users\me\src\nectarlink\target\release\nectarlink-desktop.exe"
+            r"C:\Users\me\src\syndic\target\release\syndic-desktop.exe"
         )));
         if let Ok(dir) = std::env::var("ProgramFiles") {
-            assert!(is_installed(&Path::new(&dir).join("Syndic").join("nectarlink-desktop.exe")));
+            assert!(is_installed(&Path::new(&dir).join("Syndic").join("syndic-desktop.exe")));
         }
     }
 
     #[test]
     fn a_copy_in_the_folder_setup_chose_is_installed() {
-        let exe = Path::new(r"D:\Apps\Syndic\nectarlink-desktop.exe");
-        assert!(is_installed_in(exe, Some(r"d:\apps\nectarlink")));
+        let exe = Path::new(r"D:\Apps\Syndic\syndic-desktop.exe");
+        assert!(is_installed_in(exe, Some(r"d:\apps\syndic")));
         assert!(is_installed_in(exe, Some(r"D:\Apps\Syndic\")));
         assert!(!is_installed_in(exe, Some(r"D:\Apps\Nectar")));
         assert!(!is_installed_in(exe, Some("")));

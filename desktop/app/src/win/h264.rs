@@ -803,7 +803,7 @@ mod tests {
     fn decoder_sample_pool_survives_sustained_gpu_publication() {
         let (done, finished) = std::sync::mpsc::channel();
         let worker = std::thread::spawn(move || {
-            use nectarlink_vcam::gpu::{GpuPublisher, GpuReader};
+            use syndic_vcam::gpu::{GpuPublisher, GpuReader};
             use windows::Win32::Media::MediaFoundation::MFCreateDXGISurfaceBuffer;
             for codec in ["h264", "h265"] {
                 if !installed(codec) {

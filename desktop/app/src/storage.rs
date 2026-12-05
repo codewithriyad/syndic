@@ -26,9 +26,9 @@ mod imp {
         time::Duration,
     };
 
-    use nectarlink_core::{DeviceId, NodeEvent};
+    use syndic_core::{DeviceId, NodeEvent};
     #[cfg(windows)]
-    use nectarlink_core::{LinkState, StorageEntry};
+    use syndic_core::{LinkState, StorageEntry};
     #[cfg(windows)]
     use windows::{
         Security::Cryptography::{BinaryStringEncoding, CryptographicBuffer},
@@ -776,10 +776,10 @@ mod imp {
     /// A refusal (storage access off, or no All files access) isn't a network
     /// problem: it's "access denied", and Syndic says what to turn on.
     #[cfg(windows)]
-    fn failure_status(device: DeviceId, error: &nectarlink_core::Error) -> NTSTATUS {
+    fn failure_status(device: DeviceId, error: &syndic_core::Error) -> NTSTATUS {
         match error {
-            nectarlink_core::Error::Denied | nectarlink_core::Error::Unsupported => {
-                explain_refusal(device, matches!(error, nectarlink_core::Error::Unsupported));
+            syndic_core::Error::Denied | syndic_core::Error::Unsupported => {
+                explain_refusal(device, matches!(error, syndic_core::Error::Unsupported));
                 STATUS_ACCESS_DENIED
             }
             _ => STATUS_CLOUD_NETWORK_UNAVAILABLE,
@@ -1076,8 +1076,8 @@ mod imp {
                 Some(new_rel) if !old_rel.is_empty() && !new_rel.is_empty() => {
                     match node.storage_rename(root.device, &old_rel, &new_rel).await {
                         Ok(()) => STATUS_SUCCESS,
-                        Err(nectarlink_core::Error::Offline) => STATUS_CLOUD_NETWORK_UNAVAILABLE,
-                        Err(nectarlink_core::Error::Denied) => STATUS_ACCESS_DENIED,
+                        Err(syndic_core::Error::Offline) => STATUS_CLOUD_NETWORK_UNAVAILABLE,
+                        Err(syndic_core::Error::Denied) => STATUS_ACCESS_DENIED,
                         Err(_) => STATUS_CLOUD_UNSUCCESSFUL,
                     }
                 }
@@ -1126,10 +1126,10 @@ mod imp {
             };
             let status = match node.storage_delete(root.device, &rel_path, true).await {
                 Ok(()) => STATUS_SUCCESS,
-                Err(nectarlink_core::Error::Offline) => STATUS_CLOUD_NETWORK_UNAVAILABLE,
-                Err(nectarlink_core::Error::Denied) => STATUS_ACCESS_DENIED,
+                Err(syndic_core::Error::Offline) => STATUS_CLOUD_NETWORK_UNAVAILABLE,
+                Err(syndic_core::Error::Denied) => STATUS_ACCESS_DENIED,
                 // Already gone from the phone: deleted, as asked.
-                Err(nectarlink_core::Error::NotFound) => STATUS_SUCCESS,
+                Err(syndic_core::Error::NotFound) => STATUS_SUCCESS,
                 Err(_) => STATUS_CLOUD_UNSUCCESSFUL,
             };
             ack_delete(connection_key, transfer_key, request_key, status);
@@ -1173,7 +1173,7 @@ mod imp {
         for entry in entries {
             // Windows can't show a name it can't store (`:`, `CON`, a trailing
             // dot), and `C:x` would even join to a path outside the folder.
-            if nectarlink_core::storable_name(&entry.name) != entry.name {
+            if syndic_core::storable_name(&entry.name) != entry.name {
                 continue;
             }
             let child_path = local_dir.join(&entry.name);
@@ -1494,7 +1494,7 @@ mod imp {
                 Some("DCIM/a.jpg".into())
             );
             assert_eq!(
-                relative_path_under_root(root, Path::new(r"c:\users\ALICE\nectarlink\pixel 9\Download")),
+                relative_path_under_root(root, Path::new(r"c:\users\ALICE\syndic\pixel 9\Download")),
                 Some("Download".into())
             );
 
@@ -1520,7 +1520,7 @@ mod imp {
 mod imp {
     #![allow(dead_code)]
 
-    use nectarlink_core::{DeviceId, NodeEvent};
+    use syndic_core::{DeviceId, NodeEvent};
     use std::path::{Path, PathBuf};
 
     pub fn start() {}
