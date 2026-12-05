@@ -1191,8 +1191,8 @@ mod tests {
             assets: vec![
                 Asset {
                     name: "Syndic-9.0.0-x64-setup.exe".into(),
-                    browser_download_url: "https://github.com/codewithriyad/syndic/releases/download/v9/setup"
-                        .into(),
+                    browser_download_url:
+                        "https://github.com/codewithriyad/syndic/releases/download/v9/setup".into(),
                 },
                 Asset {
                     name: "Syndic-9.0.0-arm64-setup.exe".into(),
