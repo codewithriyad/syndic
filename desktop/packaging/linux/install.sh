@@ -251,9 +251,9 @@ find_release() {
     if [ -n "$WANT_VERSION" ]; then
         VERSION="$WANT_VERSION"
     elif [ -n "${NECTARLINK_ASSETS_DIR:-}" ]; then
-        for f in "$NECTARLINK_ASSETS_DIR"/Nectarlink-*-linux-x86_64.tar.gz; do
+        for f in "$NECTARLINK_ASSETS_DIR"/Syndic-*-linux-x86_64.tar.gz; do
             [ -f "$f" ] || continue
-            VERSION="${f##*/Nectarlink-}"
+            VERSION="${f##*/Syndic-}"
             VERSION="${VERSION%-linux-x86_64.tar.gz}"
         done
     else
@@ -264,9 +264,9 @@ find_release() {
     [ -n "$VERSION" ] || fail "couldn't tell which version is the latest."
     BASE_URL="https://github.com/$REPO/releases/download/v$VERSION"
     case "$PACKAGE" in
-        deb) ASSET="nectarlink_${VERSION}_${DEB_ARCH}.deb" ;;
-        rpm) ASSET="nectarlink-${VERSION}-1.${ARCH}.rpm" ;;
-        tarball) ASSET="Nectarlink-${VERSION}-linux-${ARCH}.tar.gz" ;;
+        deb) ASSET="syndic_${VERSION}_${DEB_ARCH}.deb" ;;
+        rpm) ASSET="syndic-${VERSION}-1.${ARCH}.rpm" ;;
+        tarball) ASSET="Syndic-${VERSION}-linux-${ARCH}.tar.gz" ;;
     esac
     good "NectarLink $VERSION"
 }
@@ -319,9 +319,9 @@ install_app() {
             run tar -xzf "$WORK/$ASSET" -C "$WORK" || fail "couldn't unpack $ASSET."
             if [ "$HAVE_ADMIN" -eq 1 ]; then
                 install_tarball_dependencies
-                admin "$WORK/Nectarlink-$VERSION-linux-$ARCH/install.sh" || fail "the tarball's installer failed." "The messages above say why."
+                admin "$WORK/Syndic-$VERSION-linux-$ARCH/install.sh" || fail "the tarball's installer failed." "The messages above say why."
             else
-                run "$WORK/Nectarlink-$VERSION-linux-$ARCH/install.sh" || fail "the tarball's installer failed." "The messages above say why."
+                run "$WORK/Syndic-$VERSION-linux-$ARCH/install.sh" || fail "the tarball's installer failed." "The messages above say why."
                 case ":$PATH:" in
                     *":$HOME/.local/bin:"*) ;;
                     *) note "Add ~/.local/bin to your PATH to start it with nectarlink-desktop from a terminal." ;;
@@ -444,7 +444,7 @@ firewall_kind() {
 # Tells the app the firewall was opened (it can't read the rules itself).
 remember_firewall() {
     [ -n "$TARGET_HOME" ] || return 0
-    dir="${XDG_DATA_HOME:-$TARGET_HOME/.local/share}/Nectarlink"
+    dir="${XDG_DATA_HOME:-$TARGET_HOME/.local/share}/Syndic"
     if [ "$(id -u)" -eq 0 ] && [ "$TARGET_USER" != "root" ]; then
         su -s /bin/sh "$TARGET_USER" -c "mkdir -p '$dir' && printf '$DATA_PORT\n' > '$dir/firewall_verified'" 2>/dev/null || true
     elif [ "$(id -u)" -ne 0 ]; then
@@ -493,11 +493,11 @@ uninstall() {
     find_user
     step "Removing NectarLink"
     removed=0
-    if has dpkg && dpkg -s nectarlink >/dev/null 2>&1; then
-        admin env DEBIAN_FRONTEND=noninteractive apt-get remove -y nectarlink && removed=1
+    if has dpkg && dpkg -s syndic >/dev/null 2>&1; then
+        admin env DEBIAN_FRONTEND=noninteractive apt-get remove -y syndic && removed=1
     fi
-    if has rpm && rpm -q --quiet nectarlink 2>/dev/null; then
-        if has dnf; then admin dnf remove -y nectarlink && removed=1
+    if has rpm && rpm -q --quiet syndic 2>/dev/null; then
+        if has dnf; then admin dnf remove -y syndic && removed=1
         elif has zypper; then admin zypper --non-interactive remove nectarlink && removed=1
         else admin rpm -e nectarlink && removed=1
         fi

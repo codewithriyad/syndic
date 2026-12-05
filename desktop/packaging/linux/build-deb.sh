@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Builds a Debian/Ubuntu .deb package for NectarLink Desktop:
-#   dist/nectarlink_<version>_<arch>.deb
+#   dist/syndic_<version>_<arch>.deb
 
 set -euo pipefail
 
@@ -41,7 +41,7 @@ fi
 STAGE_DIR="$(mktemp -d -t nectarlink-deb-XXXXXX)"
 trap 'rm -rf "${STAGE_DIR}"' EXIT
 
-PKG_ROOT="${STAGE_DIR}/nectarlink_${VERSION}_${DEB_ARCH}"
+PKG_ROOT="${STAGE_DIR}/syndic_${VERSION}_${DEB_ARCH}"
 mkdir -p \
     "${PKG_ROOT}/DEBIAN" \
     "${PKG_ROOT}/usr/bin" \
@@ -170,7 +170,7 @@ bundle_private_qt_if_needed
 INSTALLED_SIZE="$(du -sk "${PKG_ROOT}/usr" | awk '{print $1}')"
 
 cat > "${PKG_ROOT}/DEBIAN/control" <<EOF
-Package: nectarlink
+Package: syndic
 Version: ${VERSION}
 Section: net
 Priority: optional
@@ -178,8 +178,8 @@ Architecture: ${DEB_ARCH}
 Installed-Size: ${INSTALLED_SIZE}
 Depends: libc6, libgcc-s1, libstdc++6, libgl1, libx11-6, libxcb1, libxkbcommon0, libwayland-client0, libfontconfig1, libfreetype6, libdbus-1-3${QT_DEPENDS}
 Recommends: fuse3, curl | wget, ffmpeg, gstreamer1.0-tools, gstreamer1.0-pipewire, gstreamer1.0-plugins-base, libopenh264-8 | libopenh264-7 | libopenh264-6 | libavcodec62 | libavcodec61 | libavcodec60, pipewire-bin | pulseaudio-utils, pipewire, wl-clipboard, xclip, xdg-utils, avahi-daemon, bluez, v4l2loopback-dkms, policykit-1 | pkexec
-Maintainer: thtbee <https://github.com/thtbee/nectarlink>
-Homepage: https://github.com/thtbee/nectarlink
+Maintainer: Swap Tech <https://github.com/codewithriyad/syndic>
+Homepage: https://github.com/codewithriyad/syndic
 Description: Connect your Android phone and Linux PC over LAN
  NectarLink links your Android phone and Linux desktop over your local
  network with end-to-end encryption, clipboard sync, notification
@@ -214,7 +214,7 @@ chmod 0755 "${PKG_ROOT}/DEBIAN/postrm"
 
 OUT_DIR="${OUT_DIR:-${REPO_ROOT}/dist}"
 mkdir -p "${OUT_DIR}"
-OUT_DEB="${OUT_DIR}/nectarlink_${VERSION}_${DEB_ARCH}.deb"
+OUT_DEB="${OUT_DIR}/syndic_${VERSION}_${DEB_ARCH}.deb"
 
 dpkg-deb --root-owner-group --build "${PKG_ROOT}" "${OUT_DEB}"
 echo "Built ${OUT_DEB}"

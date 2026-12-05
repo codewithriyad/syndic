@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Builds a portable Linux tarball for NectarLink Desktop:
-#   dist/Nectarlink-<version>-linux-<arch>.tar.gz
+#   dist/Syndic-<version>-linux-<arch>.tar.gz
 # including install.sh and uninstall.sh helper scripts.
 
 set -euo pipefail
@@ -36,7 +36,7 @@ fi
 STAGE_DIR="$(mktemp -d -t nectarlink-tar-XXXXXX)"
 trap 'rm -rf "${STAGE_DIR}"' EXIT
 
-BUNDLE_NAME="Nectarlink-${VERSION}-linux-${ARCH}"
+BUNDLE_NAME="Syndic-${VERSION}-linux-${ARCH}"
 BUNDLE_DIR="${STAGE_DIR}/${BUNDLE_NAME}"
 mkdir -p "${BUNDLE_DIR}/share/applications" "${BUNDLE_DIR}/share/metainfo" "${BUNDLE_DIR}/share/icons" "${BUNDLE_DIR}/share/nectarlink"
 
@@ -153,7 +153,7 @@ if [[ "${EUID:-$(id -u)}" -eq 0 ]]; then
     ICON_DIR="/usr/share/icons/hicolor/scalable/apps"
     PNG_ICON_DIR="/usr/share/icons/hicolor/512x512/apps"
 else
-    PREFIX="${XDG_DATA_HOME:-$HOME/.local/share}/nectarlink-app"
+    PREFIX="${XDG_DATA_HOME:-$HOME/.local/share}/syndic-app"
     BIN_LINK="${HOME}/.local/bin/nectarlink-desktop"
     APPS_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
     META_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/metainfo"
@@ -216,7 +216,7 @@ if [[ "${EUID:-$(id -u)}" -eq 0 ]]; then
     rm -f /usr/share/icons/hicolor/scalable/apps/nectarlink.svg
     rm -f /usr/share/icons/hicolor/512x512/apps/nectarlink.png
 else
-    PREFIX="${XDG_DATA_HOME:-$HOME/.local/share}/nectarlink-app"
+    PREFIX="${XDG_DATA_HOME:-$HOME/.local/share}/syndic-app"
     rm -rf "${PREFIX}"
     rm -f "${HOME}/.local/bin/nectarlink-desktop"
     rm -f "${XDG_DATA_HOME:-$HOME/.local/share}/applications/nectarlink.desktop"

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Builds a Fedora/openSUSE .rpm package for NectarLink Desktop from the .deb
 # that build-deb.sh made, so both install exactly the same files:
-#   dist/nectarlink-<version>-1.<arch>.rpm
+#   dist/syndic-<version>-1.<arch>.rpm
 # Needs rpmbuild (the `rpm` package on Debian and Ubuntu) and dpkg-deb.
 
 set -euo pipefail
@@ -24,7 +24,7 @@ case "${ARCH}" in
 esac
 
 OUT_DIR="${OUT_DIR:-${REPO_ROOT}/dist}"
-DEB="${DEB:-${OUT_DIR}/nectarlink_${VERSION}_${DEB_ARCH}.deb}"
+DEB="${DEB:-${OUT_DIR}/syndic_${VERSION}_${DEB_ARCH}.deb}"
 if [[ ! -f "${DEB}" ]]; then
     echo "error: ${DEB} not found; run build-deb.sh first" >&2
     exit 1
@@ -63,13 +63,13 @@ if [[ -n "${GLIBC}" ]]; then
     REQUIRES+="Requires: libc.so.6(${GLIBC})(64bit)"$'\n'
 fi
 
-cat > "${STAGE_DIR}/rpmbuild/SPECS/nectarlink.spec" <<EOF
-Name:           nectarlink
+cat > "${STAGE_DIR}/rpmbuild/SPECS/syndic.spec" <<EOF
+Name:           syndic
 Version:        ${VERSION}
 Release:        1
 Summary:        Connect your Android phone and Linux PC over LAN
 License:        GPL-3.0-or-later
-URL:            https://github.com/thtbee/nectarlink
+URL:            https://github.com/codewithriyad/syndic
 BuildArch:      ${RPM_ARCH}
 AutoReqProv:    no
 ${REQUIRES}
@@ -120,9 +120,9 @@ rpmbuild -bb --quiet \
     --define "_topdir ${STAGE_DIR}/rpmbuild" \
     --define "_dbpath ${STAGE_DIR}/rpmdb" \
     --define "_rpmfilename %%{NAME}-%%{VERSION}-%%{RELEASE}.%%{ARCH}.rpm" \
-    "${STAGE_DIR}/rpmbuild/SPECS/nectarlink.spec"
+    "${STAGE_DIR}/rpmbuild/SPECS/syndic.spec"
 
 mkdir -p "${OUT_DIR}"
-OUT_RPM="${OUT_DIR}/nectarlink-${VERSION}-1.${RPM_ARCH}.rpm"
-cp "${STAGE_DIR}/rpmbuild/RPMS/nectarlink-${VERSION}-1.${RPM_ARCH}.rpm" "${OUT_RPM}"
+OUT_RPM="${OUT_DIR}/syndic-${VERSION}-1.${RPM_ARCH}.rpm"
+cp "${STAGE_DIR}/rpmbuild/RPMS/syndic-${VERSION}-1.${RPM_ARCH}.rpm" "${OUT_RPM}"
 echo "Built ${OUT_RPM}"
