@@ -1,101 +1,1621 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Syndic — Swap Tech</title>
-<meta name="description" content="Link your Android phone and PC — mirror the screen, move files, share the clipboard and stay connected, end-to-end encrypted.">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--teal:#0e7c66;--teal-d:#0b5c4d;--gold:#b8860b;--ink:#12332a;--mut:#4a635c;--line:#d9ece2}
-body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:linear-gradient(160deg,#eefaf4,#fdf8ec);color:var(--ink)}
-header{position:sticky;top:0;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
-.hwrap{max-width:1060px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px}
-.logo{font-weight:800;font-size:19px;color:var(--teal-d);text-decoration:none}
-.hwrap nav{margin-left:auto;display:flex;gap:18px;align-items:center}
-.hwrap nav a{color:var(--mut);text-decoration:none;font-size:14px;font-weight:600}
-.hwrap nav a:hover{color:var(--teal)}
-.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
-.hero{padding:64px 0 30px;text-align:left}
-.badge{display:inline-block;background:var(--teal);color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
-h1{font-size:clamp(38px,6.5vw,64px);line-height:1.04;margin:18px 0 12px;background:linear-gradient(90deg,var(--teal),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-.tag{font-size:19px;color:#33524a;max-width:680px;line-height:1.6}
-.btns{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 10px}
-.btn{display:inline-block;padding:13px 24px;border-radius:12px;font-weight:700;text-decoration:none;font-size:15px}
-.btn.primary{background:var(--teal);color:#fff}
-.btn.ghost{background:#fff;color:var(--teal);border:2px solid var(--teal)}
-.stats{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0 6px}
-.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 20px;min-width:150px}
-.stat b{display:block;font-size:22px;color:var(--teal-d)}
-.stat span{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
-section{padding:38px 0 6px}
-h2{font-size:28px;color:var(--teal-d);margin-bottom:8px}
-.sub{color:var(--mut);margin-bottom:20px;line-height:1.6;max-width:700px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
-.step i{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-style:normal;font-weight:800;align-items:center;justify-content:center;margin-bottom:10px}
-.step h3{font-size:16px;margin-bottom:6px;color:var(--teal-d)}
-.step p{font-size:14px;color:var(--mut);line-height:1.55}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 4px 14px rgba(14,124,102,.06)}
-.card h3{font-size:16px;margin-bottom:6px;color:var(--teal-d)}
-.card p{font-size:14px;color:var(--mut);line-height:1.55}
-.dl{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
-.asset{display:flex;align-items:center;gap:14px;padding:14px 4px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.asset:last-child{border-bottom:none}
-.asset b{font-size:15px;color:var(--ink)}
-.asset span{font-size:13px;color:var(--mut)}
-.asset a{margin-left:auto;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 18px;border-radius:10px}
-.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
-.faq summary{font-weight:700;color:var(--teal-d);cursor:pointer}
-.faq p{margin-top:8px;color:var(--mut);line-height:1.6;font-size:15px}
-footer{margin-top:50px;padding:28px 0 40px;text-align:center;color:#6b857d;font-size:13px;line-height:1.8;border-top:1px solid var(--line)}
-footer a{color:var(--teal)}
-</style></head><body>
-<header><div class="hwrap"><a class="logo" href="#">Swap Tech</a><nav><a href="#how">How it works</a><a href="#features">Features</a><a href="#download">Download</a><a href="#faq">FAQ</a><a href="https://github.com/codewithriyad/syndic">GitHub</a></nav></div></header>
-<div class="wrap">
-<div class="hero">
-<span class="badge">Android · Windows · Linux · macOS</span>
-<h1>Syndic</h1>
-<p class="tag">Link your Android phone and PC — mirror the screen, move files, share the clipboard and stay connected, end-to-end encrypted.</p>
-<div class="btns"><a class="btn primary" href="https://github.com/codewithriyad/syndic/releases/latest">Download latest release</a><a class="btn ghost" href="https://github.com/codewithriyad/syndic">View on GitHub</a></div>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Syndic · Your phone and PC, working as one</title>
+<meta name="description" content="Syndic connects your Android phone with your Windows PC over your own network — notifications, messages, calls, clipboard, files, photos and your phone apps in windows, end-to-end encrypted and local-first.">
+<meta name="theme-color" content="#0f172a">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://codewithriyad.github.io/syndic/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%232563eb'/><text x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%23ffffff' text-anchor='middle'>S</text></svg>">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Syndic">
+<meta property="og:title" content="Syndic · Your phone and PC, working as one">
+<meta property="og:description" content="Syndic connects your Android phone with your Windows PC over your own network — notifications, messages, calls, clipboard, files, photos and your phone apps in windows, end-to-end encrypted and local-first.">
+<meta property="og:url" content="https://codewithriyad.github.io/syndic/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>:root {
+  --color-paper: oklch(20.8% 0.040 265.8);
+  --color-paper-deep: oklch(17.2% 0.034 265);
+  --color-paper-2: oklch(24.4% 0.042 264);
+  --color-paper-3: oklch(28.6% 0.044 262);
+  --color-rule: oklch(34% 0.042 262);
+  --color-rule-2: oklch(27.4% 0.040 263);
+  --color-grid: oklch(26% 0.046 258);
+  --color-muted: oklch(71% 0.030 256);
+  --color-ink-2: oklch(84% 0.020 255);
+  --color-ink: oklch(97% 0.008 255);
+  --color-accent: oklch(66.6% 0.177 250.4);
+  --color-accent-2: oklch(72.7% 0.144 245.7);
+  --color-accent-3: oklch(80.9% 0.095 243.7);
+  --color-accent-ink: oklch(17.2% 0.034 265);
+  --color-accent-wash: oklch(30% 0.075 252);
+  --color-focus: oklch(82% 0.13 244);
+  --color-scroll: oklch(38% 0.060 256);
+  --color-scroll-hover: oklch(52% 0.110 250);
 
-<div class="stats">
-<div class="stat"><b id="st-ver">—</b><span>Latest version</span></div>
-<div class="stat"><b id="st-dl">—</b><span>Total downloads</span></div>
-<div class="stat"><b id="st-star">—</b><span>GitHub stars</span></div>
-</div>
-</div>
-<section id="how"><h2>How it works</h2><p class="sub">From start to finish, in four simple steps.</p><div class="steps"><div class="step"><i>1</i><h3>Install both apps</h3><p>Put Syndic on your Android phone and your computer.</p></div><div class="step"><i>2</i><h3>Pair once</h3><p>Connect the two devices with a one-time pairing code.</p></div><div class="step"><i>3</i><h3>Use them as one</h3><p>Mirror the screen, move files and share the clipboard between phone and PC.</p></div><div class="step"><i>4</i><h3>Stay in sync</h3><p>Notifications, messages and photos stay within reach on both screens.</p></div></div></section>
-<section id="features"><h2>Features</h2><p class="sub">Everything that makes Syndic worth using.</p><div class="cards"><div class="card"><h3>Screen mirroring</h3><p>See and control your phone screen from the computer.</p></div><div class="card"><h3>Fast file transfer</h3><p>Move files between phone and PC without cables or cloud uploads.</p></div><div class="card"><h3>Clipboard sharing</h3><p>Copy on one device, paste on the other.</p></div><div class="card"><h3>Notifications and calls</h3><p>Phone notifications and calls surface on your PC.</p></div><div class="card"><h3>End-to-end encrypted</h3><p>The link between your devices is encrypted by design.</p></div><div class="card"><h3>Local-first</h3><p>Your data travels on your own network, not through someone else's server.</p></div></div></section>
-<section id="download"><h2>Download</h2><p class="sub">Downloads come straight from the latest GitHub release and update automatically.</p><div class="dl" id="assets"><div class="asset"><b>Loading latest release…</b></div></div></section>
-<section id="setup"><h2>Getting started</h2><p class="sub">Up and running in a few minutes.</p><div class="steps"><div class="step"><i>1</i><h3>Download Syndic</h3><p>Get the Android app and the build for your computer below.</p></div><div class="step"><i>2</i><h3>Pair your devices</h3><p>Open both apps and complete the one-time pairing.</p></div><div class="step"><i>3</i><h3>Connect</h3><p>Once paired, the phone and PC reconnect automatically.</p></div></div></section>
-<section id="faq" class="faq"><h2>Frequently asked questions</h2><details><summary>Which platforms are supported?</summary><p>Android phones with Windows, Linux and macOS computers.</p></details><details><summary>Is my data sent to a server?</summary><p>No. Syndic is local-first — your devices talk directly, with end-to-end encryption.</p></details><details><summary>Is it free?</summary><p>Yes, Syndic is free and open source under the GPL-3.0 license.</p></details></section>
-<footer><p>Syndic · Maintained by <a href="https://codewithriyad.github.io/">MD RIYAD PARVEZ</a> · Swap Tech</p><p><a href="https://github.com/codewithriyad/syndic">GitHub repository</a> · <a href="https://github.com/codewithriyad/syndic/releases">All releases</a></p></footer>
-</div>
-<script>
-const REPO = "syndic";
-function fmtSize(b){if(!b)return "";const u=["B","KB","MB","GB"];let i=0;while(b>=1024&&i<3){b/=1024;i++}return b.toFixed(b<10?1:0)+" "+u[i]}
-async function load(){
-  try{
-    const r = await fetch("https://api.github.com/repos/codewithriyad/"+REPO+"/releases/latest");
-    if(!r.ok) throw 0;
-    const d = await r.json();
-    document.getElementById("st-ver").textContent = d.tag_name || "—";
-    let total = 0; (d.assets||[]).forEach(a=>total+=a.download_count||0);
-    document.getElementById("st-dl").textContent = total.toLocaleString();
-    const box = document.getElementById("assets");
-    if(d.assets && d.assets.length){
-      box.innerHTML = d.assets.map(a=>'<div class="asset"><b>'+a.name+'</b><span>'+fmtSize(a.size)+' · '+(a.download_count||0).toLocaleString()+' downloads</span><a href="'+a.browser_download_url+'">Download</a></div>').join("");
-    } else {
-      box.innerHTML = '<div class="asset"><b>Source code</b><span>Latest release package</span><a href="'+d.html_url+'">Open release</a></div>';
-    }
-  }catch(e){
-    document.getElementById("assets").innerHTML = '<div class="asset"><b>Latest release</b><span>See all downloads on GitHub</span><a href="https://github.com/codewithriyad/'+REPO+'/releases/latest">Open release</a></div>';
-  }
-  try{
-    const s = await fetch("https://api.github.com/repos/codewithriyad/"+REPO);
-    if(s.ok){const j = await s.json(); document.getElementById("st-star").textContent = (j.stargazers_count||0).toLocaleString();}
-  }catch(e){}
+  --font-display: "Bricolage Grotesque", "Geist", ui-sans-serif, sans-serif;
+  --font-body: "Geist", ui-sans-serif, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "Cascadia Mono", monospace;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: clamp(1.25rem, 0.6vw + 1.1rem, 1.5rem);
+  --text-xl: clamp(1.5rem, 1.2vw + 1.2rem, 2.125rem);
+  --text-2xl: clamp(1.75rem, 2vw + 1.2rem, 3rem);
+  --text-display: clamp(2.5rem, 4.6vw + 1rem, 5.25rem);
+
+  --space-3xs: 0.125rem;
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+  --space-4xl: 9rem;
+
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --max: 78rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.375rem;
+  --radius-pill: 999px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 520ms;
+
+  --z-raised: 10;
+  --z-sticky: 200;
+  --z-skip: 600;
+
+  color-scheme: dark;
 }
-load();
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  scrollbar-color: var(--color-scroll) var(--color-paper-deep);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (min-width: 120rem) {
+  html { font-size: 112.5%; }
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--color-paper);
+  color: var(--color-ink-2);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  accent-color: var(--color-accent);
+  caret-color: var(--color-accent-2);
+}
+
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: var(--color-paper-deep); }
+::-webkit-scrollbar-thumb {
+  background: var(--color-scroll);
+  border: 3px solid var(--color-paper-deep);
+  border-radius: var(--radius-pill);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-scroll-hover); }
+::-webkit-scrollbar-corner { background: var(--color-paper-deep); }
+
+[hidden] { display: none !important; }
+img, svg { display: block; max-width: 100%; }
+h1, h2, h3, h4, p, ol, ul, dl, dd, figure { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+h1, h2, h3, h4 { font-style: normal; text-wrap: balance; overflow-wrap: anywhere; min-width: 0; }
+p, dd { text-wrap: pretty; }
+
+a { color: var(--color-accent-2); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { color: var(--color-accent-3); text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+code, .route__tag { font-family: var(--font-mono); }
+
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.icon { width: 1.25em; height: 1.25em; flex: none; }
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--max));
+  margin-inline: auto;
+}
+
+.skip {
+  position: fixed;
+  inset-block-start: var(--space-sm);
+  inset-inline-start: var(--space-sm);
+  z-index: var(--z-skip);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform var(--dur-short) var(--ease-out);
+}
+.skip:focus-visible { transform: none; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 2.75rem;
+  padding: var(--space-xs) var(--space-lg);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font: 600 var(--text-sm) / 1.2 var(--font-body);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.btn:active { transform: translateY(1px); }
+.btn--primary { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn--primary:hover { background: var(--color-accent-2); color: var(--color-accent-ink); }
+.btn--quiet { border-color: var(--color-rule); color: var(--color-ink); background: transparent; }
+.btn--quiet:hover { border-color: var(--color-accent-2); color: var(--color-accent-3); background: var(--color-paper-2); }
+.btn--small { min-height: 2.25rem; padding-inline: var(--space-md); }
+.btn--large { min-height: 3.25rem; padding-inline: var(--space-xl); font-size: var(--text-base); }
+.btn[aria-disabled="true"] {
+  background: var(--color-paper-3);
+  color: var(--color-muted);
+  border-color: transparent;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  background: color-mix(in oklch, var(--color-paper) 84%, transparent);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--dur-short) var(--ease-out);
+}
+.bar.is-raised { border-bottom-color: var(--color-rule-2); }
+.js .bar__cta { display: none; }
+.js .bar.is-raised .bar__cta { display: inline-flex; }
+.bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-height: 4rem;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--color-ink);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+.brand:hover { color: var(--color-ink); }
+.brand__mark { width: 2.25rem; height: 2.25rem; border-radius: 0.6rem; }
+.brand__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1875rem;
+  letter-spacing: -0.02em;
+}
+.bar__end { display: flex; align-items: center; gap: var(--space-xs); }
+.chip {
+  display: none;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 2.25rem;
+  padding-inline: var(--space-sm);
+  border: 1px solid var(--color-rule-2);
+  border-radius: var(--radius-pill);
+  color: var(--color-ink-2);
+  font: 500 var(--text-xs) / 1 var(--font-mono);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.chip:hover { border-color: var(--color-accent-2); color: var(--color-ink); }
+.chip__dot { width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--color-accent-2); }
+.bar__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 2.25rem;
+  padding-inline: var(--space-xs);
+  color: var(--color-ink-2);
+  font-weight: 500;
+  font-size: var(--text-sm);
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: var(--radius-pill);
+}
+.bar__link:hover { color: var(--color-ink); }
+.bar__link-label { display: none; }
+
+@media (min-width: 26rem) {
+  .chip { display: inline-flex; }
+}
+@media (min-width: 40rem) {
+  .bar__link { padding-inline: var(--space-sm); }
+  .bar__link-label { display: inline; }
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(var(--space-xl), 7vw, var(--space-3xl)) var(--space-2xl);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -4rem 0 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+  background-size: 3rem 3rem;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 30% 20%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 70% at 30% 20%, #000 20%, transparent 75%);
+}
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+}
+.hero__title {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-display);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  max-width: 14ch;
+}
+.hero__side { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); max-width: 34rem; min-width: 0; }
+.hero__lede { font-size: var(--text-md); color: var(--color-ink-2); }
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  max-width: 32rem;
+  min-width: 0;
+}
+.hero__actions .btn { flex: 1 1 13rem; min-width: 0; }
+.hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-xs);
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+
+@media (min-width: 64rem) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+    gap: var(--space-2xl);
+  }
+  .hero__side { padding-bottom: var(--space-xs); }
+}
+
+.route {
+  position: relative;
+  margin-top: clamp(var(--space-2xl), 8vw, var(--space-3xl));
+  padding: var(--space-lg);
+  border: 1px solid var(--color-rule-2);
+  border-radius: var(--radius-lg);
+  background: color-mix(in oklch, var(--color-paper-deep) 70%, transparent);
+}
+.route__caption {
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-lg);
+}
+.route__list { display: grid; gap: var(--space-lg); }
+.route__node {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  column-gap: var(--space-md);
+  row-gap: var(--space-2xs);
+  align-items: start;
+}
+.route__node > :not(.route__icon) { grid-column: 2; }
+.route__node:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(1.375rem - 0.75px);
+  top: 3.25rem;
+  bottom: calc(-1 * var(--space-lg) + 0.5rem);
+  border-left: 1.5px dashed var(--color-rule);
+}
+.route__icon {
+  grid-row: 1 / span 3;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid var(--color-rule);
+  background: var(--color-paper-2);
+  color: var(--color-accent-2);
+}
+.route__node:first-child .route__icon { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.route__title {
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: 1.3;
+  padding-top: 0.6rem;
+}
+.route__text { color: var(--color-muted); font-size: var(--text-sm); line-height: 1.5; }
+.route__tag {
+  justify-self: start;
+  margin-top: var(--space-2xs);
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent-wash);
+  color: var(--color-accent-3);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.route__track { display: none; }
+
+@media (min-width: 64rem) {
+  .route { padding: var(--space-xl); }
+  .route__list {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-lg);
+  }
+  .route__node {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-xs);
+  }
+  .route__node > :not(.route__icon) { grid-column: 1; }
+  .route__icon { grid-row: auto; margin-bottom: var(--space-sm); position: relative; z-index: var(--z-raised); }
+  .route__title { padding-top: 0; }
+  .route__node:not(:last-child)::after { display: none; }
+  .route__track {
+    display: block;
+    container-type: inline-size;
+    position: absolute;
+    left: calc(var(--space-xl) + 2.75rem + var(--space-xs));
+    right: calc(var(--space-xl) + (100% - 2 * var(--space-xl) - 4 * var(--space-lg)) / 5 - var(--space-xs));
+    top: calc(var(--space-xl) + var(--text-xs) * 1.6 + var(--space-lg) + 1.375rem);
+    border-top: 1.5px dashed var(--color-rule);
+  }
+  .route__flight {
+    position: absolute;
+    inset-inline-start: 0;
+    width: 1.6rem;
+    top: -0.8rem;
+    height: 1.6rem;
+    color: var(--color-accent-3);
+    opacity: 0;
+    animation: flight 2.8s var(--ease-in-out) 0.9s 1 both;
+  }
+  .route__flight .icon { width: 1.6rem; height: 1.6rem; background: var(--color-paper-deep); }
+}
+
+@keyframes flight {
+  0% { transform: translateX(0); opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translateX(calc(100cqi - 1.6rem)); opacity: 0; }
+}
+
+.section-title {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-2xl);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+.section-lede { margin-top: var(--space-sm); color: var(--color-muted); font-size: var(--text-md); max-width: 38rem; }
+
+.screens { padding-block: var(--space-3xl) var(--space-2xl); }
+.screens__head { margin-bottom: var(--space-xl); }
+.screens__strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(13rem, 68%);
+  gap: var(--space-md);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: inline mandatory;
+  scroll-padding-inline: var(--gutter);
+  padding-bottom: var(--space-md);
+  scrollbar-width: thin;
+  border-radius: var(--radius-md);
+}
+.screens__item { scroll-snap-align: start; }
+.screens__item img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-rule-2);
+  background: var(--color-paper-2);
+}
+.screens__item figcaption {
+  margin-top: var(--space-sm);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+@media (min-width: 40rem) {
+  .screens__strip { grid-auto-columns: minmax(0, 40%); }
+}
+@media (min-width: 64rem) {
+  .screens__strip {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-lg);
+    overflow: visible;
+    padding-bottom: var(--space-2xl);
+  }
+  .screens__item:nth-child(even) { transform: translateY(var(--space-2xl)); }
+}
+
+.features { padding-block: var(--space-3xl); }
+.features__grid { display: grid; gap: var(--space-xl); }
+.features__lead {
+  margin-top: var(--space-xl);
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  background: var(--color-paper-2);
+  color: var(--color-ink-2);
+}
+.features__lead-title {
+  color: var(--color-accent-3);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-xl);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: var(--space-xs);
+}
+.features__list { display: grid; }
+.feature {
+  padding-block: var(--space-md) var(--space-lg);
+  border-top: 1px solid var(--color-rule-2);
+}
+.feature dt { color: var(--color-ink); font-weight: 600; margin-bottom: var(--space-2xs); }
+.feature dd { color: var(--color-muted); font-size: var(--text-sm); }
+
+@media (min-width: 44rem) {
+  .features__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-xl); }
+}
+@media (min-width: 64rem) {
+  .features__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: start; }
+  .features__intro { position: sticky; top: 6rem; }
+}
+
+.privacy {
+  padding-block: var(--space-3xl);
+  background: var(--color-paper-deep);
+  border-block: 1px solid var(--color-rule-2);
+}
+.privacy__grid { display: grid; gap: var(--space-2xl); }
+.privacy__big {
+  margin-top: var(--space-lg);
+  color: var(--color-ink-2);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-xl);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  max-width: 30ch;
+}
+.privacy__em {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.18em;
+}
+.privacy__note { margin-top: var(--space-lg); color: var(--color-muted); font-size: var(--text-sm); max-width: 44ch; }
+.layers { display: grid; gap: var(--space-sm); }
+.layer {
+  display: grid;
+  gap: var(--space-2xs);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-md);
+  background: var(--color-paper);
+}
+.layer dt {
+  color: var(--color-accent-3);
+  font: 500 var(--text-xs) / 1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.layer dd { color: var(--color-ink-2); font-size: var(--text-sm); }
+
+@media (min-width: 64rem) {
+  .privacy__grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-3xl); align-items: center; }
+}
+
+.download { padding-block: var(--space-3xl); }
+.download__head { display: grid; gap: var(--space-lg); margin-bottom: var(--space-xl); }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: var(--space-md) var(--space-xl);
+}
+.stat dt { color: var(--color-muted); font-size: var(--text-xs); }
+.stat dd {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-xl);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.stat dd a { color: var(--color-ink); text-decoration: none; }
+.stat dd a:hover { color: var(--color-accent-3); }
+.stat__sub { display: block; color: var(--color-muted); font: 400 var(--text-xs) / 1.4 var(--font-body); letter-spacing: 0; }
+
+@media (min-width: 64rem) {
+  .download__head { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: end; }
+}
+
+.tag {
+  display: none;
+  margin-inline-start: var(--space-xs);
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-wash);
+  color: var(--color-accent-3);
+  font: 600 var(--text-xs) / 1.4 var(--font-body);
+  letter-spacing: 0;
+  vertical-align: 0.15em;
+  white-space: nowrap;
+}
+.is-yours .tag--yours { display: inline-block; animation: appear var(--dur-long) var(--ease-out); }
+
+.featured {
+  display: grid;
+  gap: var(--space-xl);
+  padding: var(--space-lg);
+  border: 1px solid var(--color-rule-2);
+  border-radius: var(--radius-lg);
+  background: var(--color-paper-2);
+  transition: border-color var(--dur-short) var(--ease-out);
+}
+.featured.is-yours { border-color: var(--color-accent); }
+.featured__main { display: grid; gap: var(--space-lg); align-content: start; min-width: 0; }
+.featured__head { display: flex; align-items: center; gap: var(--space-md); }
+.featured__head > div { min-width: 0; }
+.featured__icon { width: 2.5rem; height: 2.5rem; color: var(--color-accent-3); flex: none; }
+.featured__name {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-xl);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.featured__req { color: var(--color-muted); font-size: var(--text-sm); }
+.featured__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); }
+.featured__file { color: var(--color-ink-2); font: 400 var(--text-xs) / 1.5 var(--font-mono); overflow-wrap: anywhere; min-width: 0; }
+.featured__size { color: var(--color-muted); white-space: nowrap; }
+.featured__hint { color: var(--color-muted); font-size: var(--text-sm); max-width: 56ch; }
+.featured__count {
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-rule-2);
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+.featured__count span, .build__count span { color: var(--color-ink); font-weight: 600; }
+.featured__side {
+  align-self: start;
+  min-width: 0;
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  background: var(--color-paper);
+}
+.featured__side-title {
+  margin-bottom: var(--space-sm);
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 56rem) {
+  .featured { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); padding: var(--space-xl); }
+}
+
+.desktop { margin-top: var(--space-2xl); }
+.desktop__title {
+  margin-bottom: var(--space-sm);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-lg);
+  letter-spacing: -0.02em;
+}
+.builds { display: grid; border-top: 1px solid var(--color-rule-2); }
+.build {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  grid-template-areas:
+    "icon name"
+    "icon file"
+    "icon count"
+    "actions actions"
+    "notes notes";
+  column-gap: var(--space-md);
+  row-gap: var(--space-2xs);
+  padding-block: var(--space-lg);
+  border-bottom: 1px solid var(--color-rule-2);
+}
+.build__icon { grid-area: icon; width: 1.5rem; height: 1.5rem; margin-top: 0.15rem; color: var(--color-ink); transition: color var(--dur-short) var(--ease-out); }
+.build.is-yours .build__icon { color: var(--color-accent-3); }
+.build__name { grid-area: name; min-width: 0; }
+.build__title { color: var(--color-ink); font-size: var(--text-md); font-weight: 600; line-height: 1.3; }
+.build__req { color: var(--color-muted); font-size: var(--text-xs); }
+.build__file { grid-area: file; color: var(--color-ink-2); font: 400 var(--text-xs) / 1.5 var(--font-mono); overflow-wrap: anywhere; min-width: 0; }
+.build__size { color: var(--color-muted); white-space: nowrap; }
+.build.is-missing [data-slot="file"] { color: var(--color-accent-3); font-family: var(--font-body); }
+.build__count { grid-area: count; color: var(--color-muted); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+.build__actions { grid-area: actions; display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-sm); }
+.build__actions > * { flex: 1 1 auto; }
+.build__more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2xs);
+  min-height: 2.25rem;
+  padding-inline: var(--space-md) var(--space-sm);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-ink-2);
+  font: 500 var(--text-sm) / 1.2 var(--font-body);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.build__more:hover { border-color: var(--color-accent-2); color: var(--color-ink); background: var(--color-paper-2); }
+.build__more:active { transform: translateY(1px); }
+.build__more .icon { width: 1rem; height: 1rem; transition: transform var(--dur-short) var(--ease-out); }
+.build__more[aria-expanded="true"] { color: var(--color-ink); border-color: var(--color-accent-2); }
+.build__more[aria-expanded="true"] .icon { transform: rotate(90deg); }
+.build__notes { grid-area: notes; min-width: 0; }
+.build__notes-inner { display: grid; gap: var(--space-sm); padding-top: var(--space-md); color: var(--color-muted); font-size: var(--text-sm); max-width: 70ch; }
+
+@media (min-width: 30rem) {
+  .build__actions > * { flex: 0 0 auto; }
+}
+
+@media (min-width: 56rem) {
+  .builds {
+    grid-template-columns: 1.75rem minmax(0, 1.1fr) minmax(0, 1.6fr) minmax(0, 0.8fr) auto;
+    column-gap: var(--space-lg);
+  }
+  .build {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    grid-template-areas: none;
+    align-items: center;
+    row-gap: 0;
+  }
+  .build__icon { grid-column: 1; grid-row: 1; margin-top: 0; }
+  .build__name { grid-column: 2; grid-row: 1; }
+  .build__file { grid-column: 3; grid-row: 1; }
+  .build__count { grid-column: 4; grid-row: 1; }
+  .build__actions { grid-column: 5; grid-row: 1; margin-top: 0; justify-content: end; flex-wrap: nowrap; }
+  .build__notes { grid-column: 2 / -1; grid-row: 2; }
+}
+
+.cmd {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-paper-deep);
+  border: 1px solid var(--color-rule-2);
+}
+.cmd code {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: var(--space-xs) var(--space-sm);
+  color: var(--color-ink);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.cmd__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  flex: none;
+  min-height: 2.5rem;
+  padding-inline: var(--space-sm);
+  border: 0;
+  border-inline-start: 1px solid var(--color-rule-2);
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+  border-start-end-radius: var(--radius-sm);
+  border-end-end-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-ink-2);
+  font: 500 var(--text-xs) / 1 var(--font-body);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+.cmd__copy .icon { width: 1rem; height: 1rem; }
+.cmd__copy:hover { color: var(--color-ink); background: var(--color-paper-2); }
+.cmd__copy:active { background: var(--color-paper-3); }
+.cmd__copy.is-done { color: var(--color-accent-3); }
+
+.others { margin-top: var(--space-lg); }
+.others summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-height: 2.25rem;
+  color: var(--color-accent-2);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+  border-radius: var(--radius-sm);
+}
+.others summary::-webkit-details-marker { display: none; }
+.others summary:hover { color: var(--color-accent-3); }
+.others summary .icon { width: 1rem; height: 1rem; transition: transform var(--dur-short) var(--ease-out); }
+.others[open] summary .icon { transform: rotate(90deg); }
+.others__body { padding-top: var(--space-xs); }
+.others__list { display: grid; gap: var(--space-2xs); max-width: 44rem; }
+.variants__list { display: grid; gap: var(--space-2xs); }
+.variant a {
+  display: grid;
+  align-items: baseline;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 var(--space-md);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.variant a:hover { background: var(--color-paper-3); color: var(--color-ink); }
+.variant__abi { font: 500 var(--text-xs) / 1.5 var(--font-mono); }
+.variant__size { color: var(--color-muted); font: 400 var(--text-xs) / 1.5 var(--font-mono); text-align: end; }
+.variant__hint { grid-column: 1 / -1; color: var(--color-muted); font-size: var(--text-xs); }
+
+
+.download__foot { margin-top: var(--space-xl); color: var(--color-muted); font-size: var(--text-sm); max-width: 60ch; }
+
+.start { padding-block: var(--space-3xl); border-top: 1px solid var(--color-rule-2); }
+.start__grid { display: grid; gap: var(--space-xl); }
+.steps { display: grid; counter-reset: step; }
+.step {
+  position: relative;
+  display: grid;
+  gap: var(--space-2xs);
+  padding: var(--space-lg) 0 var(--space-lg) 3.5rem;
+  border-top: 1px solid var(--color-rule-2);
+  counter-increment: step;
+}
+.step::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: var(--space-md);
+  color: var(--color-accent-2);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-2xl);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.step__title { color: var(--color-ink); font-size: var(--text-md); font-weight: 600; line-height: 1.35; }
+.step p { color: var(--color-muted); }
+
+@media (min-width: 64rem) {
+  .start__grid { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: start; }
+  .start__intro { position: sticky; top: 6rem; }
+  .step { padding-left: 5rem; }
+}
+
+.faq { padding-block: var(--space-2xl) var(--space-3xl); }
+.faq__grid { display: grid; gap: var(--space-xl); }
+.faq__list { display: grid; gap: var(--space-xs); max-width: 52rem; }
+.qa {
+  border-radius: var(--radius-md);
+  background: var(--color-paper-2);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.qa[open] { background: var(--color-paper-3); }
+.qa summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  color: var(--color-ink);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  border-radius: var(--radius-md);
+}
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary .icon { width: 1.125rem; height: 1.125rem; color: var(--color-accent-2); transition: transform var(--dur-short) var(--ease-out); }
+.qa[open] summary .icon { transform: rotate(90deg); }
+.qa__body { padding: 0 var(--space-lg) var(--space-lg); color: var(--color-ink-2); max-width: 65ch; }
+
+@media (min-width: 64rem) {
+  .faq__grid { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--space-3xl); }
+}
+
+.foot {
+  padding-block: var(--space-3xl) max(var(--space-xl), env(safe-area-inset-bottom));
+  background: var(--color-paper-deep);
+  border-top: 1px solid var(--color-rule-2);
+}
+.foot__inner { display: grid; gap: var(--space-xl); }
+.foot__top { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-lg); }
+.foot__statement {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-2xl);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  max-width: 18ch;
+  text-wrap: balance;
+}
+.foot__mark { width: clamp(3.5rem, 8vw, 6rem); height: auto; border-radius: 22%; flex: none; }
+.foot__links { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); }
+.foot__links a { color: var(--color-ink-2); font-size: var(--text-sm); white-space: nowrap; text-decoration: none; }
+.foot__links a:hover { color: var(--color-accent-3); text-decoration: underline; }
+.foot__fine { color: var(--color-muted); font-size: var(--text-xs); padding-top: var(--space-lg); border-top: 1px solid var(--color-rule-2); }
+
+.js [data-needs-data] {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur-long) var(--ease-out), visibility 0s linear var(--dur-long);
+}
+.js.has-data [data-needs-data] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-long) var(--ease-out), visibility 0s;
+}
+.is-animating { overflow: hidden; }
+
+.js img[loading="lazy"] { opacity: 0; transition: opacity var(--dur-long) var(--ease-out); }
+.js img[loading="lazy"].is-loaded { opacity: 1; }
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: reveal var(--dur-long) var(--ease-out) forwards;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+.js .route__node {
+  opacity: 0;
+  animation: fade var(--dur-long) var(--ease-out) forwards;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+@keyframes reveal { to { opacity: 1; transform: none; } }
+@keyframes fade { to { opacity: 1; } }
+@keyframes appear { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 150ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 150ms !important;
+  }
+  .js .reveal { transform: none; }
+  .route__flight { display: none; }
+  .screens__item:nth-child(even) { transform: none; }
+}
+
+@media (forced-colors: active) {
+  .btn, .chip, .featured, .build__more, .qa, .layer, .route { border: 1px solid CanvasText; }
+}
+
+@media print {
+  .bar, .route__track, .skip { display: none; }
+  body { background: #fff; color: #000; }
+}
+</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-android" viewBox="0 0 24 24"><path fill="currentColor" d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/></symbol>
+  <symbol id="i-windows" viewBox="0 0 24 24"><path fill="currentColor" d="M0 3.449 9.75 2.1v9.451H0zm10.949-1.501L24 0v11.4H10.949zM0 12.6h9.75v9.451L0 20.699zm10.949 0H24V24l-13.051-1.801z"/></symbol>
+  <symbol id="i-linux" viewBox="0 0 24 24"><path fill="currentColor" d="M17.61.455a3.41 3.41 0 0 0-3.41 3.41 3.41 3.41 0 0 0 3.41 3.41 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41zM12.92.8C8.923.777 5.137 2.941 3.148 6.451a4.5 4.5 0 0 1 .26-.007 4.92 4.92 0 0 1 2.585.737A8.316 8.316 0 0 1 12.688 3.6 4.944 4.944 0 0 1 13.723.834 11.008 11.008 0 0 0 12.92.8zm9.226 4.994a4.915 4.915 0 0 1-1.918 2.246 8.36 8.36 0 0 1-.273 8.303 4.89 4.89 0 0 1 1.632 2.54 11.156 11.156 0 0 0 .559-13.089zM3.41 7.932A3.41 3.41 0 0 0 0 11.342a3.41 3.41 0 0 0 3.41 3.409 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41zm2.027 7.866a4.908 4.908 0 0 1-2.915.358 11.1 11.1 0 0 0 7.991 6.698 11.234 11.234 0 0 0 2.422.249 4.879 4.879 0 0 1-.999-2.85 8.484 8.484 0 0 1-.836-.136 8.304 8.304 0 0 1-5.663-4.32zm11.405.928a3.41 3.41 0 0 0-3.41 3.41 3.41 3.41 0 0 0 3.41 3.41 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41z"/></symbol>
+  <symbol id="i-macos" viewBox="0 0 24 24"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 16.5h4"/></g></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5v-3a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2"/></g></symbol>
+  <symbol id="i-parts" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="4.5" rx="1.2"/><rect x="4" y="10" width="16" height="4.5" rx="1.2"/><rect x="4" y="16.5" width="9" height="4.5" rx="1.2"/></g></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 3 10.4l7.2 2.4L12.6 20z"/><path d="M21 3 10.2 12.8"/></g></symbol>
+  <symbol id="i-devices" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="13" height="9.5" rx="1.5"/><path d="M1 18h16"/><rect x="17.5" y="8" width="5" height="11" rx="1.2"/></g></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5V5.5a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="m6.5 11 5.5 5.5 5.5-5.5"/><path d="M5 20h14"/></g></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar" data-bar>
+  <div class="bar__inner wrap">
+    <a class="brand" href="#top" aria-label="Syndic home"><img class="brand__mark" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%232563eb'/><text x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%23ffffff' text-anchor='middle'>S</text></svg>" width="32" height="32" alt=""><span class="brand__name">Syndic</span></a>
+    <nav class="bar__end" aria-label="Primary">
+      <a class="chip" href="https://github.com/codewithriyad/syndic/releases/latest" data-release-link><span class="chip__dot" aria-hidden="true"></span><span data-bind="version">Latest</span></a>
+      <a class="bar__link" href="https://github.com/codewithriyad/syndic"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span class="bar__link-label">Source</span></a>
+      <a class="btn btn--primary btn--small bar__cta" href="#download">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero__grid wrap">
+      <h1 class="hero__title reveal" style="--i: 0" id="hero-title">Your phone and PC, working as one.</h1>
+      <div class="hero__side reveal" style="--i: 1">
+        <p class="hero__lede">Syndic connects your Android phone with your Windows PC over your own network — notifications, messages, calls, clipboard, files, photos and your phone apps in windows, end-to-end encrypted and local-first.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary btn--large" href="#download" data-hero-cta><svg class="icon" aria-hidden="true"><use href="#i-android"/></svg><span>Download for Android</span></a>
+          <a class="btn btn--quiet btn--large" href="#download">Other platforms</a>
+        </div>
+        <p class="hero__meta"><span data-hero-meta>Free to download</span><span class="hero__meta-sep" aria-hidden="true">·</span><span>By Swap Tech</span></p>
+      </div>
+    </div>
+    <figure class="route wrap reveal" style="--i: 2" aria-labelledby="route-caption">
+      <figcaption><h2 class="route__caption" id="route-caption">The route a message takes</h2></figcaption>
+      <div class="route__track" aria-hidden="true"><span class="route__flight"><svg class="icon"><use href="#i-plane"/></svg></span></div>
+      <ol class="route__list"><li class="route__node" style="--i: 3"><span class="route__icon"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span><h3 class="route__title">On your phone</h3><p class="route__text">A notification, message or file starts on Android.</p><span class="route__tag">phone</span></li><li class="route__node" style="--i: 4"><span class="route__icon"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span><h3 class="route__title">Sealed end to end</h3><p class="route__text">The connection is encrypted between your two devices.</p><span class="route__tag">encrypted</span></li><li class="route__node" style="--i: 5"><span class="route__icon"><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg></span><h3 class="route__title">Across your network</h3><p class="route__text">It travels on your local network, with no cloud relay.</p><span class="route__tag">local-first</span></li><li class="route__node" style="--i: 6"><span class="route__icon"><svg class="icon" aria-hidden="true"><use href="#i-devices"/></svg></span><h3 class="route__title">On your PC</h3><p class="route__text">It appears on Windows the moment it happens.</p><span class="route__tag">instant</span></li><li class="route__node" style="--i: 7"><span class="route__icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><h3 class="route__title">Back the other way</h3><p class="route__text">Reply, copy and send files from the PC just as fast.</p><span class="route__tag">two-way</span></li></ol>
+    </figure>
+  </section>
+  <section class="screens" id="app" aria-labelledby="screens-title">
+    <div class="wrap screens__head"><h2 class="section-title" id="screens-title">One link, every surface.</h2><p class="section-lede">Notifications, messages, files and phone apps — the same connection carries them all.</p></div>
+    <ul class="screens__strip wrap" tabindex="0" aria-label="App screens"><li class="screens__item"><figure><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 1600'><rect width='900' height='1600' fill='%230f172a'/><rect x='40' y='40' width='820' height='1520' rx='48' fill='%231e293b'/><text x='70' y='170' font-family='Arial,sans-serif' font-size='52' font-weight='700' fill='%23f8fafc'>Notifications</text><rect x='70' y='205' width='220' height='16' rx='8' fill='%232563eb'/><rect x='70' y='300' width='760' height='54' rx='14' fill='%232563eb'/><text x='96' y='335' font-family='Arial,sans-serif' font-size='24' fill='%23e2e8f0'>Messages</text><rect x='70' y='386' width='620' height='54' rx='14' fill='%23334155'/><text x='96' y='421' font-family='Arial,sans-serif' font-size='24' fill='%23e2e8f0'>Calls</text><rect x='70' y='472' width='700' height='54' rx='14' fill='%23334155'/><text x='96' y='507' font-family='Arial,sans-serif' font-size='24' fill='%23e2e8f0'>Apps</text><rect x='70' y='1420' width='760' height='64' rx='32' fill='%232563eb'/><text x='450' y='1462' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23ffffff' text-anchor='middle'>Swap Tech</text></svg>" width="900" height="1600" loading="lazy" decoding="async" alt="Notifications screen"><figcaption>Notifications</figcaption></figure></li><li class="screens__item"><figure><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 1600'><rect width='900' height='1600' fill='%230f172a'/><rect x='40' y='40' width='820' height='1520' rx='48' fill='%231e293b'/><text x='70' y='170' font-family='Arial,sans-serif' font-size='52' font-weight='700' fill='%23f8fafc'>Messages</text><rect x='70' y='205' width='220' height='16' rx='8' fill='%232563eb'/><rect x='70' y='300' width='760' height='54' rx='14' fill='%232563eb'/><text x='96' y='335' font-family='Arial,sans-serif' font-size='24' fill='%23e2e8f0'>Conversations</text><rect x='70' y='386' width='640' height='54' rx='14' fill='%23334155'/><text x='96' y='421' font-family='Arial,sans-serif' font-size='24' fill='%23e2e8f0'>Replies</text><rect x='70' y='472' width='560' height='54' rx='14' fill='%23334155'/><text x='96' y='507' font-family='Arial,sans-serif' font-size='24' fill='%23e2e8f0'>Search</text><rect x='70' y='1420' width='760' height='64' rx='32' fill='%232563eb'/><text x='450' y='1462' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23ffffff' text-anchor='middle'>Swap Tech</text></svg>" width="900" height="1600" loading="lazy" decoding="async" alt="Messages screen"><figcaption>Messages</figcaption></figure></li><li class="screens__item"><figure><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 1600'><rect width='900' height='1600' fill='%230f172a'/><rect x='40' y='40' width='820' height='1520' rx='48' fill='%231e293b'/><text x='70' y='170' font-family='Arial,sans-serif' font-size='52' font-weight='700' fill='%23f8fafc'>Files</text><rect x='70' y='205' width='220' height='16' rx='8' fill='%232563eb'/><rect x='70' y='300' width='760' height='54' rx='14' fill='%232563eb'/><text x='96' y='335' font-family='Arial,sans-serif' font-size='24' fill='%23e2e8f0'>Photos</text><rect x='70' y='386' width='680' height='54' rx='14' fill='%23334155'/><text x='96' y='421' font-family='Arial,sans-serif' font-size='24' fill='%23e2e8f0'>Documents</text><rect x='70' y='472' width='600' height='54' rx='14' fill='%23334155'/><text x='96' y='507' font-family='Arial,sans-serif' font-size='24' fill='%23e2e8f0'>Downloads</text><rect x='70' y='1420' width='760' height='64' rx='32' fill='%232563eb'/><text x='450' y='1462' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23ffffff' text-anchor='middle'>Swap Tech</text></svg>" width="900" height="1600" loading="lazy" decoding="async" alt="Files screen"><figcaption>Files</figcaption></figure></li><li class="screens__item"><figure><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 1600'><rect width='900' height='1600' fill='%230f172a'/><rect x='40' y='40' width='820' height='1520' rx='48' fill='%231e293b'/><text x='70' y='170' font-family='Arial,sans-serif' font-size='52' font-weight='700' fill='%23f8fafc'>Settings</text><rect x='70' y='205' width='220' height='16' rx='8' fill='%232563eb'/><rect x='70' y='300' width='760' height='54' rx='14' fill='%232563eb'/><text x='96' y='335' font-family='Arial,sans-serif' font-size='24' fill='%23e2e8f0'>Connection</text><rect x='70' y='386' width='660' height='54' rx='14' fill='%23334155'/><text x='96' y='421' font-family='Arial,sans-serif' font-size='24' fill='%23e2e8f0'>Encryption</text><rect x='70' y='472' width='580' height='54' rx='14' fill='%23334155'/><text x='96' y='507' font-family='Arial,sans-serif' font-size='24' fill='%23e2e8f0'>Devices</text><rect x='70' y='1420' width='760' height='64' rx='32' fill='%232563eb'/><text x='450' y='1462' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23ffffff' text-anchor='middle'>Swap Tech</text></svg>" width="900" height="1600" loading="lazy" decoding="async" alt="Settings screen"><figcaption>Settings</figcaption></figure></li></ul>
+  </section>
+  <section class="features" id="features" aria-labelledby="features-title">
+    <div class="wrap features__grid">
+      <div class="features__intro"><h2 class="section-title" id="features-title">Everything a phone link should do.</h2><p class="section-lede">The phone stays in your pocket. The PC does the rest.</p>
+        <div class="features__lead"><p class="features__lead-title">Wireless debugging that connects</p><p>Pairing and reconnecting use the wireless debugging channel with a loopback fallback, so the link comes up even on networks where discovery is unreliable.</p></div>
+      </div>
+      <dl class="features__list"><div class="feature"><dt>Notifications</dt><dd>Phone notifications appear on the PC as they arrive.</dd></div><div class="feature"><dt>Messages and calls</dt><dd>Read and reply to messages, and handle calls from the desktop.</dd></div><div class="feature"><dt>Clipboard sync</dt><dd>Copy on one device, paste on the other.</dd></div><div class="feature"><dt>File transfer</dt><dd>Move files and photos between phone and PC without cables.</dd></div><div class="feature"><dt>Phone apps in windows</dt><dd>Open Android apps in their own windows on the PC.</dd></div><div class="feature"><dt>Screen mirroring</dt><dd>See and control the phone screen from the desktop.</dd></div><div class="feature"><dt>End-to-end encrypted</dt><dd>Traffic between your devices is encrypted and stays local.</dd></div></dl>
+    </div>
+  </section>
+  <section class="privacy" id="privacy" aria-labelledby="privacy-title">
+    <div class="wrap privacy__grid">
+      <div class="privacy__statement"><h2 class="section-title" id="privacy-title">What the network would see.</h2><p class="privacy__big">With Syndic running, someone watching your network sees an encrypted stream between your phone and your PC. <span class="privacy__em">Nothing else.</span></p><p class="privacy__note">There is no Syndic account and no relay server. Your two devices talk to each other, and only to each other.</p></div>
+      <dl class="layers"><div class="layer"><dt>On device</dt><dd>Pairing keys stay on the phone and the PC that created them.</dd></div><div class="layer"><dt>In transit</dt><dd>Every message, file and frame is encrypted end to end.</dd></div><div class="layer"><dt>No cloud</dt><dd>Nothing is uploaded to a third-party server to make the link work.</dd></div><div class="layer"><dt>Your network</dt><dd>The connection lives on the network you already trust.</dd></div></dl>
+    </div>
+  </section>
+  <section class="download" id="download" aria-labelledby="download-title">
+    <div class="wrap">
+      <div class="download__head"><h2 class="section-title" id="download-title">Get Syndic.</h2>
+        <dl class="stats" data-needs-data>
+          <div class="stat"><dt>Latest release</dt><dd><a href="https://github.com/codewithriyad/syndic/releases/latest" data-release-link><span data-bind="version"></span></a> <span class="stat__sub" data-bind="released"></span></dd></div>
+          <div class="stat"><dt>Downloads, all releases</dt><dd data-bind="total"></dd></div>
+          <div class="stat"><dt>GitHub stars</dt><dd data-bind="stars"></dd></div>
+        </dl>
+      </div>
+      <article class="featured" data-platform="android" aria-labelledby="p-android">
+        <div class="featured__main">
+          <header class="featured__head"><svg class="featured__icon" aria-hidden="true"><use href="#i-android"/></svg>
+            <div><h3 class="featured__name" id="p-android">Android<span class="tag tag--yours">Your system</span></h3><p class="featured__req">Android 8.0 or newer</p></div>
+          </header>
+          <div class="featured__cta"><a class="btn btn--primary btn--large" href="https://github.com/codewithriyad/syndic/releases/latest" data-slot="link"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg><span>Download</span></a>
+          <p class="featured__file"><span data-slot="file">arm64-v8a build</span> <span class="featured__size" data-slot="size"></span></p></div>
+          <p class="featured__hint">Install the Android app first, then the desktop build for your system. Pair once with wireless debugging and the link reconnects on its own.</p>
+          <p class="featured__count" data-needs-data><span data-slot="count"></span> downloads</p>
+        </div>
+        <div class="featured__side"><h4 class="featured__side-title">Other Android builds</h4><ul class="variants__list" data-slot="variants"></ul></div>
+      </article>
+      <div class="desktop"><h3 class="desktop__title">Desktop</h3><ul class="builds"><li class="build" data-platform="windows">
+            <svg class="build__icon" aria-hidden="true"><use href="#i-windows"/></svg>
+            <div class="build__name"><h4 class="build__title" id="b-windows">Windows<span class="tag tag--yours">Your system</span></h4><p class="build__req">Windows 10 or newer, 64-bit</p></div>
+            <p class="build__file"><span data-slot="file">Installer</span> <span class="build__size" data-slot="size"></span></p>
+            <p class="build__count" data-needs-data><span data-slot="count"></span> downloads</p>
+            <div class="build__actions"><button class="build__more" type="button" aria-expanded="false" aria-controls="notes-windows"><span>Install notes</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+            <a class="btn btn--primary btn--small" href="https://github.com/codewithriyad/syndic/releases/latest" data-slot="link" aria-describedby="b-windows"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg><span>Download</span></a></div>
+            <div class="build__notes" id="notes-windows" hidden><div class="build__notes-inner"><p>Download the installer and run it. Windows may ask for confirmation because the build is not code-signed yet.</p></div></div>
+          </li><li class="build" data-platform="macos">
+            <svg class="build__icon" aria-hidden="true"><use href="#i-macos"/></svg>
+            <div class="build__name"><h4 class="build__title" id="b-macos">macOS<span class="tag tag--yours">Your system</span></h4><p class="build__req">Apple Silicon and Intel</p></div>
+            <p class="build__file"><span data-slot="file">Disk image</span> <span class="build__size" data-slot="size"></span></p>
+            <p class="build__count" data-needs-data><span data-slot="count"></span> downloads</p>
+            <div class="build__actions"><button class="build__more" type="button" aria-expanded="false" aria-controls="notes-macos"><span>Install notes</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+            <a class="btn btn--primary btn--small" href="https://github.com/codewithriyad/syndic/releases/latest" data-slot="link" aria-describedby="b-macos"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg><span>Download</span></a></div>
+            <div class="build__notes" id="notes-macos" hidden><div class="build__notes-inner"><p>Open the downloaded file and move the app to Applications. If macOS blocks the first launch, allow it from Privacy & Security settings.</p></div></div>
+          </li><li class="build" data-platform="linux">
+            <svg class="build__icon" aria-hidden="true"><use href="#i-linux"/></svg>
+            <div class="build__name"><h4 class="build__title" id="b-linux">Linux<span class="tag tag--yours">Your system</span></h4><p class="build__req">Any distro, x86_64</p></div>
+            <p class="build__file"><span data-slot="file">AppImage</span> <span class="build__size" data-slot="size"></span></p>
+            <p class="build__count" data-needs-data><span data-slot="count"></span> downloads</p>
+            <div class="build__actions"><button class="build__more" type="button" aria-expanded="false" aria-controls="notes-linux"><span>Install notes</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+            <a class="btn btn--primary btn--small" href="https://github.com/codewithriyad/syndic/releases/latest" data-slot="link" aria-describedby="b-linux"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg><span>Download</span></a></div>
+            <div class="build__notes" id="notes-linux" hidden><div class="build__notes-inner"><p>Download the Linux build, make it executable if needed, and run it. Nothing else to install.</p></div></div>
+          </li></ul></div>
+      <details class="others" data-others hidden><summary>Other files in this release <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="others__body"><ul class="others__list" data-slot="others"></ul></div></details>
+      <p class="download__foot">Changelogs and every past build live on the <a href="https://github.com/codewithriyad/syndic/releases">releases page</a>.</p>
+    </div>
+  </section>
+  <section class="start" id="start" aria-labelledby="start-title">
+    <div class="wrap start__grid"><div class="start__intro"><h2 class="section-title" id="start-title">Running in four steps.</h2><p class="section-lede">You need an Android phone and a PC on the same network.</p></div><ol class="steps"><li class="step"><h3 class="step__title">Install on the phone</h3><p>Download the Android build and install it.</p></li><li class="step"><h3 class="step__title">Install on the PC</h3><p>Download the desktop build for Windows, macOS or Linux.</p></li><li class="step"><h3 class="step__title">Pair once</h3><p>Turn on wireless debugging and pair the phone with the PC.</p></li><li class="step"><h3 class="step__title">Use it everywhere</h3><p>Notifications, messages, files and apps now flow both ways.</p></li></ol></div>
+  </section>
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq__grid"><h2 class="section-title" id="faq-title">Before you install.</h2><div class="faq__list"><details class="qa"><summary>Does it need the internet?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="qa__body"><p>No. Syndic works over your local network between your own devices.</p></div></details><details class="qa"><summary>Is my data uploaded anywhere?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="qa__body"><p>No. The connection is end-to-end encrypted and local-first, with no relay server.</p></div></details><details class="qa"><summary>Which systems are supported?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="qa__body"><p>Android on the phone, and Windows, macOS and Linux on the desktop.</p></div></details><details class="qa"><summary>What if pairing fails?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="qa__body"><p>Syndic falls back to a loopback pairing path when network discovery does not answer, so pairing still completes.</p></div></details></div></div>
+  </section>
+</main>
+<footer class="foot"><div class="wrap foot__inner">
+  <div class="foot__top"><p class="foot__statement">Your phone, on your PC, with no server in between.</p><img class="foot__mark" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%232563eb'/><text x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%23ffffff' text-anchor='middle'>S</text></svg>" width="96" height="96" alt="" loading="lazy"></div>
+  <ul class="foot__links">
+    <li><a href="https://github.com/codewithriyad/syndic">Source code</a></li>
+    <li><a href="https://github.com/codewithriyad/syndic/releases">Releases</a></li>
+    <li><a href="https://github.com/codewithriyad/syndic/issues">Report an issue</a></li>
+    <li><a href="https://codewithriyad.github.io/">Swap Tech</a></li>
+  </ul>
+  <p class="foot__fine">Syndic is built and maintained by Swap Tech.</p>
+</div></footer>
+<script>(() => {
+  const REPO = "codewithriyad/syndic";
+  const API = `https://api.github.com/repos/${REPO}`;
+  const RELEASES_PAGE = `https://github.com/${REPO}/releases`;
+  const CACHE_KEY = "syndic:releases:v1";
+  const CACHE_TTL = 10 * 60 * 1000;
+
+  const root = document.documentElement;
+  root.classList.add("js");
+
+  const EASE_OUT = "cubic-bezier(0.16, 1, 0.3, 1)";
+  const EASE_IN = "cubic-bezier(0.7, 0, 0.84, 0)";
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const duration = (ms) => (reducedMotion.matches ? Math.min(ms, 150) : ms);
+
+  const PLATFORMS = {
+    android: { label: "Android", pick: /-arm64-v8a-(release|debug)\.apk$/i, family: /\.apk$/i },
+    windows: { label: "Windows", pick: /\.(msi|exe)$/i, family: /\.(msi|exe)$/i },
+    linux: { label: "Linux", pick: /-x86_64\.AppImage$/i, fallback: /_amd64\.deb$/i, family: /\.(AppImage|deb|tar\.gz|tgz)$/i },
+    macos: { label: "macOS", pick: /\.dmg$/i, fallback: /macos.*\.zip$/i, family: /\.(dmg|zip)$/i },
+    firefox: { label: "Firefox", pick: /\.xpi$/i, family: /\.xpi$/i },
+  };
+
+  const ANDROID_VARIANTS = [
+    { abi: "armeabi-v7a", match: /-armeabi-v7a-(release|debug)\.apk$/i, hint: "Older 32-bit devices" },
+    { abi: "x86_64", match: /-x86_64-(release|debug)\.apk$/i, hint: "64-bit emulators and x86 Chromebooks" },
+    { abi: "x86", match: /-x86-(release|debug)\.apk$/i, hint: "32-bit x86, rare outside older emulators" },
+    { abi: "universal", match: /-universal-(release|debug)\.apk$/i, hint: "Every architecture in one larger file" },
+  ];
+
+  const numberFormat = new Intl.NumberFormat();
+  const dateFormat = new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short", year: "numeric" });
+
+  const formatSize = (bytes) => {
+    const mb = bytes / 1048576;
+    return mb >= 100 ? `${Math.round(mb)} MB` : `${mb.toFixed(1)} MB`;
+  };
+
+  const detectPlatform = () => {
+    const ua = navigator.userAgent || "";
+    const hint = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+    if (/android/i.test(ua)) return "android";
+    if (/iphone|ipad|ipod/i.test(ua) || (/mac/i.test(hint) && navigator.maxTouchPoints > 1)) return "ios";
+    if (/win/i.test(hint) || /windows/i.test(ua)) return "windows";
+    if (/mac/i.test(hint) || /mac os x/i.test(ua)) return "macos";
+    if (/linux|x11|cros/i.test(hint) || /linux/i.test(ua)) return "linux";
+    return null;
+  };
+
+  const fadeIn = (node) => {
+    node.animate([{ opacity: 0 }, { opacity: 1 }], { duration: duration(320), easing: EASE_OUT });
+  };
+
+  const swapText = (node, value) => {
+    if (node.textContent === value) return;
+    node.textContent = value;
+    fadeIn(node);
+  };
+
+  const setText = (selector, value, scope = document) => {
+    scope.querySelectorAll(selector).forEach((node) => swapText(node, value));
+  };
+
+  const running = new WeakMap();
+
+  const animateHeight = (node, from, to, opacityFrom, opacityTo, ms, easing) => {
+    const previous = running.get(node);
+    if (previous) previous.cancel();
+    node.classList.add("is-animating");
+    const animation = node.animate(
+      [{ height: `${from}px`, opacity: opacityFrom }, { height: `${to}px`, opacity: opacityTo }],
+      { duration: duration(ms), easing },
+    );
+    running.set(node, animation);
+    const done = () => {
+      if (running.get(node) === animation) running.delete(node);
+      node.classList.remove("is-animating");
+    };
+    animation.addEventListener("cancel", done);
+    return animation.finished.then(() => { done(); return true; }, () => false);
+  };
+
+  const expand = (node) => {
+    if (!node.hidden && !running.has(node)) return;
+    const from = node.hidden ? 0 : node.getBoundingClientRect().height;
+    node.hidden = false;
+    animateHeight(node, from, node.scrollHeight, from ? 1 : 0, 1, 360, EASE_OUT);
+  };
+
+  const collapse = (node) => {
+    if (node.hidden) return;
+    const from = node.getBoundingClientRect().height;
+    animateHeight(node, from, 0, 1, 0, 260, EASE_IN).then((finished) => {
+      if (finished) node.hidden = true;
+    });
+  };
+
+  const wireDisclosure = (details) => {
+    const summary = details.querySelector("summary");
+    const body = summary && summary.nextElementSibling;
+    if (!body) return;
+    let closing = false;
+    summary.addEventListener("click", (event) => {
+      event.preventDefault();
+      const from = details.open ? body.getBoundingClientRect().height : 0;
+      if (!details.open || closing) {
+        closing = false;
+        details.open = true;
+        animateHeight(body, from, body.scrollHeight, from ? 1 : 0, 1, 380, EASE_OUT);
+      } else {
+        closing = true;
+        animateHeight(body, from, 0, 1, 0, 260, EASE_IN).then((finished) => {
+          if (finished && closing) {
+            details.open = false;
+            closing = false;
+          }
+        });
+      }
+    });
+  };
+
+  const fromApi = (release) => ({
+    tag: release.tag_name,
+    name: release.name,
+    published: release.published_at,
+    prerelease: release.prerelease,
+    draft: release.draft,
+    url: release.html_url,
+    assets: (release.assets || []).map((asset) => ({
+      name: asset.name,
+      size: asset.size,
+      downloads: asset.download_count,
+      url: asset.browser_download_url,
+    })),
+  });
+
+  const readCache = () => {
+    try {
+      const raw = sessionStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      const cached = JSON.parse(raw);
+      return Date.now() - cached.savedAt < CACHE_TTL ? cached.data : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const writeCache = (data) => {
+    try {
+      sessionStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), data }));
+    } catch {}
+  };
+
+  const fetchJson = async (url) => {
+    const response = await fetch(url, { headers: { Accept: "application/vnd.github+json" } });
+    if (!response.ok) throw new Error(`${response.status} ${url}`);
+    return { body: await response.json(), link: response.headers.get("link") || "" };
+  };
+
+  const loadSnapshot = async () => {
+    try {
+      const response = await fetch("data/releases.json", { cache: "no-cache" });
+      if (!response.ok) return null;
+      return await response.json();
+    } catch {
+      return null;
+    }
+  };
+
+  const loadLive = async (snapshot) => {
+    const [releases, repo] = await Promise.allSettled([
+      fetchJson(`${API}/releases?per_page=100`),
+      fetchJson(API),
+    ]);
+    if (releases.status !== "fulfilled") return null;
+    const live = releases.value.body.filter((r) => !r.draft).map(fromApi);
+    const complete = !/rel="next"/.test(releases.value.link);
+    let merged = live;
+    if (!complete && snapshot) {
+      const seen = new Set(live.map((r) => r.tag));
+      merged = live.concat(snapshot.releases.filter((r) => !seen.has(r.tag)));
+    }
+    const stars = repo.status === "fulfilled"
+      ? repo.value.body.stargazers_count
+      : snapshot && snapshot.repo ? snapshot.repo.stars : null;
+    return { releases: merged, repo: { stars } };
+  };
+
+  const stable = (data) => data.releases
+    .filter((r) => !r.draft && !r.prerelease)
+    .sort((a, b) => new Date(b.published) - new Date(a.published));
+
+  const newestAsset = (releases, pattern) => {
+    for (const release of releases) {
+      const asset = release.assets.find((a) => pattern.test(a.name));
+      if (asset) return { release, asset };
+    }
+    return null;
+  };
+
+  const sumDownloads = (releases, pattern) => releases.reduce(
+    (total, release) => total + release.assets
+      .filter((a) => !pattern || pattern.test(a.name))
+      .reduce((n, a) => n + (a.downloads || 0), 0),
+    0,
+  );
+
+  const MISSING_TEXT = "Arrives with the next release";
+
+  const showMissing = (item, link) => {
+    item.classList.add("is-missing");
+    link.href = `${RELEASES_PAGE}/latest`;
+    link.setAttribute("aria-disabled", "true");
+    setText('[data-slot="file"]', MISSING_TEXT, item);
+    setText('[data-slot="size"]', "", item);
+    item.querySelectorAll('[data-needs-data]').forEach(collapse);
+  };
+
+  const clearMissing = (item, link) => {
+    item.classList.remove("is-missing");
+    link.removeAttribute("aria-disabled");
+    item.querySelectorAll('[data-needs-data]').forEach(expand);
+  };
+
+  const assetLink = (label, asset, hint) => {
+    const item = document.createElement("li");
+    item.className = "variant";
+    const anchor = document.createElement("a");
+    anchor.href = asset.url;
+    const name = document.createElement("span");
+    name.className = "variant__abi";
+    name.textContent = label;
+    const size = document.createElement("span");
+    size.className = "variant__size";
+    size.textContent = formatSize(asset.size);
+    anchor.append(name, size);
+    if (hint) {
+      const note = document.createElement("span");
+      note.className = "variant__hint";
+      note.textContent = hint;
+      anchor.append(note);
+    }
+    item.append(anchor);
+    return item;
+  };
+
+  const fillList = (list, entries, container) => {
+    const signature = entries.map((entry) => entry.asset.url).join("|");
+    if (list.dataset.signature !== signature) {
+      list.dataset.signature = signature;
+      list.replaceChildren(...entries.map((entry) => assetLink(entry.label, entry.asset, entry.hint)));
+    }
+    if (entries.length === 0) collapse(container);
+    else expand(container);
+  };
+
+  const renderVariants = (list, release) => {
+    const entries = ANDROID_VARIANTS
+      .map((variant) => ({ label: variant.abi, hint: variant.hint, asset: release.assets.find((a) => variant.match.test(a.name)) }))
+      .filter((entry) => entry.asset);
+    fillList(list, entries, list.closest(".featured__side"));
+  };
+
+  const renderOthers = (latest) => {
+    const container = document.querySelector("[data-others]");
+    const list = container && container.querySelector('[data-slot="others"]');
+    if (!list) return;
+    const known = Object.values(PLATFORMS).map((spec) => spec.family);
+    const entries = latest.assets
+      .filter((asset) => !known.some((pattern) => pattern.test(asset.name)))
+      .map((asset) => ({ label: asset.name, asset }));
+    fillList(list, entries, container);
+  };
+
+  const renderPlatform = (item, key, releases, latest) => {
+    const spec = PLATFORMS[key];
+    const found = newestAsset(releases, spec.pick) || (spec.fallback && newestAsset(releases, spec.fallback));
+    const link = item.querySelector('[data-slot="link"]');
+
+    if (!found) {
+      showMissing(item, link);
+      return null;
+    }
+
+    clearMissing(item, link);
+    link.href = found.asset.url;
+
+    const olderNote = latest && found.release.tag !== latest.tag ? ` · from ${found.release.tag}` : "";
+    setText('[data-slot="file"]', found.asset.name, item);
+    setText('[data-slot="size"]', `${formatSize(found.asset.size)}${olderNote}`, item);
+    setText('[data-slot="count"]', numberFormat.format(sumDownloads(releases, spec.family)), item);
+
+    const name = found.asset.name;
+    const isAppImage = /\.AppImage$/i.test(name);
+    const command = item.querySelector('[data-slot="command"]');
+    if (command && isAppImage) swapText(command, `chmod +x ${name} && ./${name}`);
+    const appImageNote = item.querySelector('[data-slot="appimage-note"]');
+    if (appImageNote) appImageNote.hidden = !isAppImage;
+    const debCommand = item.querySelector('[data-slot="deb-command"]');
+    const deb = debCommand && newestAsset(releases, /_amd64\.deb$/i);
+    if (deb) swapText(debCommand, `sudo apt install ./${deb.asset.name}`);
+
+    const list = item.querySelector('[data-slot="variants"]');
+    if (list) renderVariants(list, found.release);
+    return found;
+  };
+
+  const wireNotes = () => {
+    document.querySelectorAll(".build__more[aria-controls]").forEach((button) => {
+      const panel = document.getElementById(button.getAttribute("aria-controls"));
+      if (!panel) return;
+      button.addEventListener("click", () => {
+        const opening = button.getAttribute("aria-expanded") !== "true";
+        button.setAttribute("aria-expanded", String(opening));
+        if (opening) expand(panel);
+        else collapse(panel);
+      });
+    });
+  };
+
+  const platform = detectPlatform();
+
+  const renderHero = (found) => {
+    const cta = document.querySelector("[data-hero-cta]");
+    const meta = document.querySelector("[data-hero-meta]");
+    if (!cta || !found.android) return;
+    cta.href = found.android.asset.url;
+    if (meta) swapText(meta, `${found.android.release.tag} · ${formatSize(found.android.asset.size)} APK`);
+  };
+
+  const render = (data) => {
+    const releases = stable(data);
+    if (releases.length === 0) return false;
+    const latest = releases[0];
+
+    setText('[data-bind="version"]', latest.tag);
+    setText('[data-bind="released"]', dateFormat.format(new Date(latest.published)));
+    setText('[data-bind="total"]', numberFormat.format(sumDownloads(data.releases)));
+    const stars = data.repo && typeof data.repo.stars === "number" ? numberFormat.format(data.repo.stars) : "";
+    document.querySelectorAll('[data-bind="stars"]').forEach((node) => {
+      const stat = node.closest(".stat");
+      if (stars) {
+        swapText(node, stars);
+        if (stat) expand(stat);
+      } else if (stat) {
+        collapse(stat);
+      }
+    });
+    document.querySelectorAll("[data-release-link]").forEach((node) => { node.href = latest.url; });
+
+    const found = {};
+    document.querySelectorAll("[data-platform]").forEach((item) => {
+      const key = item.dataset.platform;
+      if (PLATFORMS[key]) found[key] = renderPlatform(item, key, releases, latest);
+    });
+    renderHero(found);
+    renderOthers(latest);
+
+    root.classList.add("has-data");
+    return true;
+  };
+
+  const markYours = () => {
+    if (!platform || !PLATFORMS[platform]) return;
+    const item = document.querySelector(`[data-platform="${platform}"]`);
+    if (item) item.classList.add("is-yours");
+  };
+
+  const wireCopy = () => {
+    document.querySelectorAll("[data-copy]").forEach((button) => {
+      const label = button.querySelector("[data-copy-label]");
+      const glyph = button.querySelector("use");
+      let timer = 0;
+      const settle = (text, icon, done) => {
+        swapText(label, text);
+        if (glyph && glyph.getAttribute("href") !== icon) {
+          glyph.setAttribute("href", icon);
+          fadeIn(glyph.parentElement);
+        }
+        button.classList.toggle("is-done", done);
+      };
+      button.addEventListener("click", async () => {
+        const code = button.parentElement.querySelector("code");
+        if (!code) return;
+        try {
+          await navigator.clipboard.writeText(code.textContent.trim());
+          settle("Copied", "#i-check", true);
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(code);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          settle("Press Ctrl+C", "#i-copy", false);
+        }
+        clearTimeout(timer);
+        timer = setTimeout(() => settle("Copy", "#i-copy", false), 1800);
+      });
+    });
+  };
+
+  const wireBar = () => {
+    const bar = document.querySelector("[data-bar]");
+    const hero = document.querySelector(".hero__grid");
+    const cta = bar && bar.querySelector(".bar__cta");
+    if (!bar || !hero || !cta || !("IntersectionObserver" in window)) {
+      if (bar) bar.classList.add("is-raised");
+      return;
+    }
+    const movers = [...bar.querySelectorAll(".bar__end > :not(.bar__cta)")];
+    const positions = () => movers.map((node) => node.getBoundingClientRect().left);
+    const slide = (before) => {
+      movers.forEach((node, index) => {
+        const delta = before[index] - node.getBoundingClientRect().left;
+        if (delta) {
+          node.animate(
+            [{ transform: `translateX(${delta}px)` }, { transform: "none" }],
+            { duration: duration(360), easing: EASE_OUT },
+          );
+        }
+      });
+    };
+    let raised = false;
+    let exit = null;
+    const setRaised = (next) => {
+      if (next === raised) return;
+      raised = next;
+      if (exit) {
+        exit.cancel();
+        exit = null;
+      }
+      if (next) {
+        const before = positions();
+        bar.classList.add("is-raised");
+        slide(before);
+        cta.animate(
+          [{ opacity: 0, transform: "translateY(-4px)" }, { opacity: 1, transform: "none" }],
+          { duration: duration(320), easing: EASE_OUT },
+        );
+        return;
+      }
+      const animation = cta.animate(
+        [{ opacity: 1 }, { opacity: 0, transform: "translateY(-4px)" }],
+        { duration: duration(180), easing: EASE_IN, fill: "forwards" },
+      );
+      exit = animation;
+      animation.finished.then(() => {
+        if (exit !== animation) return;
+        exit = null;
+        const before = positions();
+        bar.classList.remove("is-raised");
+        animation.cancel();
+        slide(before);
+      }, () => {});
+    };
+    new IntersectionObserver(([entry]) => setRaised(!entry.isIntersecting), {
+      rootMargin: "-64px 0px 0px 0px",
+    }).observe(hero);
+  };
+
+  const wireImages = () => {
+    document.querySelectorAll('img[loading="lazy"]').forEach((image) => {
+      const show = () => image.classList.add("is-loaded");
+      if (image.complete) show();
+      else {
+        image.addEventListener("load", show, { once: true });
+        image.addEventListener("error", show, { once: true });
+      }
+    });
+  };
+
+  const giveUp = () => {
+    document.querySelectorAll("[data-needs-data]").forEach(collapse);
+  };
+
+  const start = async () => {
+    wireImages();
+    markYours();
+    wireCopy();
+    wireBar();
+    wireNotes();
+    document.querySelectorAll("details").forEach(wireDisclosure);
+
+    const cached = readCache();
+    if (cached && render(cached)) return;
+
+    const snapshot = await loadSnapshot();
+    const hadSnapshot = snapshot ? render(snapshot) : false;
+
+    try {
+      const live = await loadLive(snapshot);
+      if (live && render(live)) {
+        writeCache(live);
+        return;
+      }
+    } catch {}
+
+    if (!hadSnapshot) giveUp();
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start, { once: true });
+  } else {
+    start();
+  }
+})();
 </script>
-</body></html>
+</body>
+</html>
