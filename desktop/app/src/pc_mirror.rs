@@ -1334,7 +1334,7 @@ mod imp {
                     e_frame_type = bs_info.e_frame_type;
                     let layer_count = (bs_info.i_layer_num as usize).min(bs_info.s_layer_info.len());
                     for layer in &bs_info.s_layer_info[..layer_count] {
-                    if layer.p_bs_buf.is_null()
+                        if layer.p_bs_buf.is_null()
                             || layer.p_nal_length_in_byte.is_null()
                             || layer.i_nal_count <= 0
                         {
@@ -1363,7 +1363,7 @@ mod imp {
                     e_frame_type = bs_info.e_frame_type;
                     let layer_count = (bs_info.i_layer_num as usize).min(bs_info.s_layer_info.len());
                     for layer in &bs_info.s_layer_info[..layer_count] {
-                    if layer.p_bs_buf.is_null()
+                        if layer.p_bs_buf.is_null()
                             || layer.p_nal_length_in_byte.is_null()
                             || layer.i_nal_count <= 0
                         {
