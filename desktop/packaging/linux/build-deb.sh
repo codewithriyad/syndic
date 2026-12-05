@@ -176,7 +176,7 @@ Section: net
 Priority: optional
 Architecture: ${DEB_ARCH}
 Installed-Size: ${INSTALLED_SIZE}
-Depends: libc6, libgcc-s1, libstdc++6, libgl1, libegl1, libx11-6, libxcb1, libxkbcommon0, libwayland-client0, libfontconfig1, libfreetype6, libdbus-1-3${QT_DEPENDS}
+Depends: libc6, libgcc-s1, libstdc++6, libgl1, libegl1, libopengl0, libgles2, libx11-6, libxext6, libxrender1, libxi6, libxrandr2, libxfixes3, libxcomposite1, libxdamage1, libxcb1, libxcb-glx0, libxcb-xfixes0, libxcb-shape0, libxcb-randr0, libxcb-shm0, libxcb-sync1, libxcb-render0, libxcb-xinput0, libxcb-dri3-0, libxcb-present0, libxcb-icccm4, libxcb-image0, libxcb-keysyms1, libxcb-render-util0, libxcb-xinerama0, libxcb-xkb1, libxcb-cursor0, libxkbcommon0, libxkbcommon-x11-0, libwayland-client0, libwayland-egl1, libwayland-cursor0, libfontconfig1, libfreetype6, libdbus-1-3, libglib2.0-0t64 | libglib2.0-0, libgssapi-krb5-2, libssl3t64 | libssl3, libzstd1, libpcre2-8-0, libdouble-conversion3, libharfbuzz0b, libpng16-16t64 | libpng16-16, libb2-1, libasound2t64 | libasound2, libpulse0, libudev1${QT_DEPENDS}
 Recommends: fuse3, curl | wget, ffmpeg, gstreamer1.0-tools, gstreamer1.0-pipewire, gstreamer1.0-plugins-base, libopenh264-8 | libopenh264-7 | libopenh264-6 | libavcodec62 | libavcodec61 | libavcodec60, pipewire-bin | pulseaudio-utils, pipewire, wl-clipboard, xclip, xdg-utils, avahi-daemon, bluez, v4l2loopback-dkms, policykit-1 | pkexec
 Maintainer: Swap Tech <https://github.com/codewithriyad/syndic>
 Homepage: https://github.com/codewithriyad/syndic
