@@ -501,7 +501,7 @@ object Elevated {
                 return@withLock false
             } catch (e: Exception) {
                 Log.i(TAG, "wireless debugging isn't reachable", e)
-                false
+                null
             }
             if (adb == null) {
                 discardConnection()
