@@ -1191,8 +1191,8 @@ mod tests {
             assets: vec![
                 Asset {
                     name: "Syndic-9.0.0-x64-setup.exe".into(),
-                    browser_download_url:
-                        "https://github.com/swaptechbd/syndic/releases/download/v9/setup".into(),
+                    browser_download_url: "https://github.com/swaptechbd/syndic/releases/download/v9/setup"
+                        .into(),
                 },
                 Asset {
                     name: "Syndic-9.0.0-arm64-setup.exe".into(),
@@ -1321,10 +1321,7 @@ mod tests {
         let deb = newer_release_for(release("v9.0.0"), "0.0.1", "_amd64.deb").unwrap();
         assert_eq!(
             (deb.installer_name.as_str(), deb.installer_url.as_str()),
-            (
-                "syndic_9.0.0_amd64.deb",
-                "https://github.com/swaptechbd/syndic/releases/download/v9/deb-amd64"
-            )
+            ("syndic_9.0.0_amd64.deb", "https://github.com/swaptechbd/syndic/releases/download/v9/deb-amd64")
         );
         #[cfg(target_os = "linux")]
         {
