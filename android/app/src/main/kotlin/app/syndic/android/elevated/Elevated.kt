@@ -88,6 +88,9 @@ object Elevated {
     private val _state = MutableStateFlow<State>(State.NotSetUp)
     val state: StateFlow<State> = _state.asStateFlow()
 
+      private val _lastError = MutableStateFlow<String?>(null)
+      val lastError: StateFlow<String?> = _lastError.asStateFlow()
+
     private lateinit var context: Context
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val lock = Mutex()
@@ -352,38 +355,68 @@ object Elevated {
      * Connects to wireless debugging found on 127.0.0.1 (Android 17 and later,
      * see [LoopbackAdb]), waiting a moment for it to start listening.
      */
-    private suspend fun connectOverLoopback(adb: Connection): Boolean {
-        // No wirelessDebuggingOn() gate: the setting can read off while adbd
-        // is in fact listening (and the other way round), and the scan is
-        // the only proof either way. Retries already back off.
+    private suspend fun connectOverLoopback(): Connection? {
+        val hosts = LoopbackAdb.HOSTS + listOfNotNull(wifiAddress())
         val deadline = System.currentTimeMillis() + CONNECT_MS
         while (true) {
             val open = LoopbackAdb.openPorts()
             val detected = LoopbackAdb.connectPort(open)
             if (detected != null) {
-                // adbd answered: a pairing rejection here is real and must
-                // reach the caller so the user is asked to pair again.
-                for (host in LoopbackAdb.HOSTS) {
-                    if (runCatching { adb.connect(host, detected) }.getOrElse {
-                            if (it is AdbPairingRequiredException) throw it
-                            false
-                        }
-                    ) return true
+                for (host in hosts) {
+                    val attempt = Connection(context)
+                    val ok = try {
+                        attempt.connect(host, detected)
+                    } catch (e: AdbPairingRequiredException) {
+                        throw e
+                    } catch (e: Exception) {
+                        _lastError.value = "connect $host:$detected: ${e.javaClass.simpleName}: ${e.message}"
+                        false
+                    }
+                    if (ok) {
+                        _lastError.value = null
+                        adb = attempt
+                        return attempt
+                    }
                 }
-                return false
+                return null
             }
-            // Nothing answered like adbd (its reply can be missed on some
-            // phones): try the listening ports directly. A TLS failure on a
-            // port that isn't adbd must not read as pairing-required.
+            val winner = CompletableDeferred<Connection?>()
+            val left = java.util.concurrent.atomic.AtomicInteger(open.size * hosts.size)
             for (port in open) {
-                for (host in LoopbackAdb.HOSTS) {
-                    if (runCatching { adb.connect(host, port) }.getOrDefault(false)) return true
+                for (host in hosts) {
+                    kotlin.concurrent.thread(isDaemon = true, name = "adb-connect") {
+                        val attempt = Connection(context)
+                        attempt.setTimeout(4, TimeUnit.SECONDS)
+                        if (runCatching { attempt.connect(host, port) }.getOrDefault(false)) {
+                            winner.complete(attempt)
+                        } else if (left.decrementAndGet() == 0) {
+                            winner.complete(null)
+                        }
+                    }
                 }
             }
-            if (System.currentTimeMillis() >= deadline) return false
+            if (open.isEmpty()) winner.complete(null)
+            val connected = withTimeoutOrNull(CONNECT_MS) { winner.await() }
+            if (connected != null) {
+                _lastError.value = null
+                adb = connected
+                return connected
+            }
+            _lastError.value =
+                "adbd not found: ${open.size} listening ports, hosts $hosts, wireless debugging setting ${wirelessDebuggingOn()}"
+            if (System.currentTimeMillis() >= deadline) return null
             delay(LOOPBACK_RETRY_MS)
         }
     }
+
+    /** This phone's Wi-Fi IPv4 address, where adbd also listens. */
+    private fun wifiAddress(): String? = runCatching {
+        val connectivity = context.getSystemService(ConnectivityManager::class.java)
+        val network = connectivity.activeNetwork ?: return null
+        connectivity.getLinkProperties(network)?.linkAddresses
+            ?.firstOrNull { it.address is java.net.Inet4Address && !it.address.isLoopbackAddress }
+            ?.address?.hostAddress
+    }.getOrNull()
 
     /**
      * Connects to wireless debugging found with mDNS, or else on 127.0.0.1:
@@ -490,7 +523,7 @@ object Elevated {
             discardConnection()
             val adb = try {
                 if (LoopbackAdb.preferred()) {
-                    connection().takeIf { connectOverLoopback(it) }
+                    connectOverLoopback()
                 } else {
                     connectFoundOrLoopback()
                 }

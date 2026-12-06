@@ -1313,6 +1313,7 @@ private fun ElevatedAccess() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val state by Elevated.state.collectAsStateWithLifecycle()
+    val elevatedError by Elevated.lastError.collectAsStateWithLifecycle()
     var steps by remember { mutableStateOf(false) }
     val shizukuInstalled = remember { ShizukuElevated.installed(context) }
     val failure = (state as? Elevated.State.Failed)?.reason

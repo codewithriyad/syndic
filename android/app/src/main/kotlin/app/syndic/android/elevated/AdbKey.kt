@@ -29,15 +29,19 @@ internal class AdbKey private constructor(val privateKey: PrivateKey, val certif
         private const val KEY_FILE = "adb.key"
         private const val CERT_FILE = "adb.crt"
 
-        /** The stored key, or a new one. */
+        @Volatile private var cached: AdbKey? = null
+
+        /** The stored key, or a new one. Synchronized and cached so parallel pairing attempts and the later connection all present the same key adbd paired with. */
+        @Synchronized
         fun load(dir: File): AdbKey {
+            cached?.let { return it }
             val keyFile = File(dir, KEY_FILE)
             val certFile = File(dir, CERT_FILE)
             if (keyFile.exists() && certFile.exists()) {
                 runCatching {
                     val key = KeyFactory.getInstance("RSA").generatePrivate(PKCS8EncodedKeySpec(keyFile.readBytes()))
                     val cert = CertificateFactory.getInstance("X.509").generateCertificate(certFile.inputStream())
-                    return AdbKey(key, cert)
+                    return AdbKey(key, cert).also { cached = it }
                 }
             }
             val pair = KeyPairGenerator.getInstance("RSA").apply { initialize(2048, SecureRandom()) }.generateKeyPair()
@@ -46,11 +50,13 @@ internal class AdbKey private constructor(val privateKey: PrivateKey, val certif
             certFile.writeBytes(der)
             keyFile.writeBytes(pair.private.encoded)
             val cert = CertificateFactory.getInstance("X.509").generateCertificate(der.inputStream())
-            return AdbKey(pair.private, cert)
+            return AdbKey(pair.private, cert).also { cached = it }
         }
 
         /** Forgets the key (unpaired: a new one is made next time). */
-        fun delete(dir: File) {
+        @Synchronized
+fun delete(dir: File) {
+    cached = null
             File(dir, KEY_FILE).delete()
             File(dir, CERT_FILE).delete()
         }

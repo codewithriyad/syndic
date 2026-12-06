@@ -41,7 +41,7 @@ internal object LoopbackAdb {
     private val OWN = 53317..53322
 
     private const val OPEN_MS = 50
-    private const val ANSWER_MS = 500
+    private const val ANSWER_MS = 2000
     private const val SCANNERS = 32
 
     /** Whether to use this instead of mDNS: Android 17 and later (API 37). */
