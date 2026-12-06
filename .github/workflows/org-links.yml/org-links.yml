@@ -1,0 +1,29 @@
+name: Org links
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Point links at swaptechbd and bump version
+        run: |
+          git grep -lz 'codewithriyad/syndic' | xargs -0 sed -i 's|codewithriyad/syndic|swaptechbd/syndic|g' || true
+          git grep -lz 'codewithriyad.github.io/syndic' | xargs -0 sed -i 's|codewithriyad.github.io/syndic|swaptechbd.github.io/syndic|g' || true
+          sed -i 's/0\.1\.7/0.1.8/g' Cargo.toml docs/index.html README.md
+          python3 - << 'PY'
+          s=open('Cargo.lock').read(); blocks=s.split('[[package]]'); out=[blocks[0]]
+          for b in blocks[1:]:
+              if 'source = ' not in b and 'version = "0.1.7"' in b:
+                  b=b.replace('version = "0.1.7"','version = "0.1.8"',1)
+              out.append(b)
+          open('Cargo.lock','w').write('[[package]]'.join(out))
+          PY
+          git checkout HEAD -- .github/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Point links and updater at swaptechbd organization, version 0.1.8"
+          git push
