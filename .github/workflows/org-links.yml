@@ -3,12 +3,15 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pull-requests: write
 jobs:
   links:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Point links at swaptechbd and bump version
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git grep -lz 'codewithriyad/syndic' | xargs -0 sed -i 's|codewithriyad/syndic|swaptechbd/syndic|g' || true
           git grep -lz 'codewithriyad.github.io/syndic' | xargs -0 sed -i 's|codewithriyad.github.io/syndic|swaptechbd.github.io/syndic|g' || true
@@ -24,6 +27,8 @@ jobs:
           git checkout HEAD -- .github/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b org-links-0.1.8
           git add -A
           git commit -m "Point links and updater at swaptechbd organization, version 0.1.8"
-          git push
+          git push -u origin org-links-0.1.8
+          gh pr create --title "Point links and updater at swaptechbd organization, version 0.1.8" --body "Organization move link update." --base main --head org-links-0.1.8
