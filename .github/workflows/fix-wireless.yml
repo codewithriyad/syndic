@@ -98,8 +98,8 @@ jobs:
           s=open(p).read()
           s=s.replace('''    val state: StateFlow<State> = _state.asStateFlow()''','''    val state: StateFlow<State> = _state.asStateFlow()
 
-      private val _lastError = MutableStateFlow<String?>(null)
-      val lastError: StateFlow<String?> = _lastError.asStateFlow()''')
+                private val _lastError = MutableStateFlow<String?>(null)
+                val lastError: StateFlow<String?> = _lastError.asStateFlow()''')
           old=s[s.index('    private suspend fun connectOverLoopback'):s.index('    /**\n     * Connects to wireless debugging found with mDNS')]
           s=s.replace(old,open('/tmp/connect_new.kt').read())
           s=s.replace('''        val loopback = connection()
