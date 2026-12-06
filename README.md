@@ -38,11 +38,11 @@ of new features I wanted that I think you'll enjoy having too.
 
 | | Download | Needs |
 |---|---|---|
-| **Windows (x64)** | [Installer (.exe)](https://github.com/swaptechbd/syndic/releases/download/v0.1.8/Syndic-0.1.8-x64-setup.exe) | Windows 10 (2004+) or 11, 64-bit Intel or AMD (Phone as webcam needs Windows 11) |
-| **Windows (ARM64)** | [Installer (.exe)](https://github.com/swaptechbd/syndic/releases/download/v0.1.8/Syndic-0.1.8-arm64-setup.exe) | Windows 11 on ARM (Snapdragon) |
-| **Linux (x86_64)** | [One command](#on-linux), or a [.deb](https://github.com/swaptechbd/syndic/releases/download/v0.1.8/syndic_0.1.8_amd64.deb), [.rpm](https://github.com/swaptechbd/syndic/releases/download/v0.1.8/syndic-0.1.8-1.x86_64.rpm), [AppImage](https://github.com/swaptechbd/syndic/releases/download/v0.1.8/Syndic-0.1.8-x86_64.AppImage) or [.tar.gz](https://github.com/swaptechbd/syndic/releases/download/v0.1.8/Syndic-0.1.8-linux-x86_64.tar.gz) | Ubuntu 24.04 or newer, Debian 13, Fedora 40 or newer, 64-bit Intel or AMD |
-| **macOS** | [App (.dmg)](https://github.com/swaptechbd/syndic/releases/download/v0.1.8/Syndic-0.1.8-macos.dmg) | macOS 14 or newer (Preview) |
-| **Android** | [App (.apk)](https://github.com/swaptechbd/syndic/releases/download/v0.1.8/Syndic-0.1.8-android.apk) | Android 8.0 or newer |
+| **Windows (x64)** | [Installer (.exe)](https://github.com/swaptechbd/syndic/releases/download/v0.1.9/Syndic-0.1.9-x64-setup.exe) | Windows 10 (2004+) or 11, 64-bit Intel or AMD (Phone as webcam needs Windows 11) |
+| **Windows (ARM64)** | [Installer (.exe)](https://github.com/swaptechbd/syndic/releases/download/v0.1.9/Syndic-0.1.9-arm64-setup.exe) | Windows 11 on ARM (Snapdragon) |
+| **Linux (x86_64)** | [One command](#on-linux), or a [.deb](https://github.com/swaptechbd/syndic/releases/download/v0.1.9/syndic_0.1.9_amd64.deb), [.rpm](https://github.com/swaptechbd/syndic/releases/download/v0.1.9/syndic-0.1.9-1.x86_64.rpm), [AppImage](https://github.com/swaptechbd/syndic/releases/download/v0.1.9/Syndic-0.1.9-x86_64.AppImage) or [.tar.gz](https://github.com/swaptechbd/syndic/releases/download/v0.1.9/Syndic-0.1.9-linux-x86_64.tar.gz) | Ubuntu 24.04 or newer, Debian 13, Fedora 40 or newer, 64-bit Intel or AMD |
+| **macOS** | [App (.dmg)](https://github.com/swaptechbd/syndic/releases/download/v0.1.9/Syndic-0.1.9-macos.dmg) | macOS 14 or newer (Preview) |
+| **Android** | [App (.apk)](https://github.com/swaptechbd/syndic/releases/download/v0.1.9/Syndic-0.1.9-android.apk) | Android 8.0 or newer |
 
 The apps update themselves from GitHub Releases and check every download
 against its SHA-256 sums.
