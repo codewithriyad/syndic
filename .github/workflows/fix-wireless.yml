@@ -1,0 +1,139 @@
+name: Fix wireless
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Apply fix and push branch
+        run: |
+          cat > /tmp/connect_new.kt << 'KOTEOF'
+              private suspend fun connectOverLoopback(): Connection? {
+                  val hosts = LoopbackAdb.HOSTS + listOfNotNull(wifiAddress())
+                  val deadline = System.currentTimeMillis() + CONNECT_MS
+                  while (true) {
+                      val open = LoopbackAdb.openPorts()
+                      val detected = LoopbackAdb.connectPort(open)
+                      if (detected != null) {
+                          for (host in hosts) {
+                              val attempt = Connection(context)
+                              val ok = try {
+                                  attempt.connect(host, detected)
+                              } catch (e: AdbPairingRequiredException) {
+                                  throw e
+                              } catch (e: Exception) {
+                                  _lastError.value = "connect $host:$detected: ${e.javaClass.simpleName}: ${e.message}"
+                                  false
+                              }
+                              if (ok) {
+                                  _lastError.value = null
+                                  adb = attempt
+                                  return attempt
+                              }
+                          }
+                          return null
+                      }
+                      val winner = CompletableDeferred<Connection?>()
+                      val left = java.util.concurrent.atomic.AtomicInteger(open.size * hosts.size)
+                      for (port in open) {
+                          for (host in hosts) {
+                              kotlin.concurrent.thread(isDaemon = true, name = "adb-connect") {
+                                  val attempt = Connection(context)
+                                  attempt.setTimeout(4, TimeUnit.SECONDS)
+                                  if (runCatching { attempt.connect(host, port) }.getOrDefault(false)) {
+                                      winner.complete(attempt)
+                                  } else if (left.decrementAndGet() == 0) {
+                                      winner.complete(null)
+                                  }
+                              }
+                          }
+                      }
+                      if (open.isEmpty()) winner.complete(null)
+                      val connected = withTimeoutOrNull(CONNECT_MS) { winner.await() }
+                      if (connected != null) {
+                          _lastError.value = null
+                          adb = connected
+                          return connected
+                      }
+                      _lastError.value =
+                          "adbd not found: ${open.size} listening ports, hosts $hosts, wireless debugging setting ${wirelessDebuggingOn()}"
+                      if (System.currentTimeMillis() >= deadline) return null
+                      delay(LOOPBACK_RETRY_MS)
+                  }
+              }
+
+              /** This phone's Wi-Fi IPv4 address, where adbd also listens. */
+              private fun wifiAddress(): String? = runCatching {
+                  val connectivity = context.getSystemService(ConnectivityManager::class.java)
+                  val network = connectivity.activeNetwork ?: return null
+                  connectivity.getLinkProperties(network)?.linkAddresses
+                      ?.firstOrNull { it.address is java.net.Inet4Address && !it.address.isLoopbackAddress }
+                      ?.address?.hostAddress
+              }.getOrNull()
+
+          KOTEOF
+          cat > /tmp/apply_fix.py << 'PYEOF'
+          p='android/app/src/main/kotlin/app/syndic/android/elevated/AdbKey.kt'
+          s=open(p).read()
+          s=s.replace('fun load(dir: File): AdbKey {','@Synchronized\n        fun load(dir: File): AdbKey {\n            cached?.let { return it }')
+          s=s.replace('        /** The stored key, or a new one. */','        @Volatile private var cached: AdbKey? = null\n\n        /** The stored key, or a new one. Synchronized and cached so parallel pairing attempts and the later connection all present the same key adbd paired with. */')
+          s=s.replace('return AdbKey(key, cert)','return AdbKey(key, cert).also { cached = it }')
+          s=s.replace('return AdbKey(pair.private, cert)','return AdbKey(pair.private, cert).also { cached = it }')
+          s=s.replace('''            certFile.writeBytes(der)
+              keyFile.writeBytes(pair.private.encoded)''','''            val certTmp = File(dir, "$CERT_FILE.tmp").apply { writeBytes(der) }
+              val keyTmp = File(dir, "$KEY_FILE.tmp").apply { writeBytes(pair.private.encoded) }
+              certTmp.renameTo(certFile)
+              keyTmp.renameTo(keyFile)''')
+          s=s.replace('''        fun delete(dir: File) {''','''        @Synchronized
+          fun delete(dir: File) {
+              cached = null''')
+          open(p,'w').write(s)
+          p='android/app/src/main/kotlin/app/syndic/android/elevated/LoopbackAdb.kt'
+          s=open(p).read(); s=s.replace('private const val ANSWER_MS = 500','private const val ANSWER_MS = 2000'); open(p,'w').write(s)
+          p='android/app/src/main/kotlin/app/syndic/android/elevated/Elevated.kt'
+          s=open(p).read()
+          s=s.replace('''    val state: StateFlow<State> = _state.asStateFlow()''','''    val state: StateFlow<State> = _state.asStateFlow()
+
+      private val _lastError = MutableStateFlow<String?>(null)
+      val lastError: StateFlow<String?> = _lastError.asStateFlow()''')
+          old=s[s.index('    private suspend fun connectOverLoopback'):s.index('    /**\n     * Connects to wireless debugging found with mDNS')]
+          s=s.replace(old,open('/tmp/connect_new.kt').read())
+          s=s.replace('''        val loopback = connection()
+          return if (connectOverLoopback(loopback)) loopback else null''','''        return connectOverLoopback()''')
+          s=s.replace('connection().takeIf { connectOverLoopback(it) }','connectOverLoopback()')
+          s=s.replace('''            Log.i(TAG, "wireless debugging wasn't found on the network; trying this phone directly", e)
+              false''','''            Log.i(TAG, "wireless debugging wasn't found on the network; trying this phone directly", e)
+              _lastError.value = "mDNS connect: ${e.javaClass.simpleName}: ${e.message}"
+              false''')
+          open(p,'w').write(s)
+          p='android/app/src/main/kotlin/app/syndic/android/ui/settings/SettingsScreen.kt'
+          s=open(p).read()
+          s=s.replace('    val state by Elevated.state.collectAsStateWithLifecycle()','    val state by Elevated.state.collectAsStateWithLifecycle()\n    val elevatedError by Elevated.lastError.collectAsStateWithLifecycle()',1)
+          s=s.replace('''        if (state == Elevated.State.Waiting || state is Elevated.State.Failed) {
+              Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {''','''        if ((state == Elevated.State.Waiting || state is Elevated.State.Failed) && elevatedError != null) {
+              Text(elevatedError.orEmpty(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+          }
+          if (state == Elevated.State.Waiting || state is Elevated.State.Failed) {
+              Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {''',1)
+          open(p,'w').write(s)
+          for p in ['Cargo.toml','docs/index.html','README.md']:
+              s=open(p).read(); open(p,'w').write(s.replace('0.1.8','0.1.9'))
+          s=open('Cargo.lock').read(); blocks=s.split('[[package]]'); out=[blocks[0]]
+          for b in blocks[1:]:
+              if 'source = ' not in b and 'version = "0.1.8"' in b:
+                  b=b.replace('version = "0.1.8"','version = "0.1.9"',1)
+              out.append(b)
+          open('Cargo.lock','w').write('[[package]]'.join(out))
+          print('fix applied')
+          PYEOF
+          python3 /tmp/apply_fix.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b fix-wireless-0.1.9
+          git add -A
+          git commit -m "Fix wireless debugging detection after pairing; 0.1.9"
+          git push origin fix-wireless-0.1.9
