@@ -44,6 +44,7 @@ import java.io.OutputStreamWriter
 import java.io.Writer
 import java.net.InetAddress
 import java.security.SecureRandom
+import java.util.concurrent.TimeUnit
 
 /**
  * The Elevated level (docs/PLAN.md §4.6) through the phone's own wireless
@@ -281,6 +282,10 @@ object Elevated {
         init {
             setApi(Build.VERSION.SDK_INT)
             setHostAddress("127.0.0.1")
+            // A stalled handshake must fail, not block start() forever, and a
+            // rejected key must surface as pairing-required right away.
+            setTimeout(15, TimeUnit.SECONDS)
+            setThrowOnUnauthorised(true)
         }
 
         override fun getPrivateKey() = key.privateKey
@@ -348,13 +353,33 @@ object Elevated {
      * see [LoopbackAdb]), waiting a moment for it to start listening.
      */
     private suspend fun connectOverLoopback(adb: Connection): Boolean {
-        // With wireless debugging off nothing listens: no need to look through
-        // every port for 10 seconds on each retry.
-        if (!wirelessDebuggingOn()) return false
+        // No wirelessDebuggingOn() gate: the setting can read off while adbd
+        // is in fact listening (and the other way round), and the scan is
+        // the only proof either way. Retries already back off.
         val deadline = System.currentTimeMillis() + CONNECT_MS
         while (true) {
-            val port = LoopbackAdb.connectPort(LoopbackAdb.openPorts())
-            if (port != null) return adb.connect(LoopbackAdb.HOST, port)
+            val open = LoopbackAdb.openPorts()
+            val detected = LoopbackAdb.connectPort(open)
+            if (detected != null) {
+                // adbd answered: a pairing rejection here is real and must
+                // reach the caller so the user is asked to pair again.
+                for (host in LoopbackAdb.HOSTS) {
+                    if (runCatching { adb.connect(host, detected) }.getOrElse {
+                            if (it is AdbPairingRequiredException) throw it
+                            false
+                        }
+                    ) return true
+                }
+                return false
+            }
+            // Nothing answered like adbd (its reply can be missed on some
+            // phones): try the listening ports directly. A TLS failure on a
+            // port that isn't adbd must not read as pairing-required.
+            for (port in open) {
+                for (host in LoopbackAdb.HOSTS) {
+                    if (runCatching { adb.connect(host, port) }.getOrDefault(false)) return true
+                }
+            }
             if (System.currentTimeMillis() >= deadline) return false
             delay(LOOPBACK_RETRY_MS)
         }
@@ -366,12 +391,23 @@ object Elevated {
      * this phone either way. A pairing adbd forgot is still reported, so the
      * user is asked to pair again.
      */
-    private suspend fun connectFoundOrLoopback(adb: Connection): Boolean =
-        LoopbackAdb.foundOrLoopback(
-            found = { adb.connectTls(context, CONNECT_MS) },
-            loopback = { connectOverLoopback(adb) },
-            onMissed = { Log.i(TAG, "wireless debugging wasn't found on the network; trying this phone directly", it) },
-        )
+    private suspend fun connectFoundOrLoopback(): Connection? {
+        val found = connection()
+        val viaNetwork = try {
+            found.connectTls(context, CONNECT_MS)
+        } catch (e: AdbPairingRequiredException) {
+            throw e
+        } catch (e: Exception) {
+            Log.i(TAG, "wireless debugging wasn't found on the network; trying this phone directly", e)
+            false
+        }
+        if (viaNetwork) return found
+        // A failed attempt leaves stale state in the manager; the loopback
+        // attempt gets a fresh connection of its own.
+        discardConnection()
+        val loopback = connection()
+        return if (connectOverLoopback(loopback)) loopback else null
+    }
 
     private fun wirelessDebuggingOn(): Boolean =
         runCatching { Settings.Global.getInt(context.contentResolver, ADB_WIFI, 0) == 1 }.getOrDefault(false)
@@ -452,9 +488,12 @@ object Elevated {
             // A connection from before is stale once the helper stopped
             // (wireless debugging went off with the old network): start fresh.
             discardConnection()
-            val adb = connection()
-            val connected = try {
-                if (LoopbackAdb.preferred()) connectOverLoopback(adb) else connectFoundOrLoopback(adb)
+            val adb = try {
+                if (LoopbackAdb.preferred()) {
+                    connection().takeIf { connectOverLoopback(it) }
+                } else {
+                    connectFoundOrLoopback()
+                }
             } catch (e: AdbPairingRequiredException) {
                 // adbd forgot us (the user revoked the authorizations).
                 context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit { putBoolean(PAIRED, false) }
@@ -464,7 +503,7 @@ object Elevated {
                 Log.i(TAG, "wireless debugging isn't reachable", e)
                 false
             }
-            if (!connected) {
+            if (adb == null) {
                 discardConnection()
                 if (startOverUsbLocked()) return@withLock true
                 _state.value = State.Waiting

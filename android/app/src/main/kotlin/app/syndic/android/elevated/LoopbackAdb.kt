@@ -31,6 +31,9 @@ import kotlin.concurrent.thread
 internal object LoopbackAdb {
     const val HOST = "127.0.0.1"
 
+    /** Loopback spellings adbd may listen on. */
+    val HOSTS = listOf(HOST, "::1")
+
     /** Where Linux picks listening ports nobody asked a number for. */
     private val EPHEMERAL = 32768..60999
 
@@ -98,32 +101,42 @@ internal object LoopbackAdb {
      * every connect() to the system, so connecting to the whole range floods
      * its binder and other apps start failing. Binding reports nothing.
      */
-    private fun isTaken(port: Int): Boolean = try {
-        ServerSocket().use {
-            it.reuseAddress = false
-            it.bind(InetSocketAddress(HOST, port), 1)
+    private fun isTaken(port: Int): Boolean = HOSTS.any { host ->
+        try {
+            ServerSocket().use {
+                it.reuseAddress = false
+                it.bind(InetSocketAddress(host, port), 1)
+            }
+            false
+        } catch (_: BindException) {
+            true
+        } catch (_: java.io.IOException) {
+            false
         }
-        false
-    } catch (_: BindException) {
-        true
-    } catch (_: java.io.IOException) {
-        false
     }
 
     /** adbd's port for connecting (it answers an adb hello), among [open]. */
     suspend fun connectPort(open: List<Int>): Int? = withContext(Dispatchers.IO) {
-        open.firstOrNull(::answersLikeAdbd)
+        coroutineScope {
+            open.map { port -> async { port.takeIf { answersLikeAdbd(it) } } }
+                .awaitAll()
+                .firstOrNull { it != null }
+        }
     }
 
-    private fun isOpen(port: Int): Boolean = runCatching {
-        Socket().use { it.connect(InetSocketAddress(HOST, port), OPEN_MS) }
-        true
-    }.getOrDefault(false)
+    private fun isOpen(port: Int): Boolean = HOSTS.any { host ->
+        runCatching {
+            Socket().use { it.connect(InetSocketAddress(host, port), OPEN_MS) }
+            true
+        }.getOrDefault(false)
+    }
 
     /** Sends adb's opening CNXN message and checks the reply is adb's. */
-    private fun answersLikeAdbd(port: Int): Boolean = runCatching {
+    private fun answersLikeAdbd(port: Int): Boolean = HOSTS.any { host -> answersLikeAdbd(host, port) }
+
+    private fun answersLikeAdbd(host: String, port: Int): Boolean = runCatching {
         Socket().use { socket ->
-            socket.connect(InetSocketAddress(HOST, port), ANSWER_MS)
+            socket.connect(InetSocketAddress(host, port), ANSWER_MS)
             socket.soTimeout = ANSWER_MS
             socket.getOutputStream().apply {
                 write(hello())

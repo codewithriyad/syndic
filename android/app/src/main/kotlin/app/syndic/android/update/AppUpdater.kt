@@ -11,6 +11,7 @@ import android.content.Intent
 import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
 import android.net.ConnectivityManager
+import android.net.Network
 import android.net.NetworkCapabilities
 import android.os.Build
 import android.os.SystemClock
@@ -145,9 +146,37 @@ class AppUpdater(context: Context) {
         it is State.Downloading || it is State.Installing || it is State.Checking
     }
 
+    /**
+     * [get] that still works when the current Wi-Fi has no internet but
+     * mobile data does: after the default route fails, every validated
+     * network is tried in turn.
+     */
+    private fun getResilient(url: String, limit: Int): ByteArray {
+        try {
+            return get(url, limit)
+        } catch (e: HttpStatus) {
+            throw e
+        } catch (first: IOException) {
+            val manager = context.getSystemService(ConnectivityManager::class.java) ?: throw first
+            for (network in manager.allNetworks) {
+                val caps = manager.getNetworkCapabilities(network) ?: continue
+                if (!caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)) continue
+                if (!caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)) continue
+                try {
+                    return get(url, limit, network)
+                } catch (e: HttpStatus) {
+                    throw e
+                } catch (_: IOException) {
+                    // Try the next network.
+                }
+            }
+            throw first
+        }
+    }
+
     private fun latest(): Update? {
         val body = try {
-            get(LATEST, 1 shl 20)
+            getResilient(LATEST, 1 shl 20)
         } catch (e: HttpStatus) {
             // GitHub answers 404 until the first release is published: nothing newer.
             if (e.code == 404) return null
@@ -236,7 +265,7 @@ class AppUpdater(context: Context) {
      * partial download only ever continues into the same file.
      */
     private suspend fun download(update: Update): File {
-        val sums = retrying(update) { String(get(update.sumsUrl, 64 * 1024)) }
+        val sums = retrying(update) { String(getResilient(update.sumsUrl, 64 * 1024)) }
         val expected = listedHash(sums, update.apkName) ?: throw DamagedException()
         val dir = File(context.cacheDir, UPDATES_DIR).apply { mkdirs() }
         val name = "syndic-${expected.take(16)}.apk"
@@ -497,9 +526,10 @@ class AppUpdater(context: Context) {
         private class HttpStatus(val code: Int) : IOException("HTTP $code")
 
         /** A connection for `url`, asking for the bytes from `from` on when that's past 0. */
-        private fun connect(url: String, from: Long = 0): HttpURLConnection {
+        private fun connect(url: String, from: Long = 0, network: Network? = null): HttpURLConnection {
             if (!url.startsWith("https://")) throw IOException("only https")
-            return (URL(url).openConnection() as HttpURLConnection).apply {
+            val opened = if (network != null) network.openConnection(URL(url)) else URL(url).openConnection()
+            return (opened as HttpURLConnection).apply {
                 connectTimeout = 15_000
                 // A stalled connection fails soon, so the download resumes on a fresh one.
                 readTimeout = 20_000
@@ -515,8 +545,8 @@ class AppUpdater(context: Context) {
         }
 
         /** The body, up to `limit` bytes; never buffers more than that. */
-        private fun get(url: String, limit: Int): ByteArray {
-            val connection = connect(url)
+        private fun get(url: String, limit: Int, network: Network? = null): ByteArray {
+            val connection = connect(url, network = network)
             try {
                 if (connection.responseCode != HttpURLConnection.HTTP_OK) throw HttpStatus(connection.responseCode)
                 return connection.inputStream.use { input ->

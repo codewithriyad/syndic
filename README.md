@@ -38,11 +38,11 @@ of new features I wanted that I think you'll enjoy having too.
 
 | | Download | Needs |
 |---|---|---|
-| **Windows (x64)** | [Installer (.exe)](https://github.com/codewithriyad/syndic/releases/download/v0.1.5/Syndic-0.1.5-x64-setup.exe) | Windows 10 (2004+) or 11, 64-bit Intel or AMD (Phone as webcam needs Windows 11) |
-| **Windows (ARM64)** | [Installer (.exe)](https://github.com/codewithriyad/syndic/releases/download/v0.1.5/Syndic-0.1.5-arm64-setup.exe) | Windows 11 on ARM (Snapdragon) |
-| **Linux (x86_64)** | [One command](#on-linux), or a [.deb](https://github.com/codewithriyad/syndic/releases/download/v0.1.5/syndic_0.1.5_amd64.deb), [.rpm](https://github.com/codewithriyad/syndic/releases/download/v0.1.5/syndic-0.1.5-1.x86_64.rpm), [AppImage](https://github.com/codewithriyad/syndic/releases/download/v0.1.5/Syndic-0.1.5-x86_64.AppImage) or [.tar.gz](https://github.com/codewithriyad/syndic/releases/download/v0.1.5/Syndic-0.1.5-linux-x86_64.tar.gz) | Ubuntu 24.04 or newer, Debian 13, Fedora 40 or newer, 64-bit Intel or AMD |
-| **macOS** | [App (.dmg)](https://github.com/codewithriyad/syndic/releases/download/v0.1.5/Syndic-0.1.5-macos.dmg) | macOS 14 or newer (Preview) |
-| **Android** | [App (.apk)](https://github.com/codewithriyad/syndic/releases/download/v0.1.5/Syndic-0.1.5-android.apk) | Android 8.0 or newer |
+| **Windows (x64)** | [Installer (.exe)](https://github.com/codewithriyad/syndic/releases/download/v0.1.7/Syndic-0.1.7-x64-setup.exe) | Windows 10 (2004+) or 11, 64-bit Intel or AMD (Phone as webcam needs Windows 11) |
+| **Windows (ARM64)** | [Installer (.exe)](https://github.com/codewithriyad/syndic/releases/download/v0.1.7/Syndic-0.1.7-arm64-setup.exe) | Windows 11 on ARM (Snapdragon) |
+| **Linux (x86_64)** | [One command](#on-linux), or a [.deb](https://github.com/codewithriyad/syndic/releases/download/v0.1.7/syndic_0.1.7_amd64.deb), [.rpm](https://github.com/codewithriyad/syndic/releases/download/v0.1.7/syndic-0.1.7-1.x86_64.rpm), [AppImage](https://github.com/codewithriyad/syndic/releases/download/v0.1.7/Syndic-0.1.7-x86_64.AppImage) or [.tar.gz](https://github.com/codewithriyad/syndic/releases/download/v0.1.7/Syndic-0.1.7-linux-x86_64.tar.gz) | Ubuntu 24.04 or newer, Debian 13, Fedora 40 or newer, 64-bit Intel or AMD |
+| **macOS** | [App (.dmg)](https://github.com/codewithriyad/syndic/releases/download/v0.1.7/Syndic-0.1.7-macos.dmg) | macOS 14 or newer (Preview) |
+| **Android** | [App (.apk)](https://github.com/codewithriyad/syndic/releases/download/v0.1.7/Syndic-0.1.7-android.apk) | Android 8.0 or newer |
 
 The apps update themselves from GitHub Releases and check every download
 against its SHA-256 sums.
