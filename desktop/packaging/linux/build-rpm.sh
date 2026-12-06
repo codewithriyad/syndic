@@ -69,7 +69,7 @@ Version:        ${VERSION}
 Release:        1
 Summary:        Connect your Android phone and Linux PC over LAN
 License:        GPL-3.0-or-later
-URL:            https://github.com/codewithriyad/syndic
+URL:            https://github.com/swaptechbd/syndic
 BuildArch:      ${RPM_ARCH}
 AutoReqProv:    no
 ${REQUIRES}

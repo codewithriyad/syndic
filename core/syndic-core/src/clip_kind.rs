@@ -838,7 +838,7 @@ mod tests {
         let positives = [
             ("https://syndic.app/docs?tab=1#top", "https://syndic.app/docs?tab=1#top"),
             ("  http://example.com/path/to/page  ", "http://example.com/path/to/page"),
-            ("HTTPS://github.com/codewithriyad/syndic", "https://github.com/codewithriyad/syndic"),
+            ("HTTPS://github.com/swaptechbd/syndic", "https://github.com/swaptechbd/syndic"),
             (
                 "www.wikipedia.org/wiki/Rust_(programming_language)",
                 "https://www.wikipedia.org/wiki/Rust_(programming_language)",
@@ -895,7 +895,7 @@ mod tests {
 
         let negatives = [
             "@username",
-            "git.com:codewithriyad/syndic.git",
+            "git.com:swaptechbd/syndic.git",
             "banner@2x.png",
             "user@localhost",
             "user@@example.com",

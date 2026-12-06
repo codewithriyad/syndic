@@ -27,7 +27,7 @@ A few things that keep translations consistent:
 - Keep the product name "Syndic" as it is.
 - Short UI labels stay short; the English text is already written to fit.
 - If a string's meaning isn't clear from its context, ask in the pull request
-  or on [Discussions](https://github.com/codewithriyad/syndic/discussions).
+  or on [Discussions](https://github.com/swaptechbd/syndic/discussions).
 
 ## Partly translated languages
 
@@ -74,7 +74,7 @@ the test above fails otherwise.
 
 [Hosted Weblate](https://hosted.weblate.org/) is free for open-source projects
 (the Libre plan). Create a project named Syndic with the repository
-`https://github.com/codewithriyad/syndic.git`, branch `main`, and have Weblate
+`https://github.com/swaptechbd/syndic.git`, branch `main`, and have Weblate
 push to a fork and open pull requests rather than push to `main`. Then add
 two components:
 

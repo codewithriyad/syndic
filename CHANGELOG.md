@@ -16,58 +16,58 @@ change things that need a step from you, and its notes say so.
   headphones, with no mirror window. With Elevated it starts right away;
   otherwise the phone asks once, as for mirroring. The phone goes quiet
   meanwhile and its media volume comes back after
-  ([#94](https://github.com/codewithriyad/syndic/issues/94)).
+  ([#94](https://github.com/swaptechbd/syndic/issues/94)).
 - **Sharing your PC's screen with the phone uses H.265** when both sides
   can, and H.264 otherwise. Thanks to [@AS8148](https://github.com/AS8148)
-  ([#66](https://github.com/codewithriyad/syndic/pull/66)).
+  ([#66](https://github.com/swaptechbd/syndic/pull/66)).
 - **Hardware video for screen sharing on Linux.** With FFmpeg 6 to 9
   installed, sharing the PC's screen and showing a shared screen use the
   GPU (VAAPI, NVIDIA or Intel QSV) and fall back to software H.264 when it
   can't. Thanks to [@AS8148](https://github.com/AS8148)
-  ([#67](https://github.com/codewithriyad/syndic/pull/67)).
+  ([#67](https://github.com/swaptechbd/syndic/pull/67)).
 - **Elevated over USB.** Plug the phone into the PC with USB debugging
   allowed and Elevated starts by itself, without setting up Wireless
   debugging. It runs while the cable is in. The PC only starts Syndic's
   own helper, on the phone that asked
-  ([#70](https://github.com/codewithriyad/syndic/issues/70)).
+  ([#70](https://github.com/swaptechbd/syndic/issues/70)).
 - **Mirroring wakes the phone's screen.** With Elevated, starting mirroring
   from the PC turns the phone's screen on if it's off, so the phone can stay
   in a pocket; a locked phone shows its lock screen in the window
-  ([#82](https://github.com/codewithriyad/syndic/issues/82)).
+  ([#82](https://github.com/swaptechbd/syndic/issues/82)).
 - **Watch the PC and move its pointer at once.** Control PC's Screen tab
   on the phone has a touchpad under the PC's screen (it hides in full
   screen). Thanks to [@waytoo-average](https://github.com/waytoo-average)
-  ([#104](https://github.com/codewithriyad/syndic/pull/104)).
+  ([#104](https://github.com/swaptechbd/syndic/pull/104)).
 - **Call or text a copied number from the command palette.** Copy a phone
   number anywhere, open the palette with its shortcut, and Call and Text
   for that number are at the top
-  ([#83](https://github.com/codewithriyad/syndic/issues/83)).
+  ([#83](https://github.com/swaptechbd/syndic/issues/83)).
 - **Connect over Tailscale.** With Tailscale on the phone and the PC, they
   reach each other directly through it from different networks, without
   relays. Pair once while Tailscale is up on both. On
   Windows, mark the Tailscale network Private so the firewall lets it in
   (`docs/technical/tailscale.md` has the command). Thanks to
   [@waytoo-average](https://github.com/waytoo-average)
-  ([#105](https://github.com/codewithriyad/syndic/pull/105)).
+  ([#105](https://github.com/swaptechbd/syndic/pull/105)).
 - **Elevated through Shizuku.** If you use Shizuku, **Use Shizuku** in
   Elevated's settings starts it through Shizuku instead of Syndic's own
   Wireless debugging pairing, so it keeps working away from Wi-Fi while
   Shizuku runs. Shizuku asks once whether Syndic may use it. The helper
   still runs as the shell user, never as root
-  ([#110](https://github.com/codewithriyad/syndic/issues/110)).
+  ([#110](https://github.com/swaptechbd/syndic/issues/110)).
 - **Pick the SIM for a call from the PC.** On a phone with two SIMs, the
   Calls page has **Call with** under the dial pad. It starts on the phone's
   default SIM for calls and remembers your pick for each phone. Before,
-  the phone's own SIM prompt came up and the call didn't go out ([#112](https://github.com/codewithriyad/syndic/issues/112)).
+  the phone's own SIM prompt came up and the call didn't go out ([#112](https://github.com/swaptechbd/syndic/issues/112)).
 - **Battery alerts for phones that stop charging at 80%.** Settings has a
   **Full charge target**: at **80% (Protect battery)**, the PC tells you the
   phone is charged when it reaches 80% on the charger. Thanks to
   [@Armone0](https://github.com/Armone0)
-  ([#98](https://github.com/codewithriyad/syndic/pull/98)).
+  ([#98](https://github.com/swaptechbd/syndic/pull/98)).
 - **Nicknames for your phones on the PC.** **Set nickname** on Home names a
   paired phone for this PC only; leave it blank to use the phone's own name.
   Thanks to [@Armone0](https://github.com/Armone0)
-  ([#98](https://github.com/codewithriyad/syndic/pull/98)).
+  ([#98](https://github.com/swaptechbd/syndic/pull/98)).
 - **The PC app on Linux**, for Ubuntu 24.04 or newer, Debian 13, Fedora 40
   or newer and other distributions from 2024 on, as a `.deb`, an `.rpm`,
   an AppImage or a tarball. It does what the Windows app does: notifications with
@@ -78,15 +78,15 @@ change things that need a step from you, and its notes say so.
   and KDE, on Wayland and X11, and updates itself. A few features need a
   package or a permission first; the Connection Doctor says which. Thanks
   to Jochen Kirstätter for the port
-  ([#34](https://github.com/codewithriyad/syndic/pull/34),
-  [#38](https://github.com/codewithriyad/syndic/pull/38),
-  [#41](https://github.com/codewithriyad/syndic/pull/41),
-  [#42](https://github.com/codewithriyad/syndic/pull/42),
-  [#43](https://github.com/codewithriyad/syndic/pull/43),
-  [#44](https://github.com/codewithriyad/syndic/pull/44)).
+  ([#34](https://github.com/swaptechbd/syndic/pull/34),
+  [#38](https://github.com/swaptechbd/syndic/pull/38),
+  [#41](https://github.com/swaptechbd/syndic/pull/41),
+  [#42](https://github.com/swaptechbd/syndic/pull/42),
+  [#43](https://github.com/swaptechbd/syndic/pull/43),
+  [#44](https://github.com/swaptechbd/syndic/pull/44)).
 - **One command installs Syndic on Linux** with everything it needs,
   showing each step:
-  `curl -fsSL https://github.com/codewithriyad/syndic/releases/latest/download/install.sh | sh`.
+  `curl -fsSL https://github.com/swaptechbd/syndic/releases/latest/download/install.sh | sh`.
   It picks the package for your system, checks it against the release's
   sums, installs it with its dependencies, and sets up the phone as webcam,
   the phone as keyboard and mouse, and the firewall for your local network.
@@ -98,7 +98,7 @@ change things that need a step from you, and its notes say so.
   never sent), photos copied on the phone, and notifications. Screen
   mirroring, recordings, PC audio, phone storage and the virtual camera
   aren't there yet, and phones show them as unavailable. Thanks to
-  saivinay1805 ([#24](https://github.com/codewithriyad/syndic/pull/24)).
+  saivinay1805 ([#24](https://github.com/swaptechbd/syndic/pull/24)).
 - **Play on phone.** A switch on Home, under Phone as speaker (and a button
   on the PC's media card), moves what plays on the PC to your phone. The
   switch waits, greyed out, until a video plays. Streaming services that protect their video
@@ -120,7 +120,7 @@ change things that need a step from you, and its notes say so.
   an output of your choice. With a virtual audio cable such as VB-CABLE
   installed, Syndic plays into it by itself, and its other end is a
   microphone Discord, Zoom, OBS or Teams can pick
-  ([#7](https://github.com/codewithriyad/syndic/issues/7)). A microphone of
+  ([#7](https://github.com/swaptechbd/syndic/issues/7)). A microphone of
   Syndic's own, without the cable, needs an audio driver and comes
   later. A volume slider sets how loud it plays, and the phone evens out a
   quiet voice where it can. The request also shows on the phone's Home,
@@ -148,7 +148,7 @@ has a Stop button. Choosing another
   then connects only while the app is open, and the notification goes
   away. Mirroring, file transfers, the webcam and the mic still finish
   before it disconnects. Thanks to Abinanthan
-  ([#22](https://github.com/codewithriyad/syndic/pull/22)).
+  ([#22](https://github.com/swaptechbd/syndic/pull/22)).
 - **Pair a phone with a tablet (or another phone).** In Syndic's
   pairing screen, **Pair a phone or tablet instead** shows a code to scan
   from the other device. Once paired, each shows the other on Home with its
@@ -156,16 +156,16 @@ has a Stop button. Choosing another
   show on the tablet; dismiss one there and it goes on the phone too.
 - **The Windows app follows the system language**, and speaks Simplified
   Chinese, by [@zzz1465720680](https://github.com/zzz1465720680)
-  ([#16](https://github.com/codewithriyad/syndic/pull/16),
-  [#17](https://github.com/codewithriyad/syndic/pull/17)), or the language
+  ([#16](https://github.com/swaptechbd/syndic/pull/16),
+  [#17](https://github.com/swaptechbd/syndic/pull/17)), or the language
   you pick in **Settings › General**. Its messages, errors and the
   Features guide are translated too, with the timeline's wording from
   [@zzz1465720680](https://github.com/zzz1465720680)
-  ([#18](https://github.com/codewithriyad/syndic/pull/18)).
+  ([#18](https://github.com/swaptechbd/syndic/pull/18)).
 - **Disconnect from a device without unpairing it.** **Disconnect** on
   Home (**Stop reconnecting** while it isn't connected) keeps a phone or PC
   disconnected, even after a restart, until you tap **Reconnect**
-  ([#48](https://github.com/codewithriyad/syndic/issues/48)).
+  ([#48](https://github.com/swaptechbd/syndic/issues/48)).
 - **The phone's volume buttons control your PC** while it plays music or
   video, in 4% steps, as with KDE Connect. When the phone plays something
   itself, or the PC is paused, they work on the phone as usual. Turn it off
@@ -177,11 +177,11 @@ has a Stop button. Choosing another
   title bar over Syndic's, Snap and resizing work, and the caption
   buttons show. Phone as webcam still needs Windows 11. Thanks to
   [@waytoo-average](https://github.com/waytoo-average)
-  ([#103](https://github.com/codewithriyad/syndic/pull/103)).
+  ([#103](https://github.com/swaptechbd/syndic/pull/103)).
 - **Send to your phone from more Linux file managers.** Right-click files
   or folders in Nemo (Cinnamon) or Thunar (XFCE) as well as GNOME Files,
   Dolphin and Caja, and folders now work in all of them
-  ([#49](https://github.com/codewithriyad/syndic/issues/49)).
+  ([#49](https://github.com/swaptechbd/syndic/issues/49)).
 - **Setup on Windows asks about the desktop shortcut and the folder.**
   Untick **Add a desktop shortcut** to skip it. Updates leave it as you
   had it, so one you deleted no longer comes back. **Change** next to
@@ -189,7 +189,7 @@ has a Stop button. Choosing another
   Program Files, and updates go there too. Setup locks the folder like
   Program Files. If a folder above it can be changed without
   administrator rights, updates there ask for your permission each time
-  ([#102](https://github.com/codewithriyad/syndic/issues/102)).
+  ([#102](https://github.com/swaptechbd/syndic/issues/102)).
 - **Files received on Windows are marked as from another device,** the way
   a browser marks a download, so Windows checks a program with SmartScreen
   before it runs and Office opens documents in Protected View.
@@ -197,7 +197,7 @@ has a Stop button. Choosing another
   the phone checks the app in front every 15 seconds instead of several
   times a second, and checks again as soon as the screen turns on. By
   [@alexfoxtm](https://github.com/alexfoxtm)
-  ([#61](https://github.com/codewithriyad/syndic/pull/61)).
+  ([#61](https://github.com/swaptechbd/syndic/pull/61)).
 - **The phone app starts about twice as fast right after an update.**
   Android compiles an app installed outside the Play Store only during
   idle maintenance, often days later. With Elevated set up, Syndic
@@ -217,7 +217,7 @@ has a Stop button. Choosing another
 - **The PC's window opens where you left it.** It comes back on the same
   monitor, at the same size and place, and maximized if it was. If that
   monitor is gone or smaller, it fits the window on screen. Thanks to
-  Jochen Kirstätter ([#26](https://github.com/codewithriyad/syndic/issues/26)).
+  Jochen Kirstätter ([#26](https://github.com/swaptechbd/syndic/issues/26)).
 
 ### Fixed
 
@@ -225,13 +225,13 @@ has a Stop button. Choosing another
   can't work. They now use the app's `--register-vcam`, and say why a
   debug build's camera fails to start. Thanks to
   [@Parth412100](https://github.com/Parth412100)
-  ([#117](https://github.com/codewithriyad/syndic/pull/117)).
+  ([#117](https://github.com/swaptechbd/syndic/pull/117)).
 - **Add folder in Synced folders only ever added DCIM to Pictures.** It now
   asks which folder on the phone (with shortcuts for Camera, Screenshots,
   Download and others), where it goes on the PC, and whether to sync one
   way or both ways. Sync now also says when the phone hasn't let the PC
   into its files, instead of "Folders are up to date"
-  ([#111](https://github.com/codewithriyad/syndic/issues/111)).
+  ([#111](https://github.com/swaptechbd/syndic/issues/111)).
 - **Screen readers couldn't open a step of the first-run walkthrough** from
   its step dots on the PC. Pressing one now goes to that step.
 - **Typing on the phone from the PC with a non-US keyboard.** Characters
@@ -239,7 +239,7 @@ has a Stop button. Choosing another
   dropped in the mirror window and in Type on phone. Ctrl+C, Ctrl+X and
   Ctrl+A now copy, cut and select all on the phone, too; what you copy
   there reaches the PC with the clipboard
-  ([#107](https://github.com/codewithriyad/syndic/issues/107)).
+  ([#107](https://github.com/swaptechbd/syndic/issues/107)).
 - **A big phone folder showed only part of its files** in File Explorer (a
   camera folder of thousands of photos, say). Folders now come in pages, so
   every file shows, and listing one no longer holds up the connection.
@@ -250,54 +250,54 @@ has a Stop button. Choosing another
   Elevated, the PC's keys reach the phone through a virtual keyboard that
   stayed connected, so Android hid the on-screen keyboard in every app. It
   now goes away 10 seconds after the last key from the PC
-  ([#93](https://github.com/codewithriyad/syndic/issues/93)).
+  ([#93](https://github.com/swaptechbd/syndic/issues/93)).
 - **Renaming the phone reached the PC only after the app restarted.** It
-  now shows on the PC right away ([#87](https://github.com/codewithriyad/syndic/issues/87)).
+  now shows on the PC right away ([#87](https://github.com/swaptechbd/syndic/issues/87)).
 - **The phone's folder in File Explorer said the network was unavailable**
   when the phone had turned it away. It now says access is denied, and a
-  notification on the PC says what to turn on ([#88](https://github.com/codewithriyad/syndic/issues/88)).
+  notification on the PC says what to turn on ([#88](https://github.com/swaptechbd/syndic/issues/88)).
 - **The phone rang twice during a call** while Phone as speaker was on:
   the PC's ringtone was played on the phone as well.
 - **Syndic never appeared in the Windows Share sheet,** even with
   Developer Mode on, because its package didn't register. It does now,
   and if Windows refuses it, `sparse-package.log` in the install folder
-  says why ([#84](https://github.com/codewithriyad/syndic/issues/84)).
+  says why ([#84](https://github.com/swaptechbd/syndic/issues/84)).
 - **The Calls page showed "PC call audio connected"** on Windows, sometimes
   with a headset's name. Windows doesn't let apps carry a phone call's
   audio, so the panel is gone there; call audio stays on the phone
-  ([#86](https://github.com/codewithriyad/syndic/issues/86)).
+  ([#86](https://github.com/swaptechbd/syndic/issues/86)).
 - **A Phone Status widget was listed for the Widgets board** but never
   showed anything. It's removed until a working one is built
-  ([#85](https://github.com/codewithriyad/syndic/issues/85)).
+  ([#85](https://github.com/swaptechbd/syndic/issues/85)).
 - **Find my phone could ring too quietly to hear** when the alarm volume
   was low. It now rings at full alarm volume and puts your volume back
   afterwards, even if the app is closed mid-ring. Do Not Disturb still
   decides whether it sounds. By [@alexfoxtm](https://github.com/alexfoxtm)
-  ([#56](https://github.com/codewithriyad/syndic/issues/56),
-  [#58](https://github.com/codewithriyad/syndic/pull/58)).
+  ([#56](https://github.com/swaptechbd/syndic/issues/56),
+  [#58](https://github.com/swaptechbd/syndic/pull/58)).
 - **Call controls on the PC went to the wrong call** when a second call
   came in during one: hanging up or holding from the PC acted on the
   waiting call. They now stay on the call in progress. By
   [@alexfoxtm](https://github.com/alexfoxtm)
-  ([#59](https://github.com/codewithriyad/syndic/pull/59)).
+  ([#59](https://github.com/swaptechbd/syndic/pull/59)).
 - **A resumed transfer showed as paused** on the sending side until the
   other device answered.
 - **Wake when PC is nearby** never found the PC: the Windows app didn't
   start its Bluetooth beacon, and the phone looked for the wrong bytes in
   it. Both are fixed, and the Linux app broadcasts the beacon too
-  ([#47](https://github.com/codewithriyad/syndic/issues/47)).
+  ([#47](https://github.com/swaptechbd/syndic/issues/47)).
 - **Typing on the PC from the phone lost letters** when voice typing
   rewrote what it had typed: the PC turned away the burst of backspaces
   as too fast. The PC now takes typing at full speed, and the phone
   resends anything an older PC turns away
-  ([#52](https://github.com/codewithriyad/syndic/issues/52)).
+  ([#52](https://github.com/swaptechbd/syndic/issues/52)).
 - **Phone as webcam never showed up in other apps.** Windows couldn't
   start Syndic's camera, though Settings said it was ready. It now
   appears as **Syndic Webcam** in Zoom, Teams, OBS, the Camera app
   and others. Frames also stay on the graphics card on the way, and the
   phone sends H.265 when the PC can decode it, with H.264 otherwise.
   Thanks to [@AS8148](https://github.com/AS8148)
-  ([#51](https://github.com/codewithriyad/syndic/pull/51)).
+  ([#51](https://github.com/swaptechbd/syndic/pull/51)).
 - **A file being sent from the PC showed up twice on Home**, once under
   Waiting to send with a bar that kept flickering, and again under
   Transfers. Each file now has one row with one smooth bar that shows
@@ -306,23 +306,23 @@ has a Stop button. Choosing another
   cloned app), only one of them could connect over USB, and the PC kept
   offering to pair the other. Each profile now connects over USB, and the
   phone's name says which one it is, such as "Pixel 9a (Work)"
-  ([#25](https://github.com/codewithriyad/syndic/issues/25)).
+  ([#25](https://github.com/swaptechbd/syndic/issues/25)).
 - Plugging the phone in while it's connected over Wi-Fi moves the
   connection to USB sooner, and reconnecting after the phone restarts no
   longer tries a stale USB address first. PC audio sent to the phone
   drops a moment of sound under load rather than holding up everything
   else. Thanks to Jochen Kirstätter
-  ([#23](https://github.com/codewithriyad/syndic/pull/23)).
+  ([#23](https://github.com/swaptechbd/syndic/pull/23)).
 - Copying text on the phone that also carried a link to a file sent the
   wrong thing to the PC, or treated it as an image. The text now comes
   through as text, and files that aren't images aren't sent as images.
   Thanks to Jochen Kirstätter
-  ([#27](https://github.com/codewithriyad/syndic/issues/27)).
+  ([#27](https://github.com/swaptechbd/syndic/issues/27)).
 - The Timeline showed thumbnails only for photos saved from the phone,
   and some of those came out empty. Images you send or receive now get
   one too, files without one get an icon for their type, and Copy works
   for them. Thanks to Jochen Kirstätter
-  ([#28](https://github.com/codewithriyad/syndic/issues/28)).
+  ([#28](https://github.com/swaptechbd/syndic/issues/28)).
 - Turning on LocalSend closed the Windows app.
 - Play on phone froze on the phone when the player's window was
   minimized, and showed the whole screen when it couldn't find the
@@ -342,8 +342,8 @@ has a Stop button. Choosing another
 - The PC's log filled with network adapter warnings and kept only a few
   hours.
 - From an audit by [@kunal4060](https://github.com/kunal4060)
-  ([#72](https://github.com/codewithriyad/syndic/pull/72) to
-  [#79](https://github.com/codewithriyad/syndic/pull/79)):
+  ([#72](https://github.com/swaptechbd/syndic/pull/72) to
+  [#79](https://github.com/swaptechbd/syndic/pull/79)):
   - **Text typed in one conversation could be sent in another**: the
     message box kept it when you switched. Each conversation now keeps its
     own draft.
@@ -390,10 +390,10 @@ and the fixes for what people ran into in the first days after launch.
 
 | Download | For | Needs |
 |---|---|---|
-| [Syndic-0.1.4-x64-setup.exe](https://github.com/codewithriyad/syndic/releases/download/v0.1.4/Syndic-0.1.4-x64-setup.exe) | Windows | Windows 11, 64-bit (Windows 10 works, without Phone as webcam) |
-| [Syndic-0.1.4-android.apk](https://github.com/codewithriyad/syndic/releases/download/v0.1.4/Syndic-0.1.4-android.apk) | Android | Android 8.0 or newer |
+| [Syndic-0.1.4-x64-setup.exe](https://github.com/swaptechbd/syndic/releases/download/v0.1.4/Syndic-0.1.4-x64-setup.exe) | Windows | Windows 11, 64-bit (Windows 10 works, without Phone as webcam) |
+| [Syndic-0.1.4-android.apk](https://github.com/swaptechbd/syndic/releases/download/v0.1.4/Syndic-0.1.4-android.apk) | Android | Android 8.0 or newer |
 
-Both are listed with their SHA-256 hashes in [SHA256SUMS.txt](https://github.com/codewithriyad/syndic/releases/download/v0.1.4/SHA256SUMS.txt).
+Both are listed with their SHA-256 hashes in [SHA256SUMS.txt](https://github.com/swaptechbd/syndic/releases/download/v0.1.4/SHA256SUMS.txt).
 Installed copies update themselves.
 
 ### New
@@ -406,7 +406,7 @@ Installed copies update themselves.
   they open.
 - **Simplified Chinese** for the Android app, by
   [@zzz1465720680](https://github.com/zzz1465720680)
-  ([#13](https://github.com/codewithriyad/syndic/pull/13)). It follows the
+  ([#13](https://github.com/swaptechbd/syndic/pull/13)). It follows the
   phone's language.
 - **Turn the phone's screen off from an app window**, as screen mirroring
   could: the phone stays awake with its screen dark, and the apps keep
@@ -420,7 +420,7 @@ Installed copies update themselves.
   troubleshooting explain what to do when Play Protect blocks the APK with
   no **Install anyway** button, as it now does in India and many other
   countries, by [@eren-998](https://github.com/eren-998)
-  ([#11](https://github.com/codewithriyad/syndic/pull/11)). The README points
+  ([#11](https://github.com/swaptechbd/syndic/pull/11)). The README points
   there from the downloads.
 
 ### Changed
@@ -466,7 +466,7 @@ Installed copies update themselves.
   frame in about 47 ms, over the 33 ms a frame has at 30 fps, so frames were
   dropped. It now decodes on the GPU when there is one and converts on several
   cores, about 19 ms a frame
-  ([#6](https://github.com/codewithriyad/syndic/issues/6)).
+  ([#6](https://github.com/swaptechbd/syndic/issues/6)).
 - **Webcam resolution.** The resolution buttons on the PC and the phone
   follow what's actually streaming, whichever side changed it; held upright,
   the phone's showed none selected. 4K is offered only when the camera in
@@ -503,7 +503,7 @@ Installed copies update themselves.
   force stop it, or when Phone as webcam's preview comes back (the same fix
   covers the QR scanner and Continuity Camera).
 - Android: changing the theme in Settings no longer jumps back to Home
-  ([#8](https://github.com/codewithriyad/syndic/issues/8)).
+  ([#8](https://github.com/swaptechbd/syndic/issues/8)).
 - Android: on Hive, the category chips at the top of Settings and the
   Home/Settings bar are solid, so the honeycomb and the list no longer show
   through them.
@@ -517,8 +517,8 @@ Installed copies update themselves.
 
 To [@zzz1465720680](https://github.com/zzz1465720680) for the Simplified
 Chinese translation and the reports in
-[#6](https://github.com/codewithriyad/syndic/issues/6) and
-[#8](https://github.com/codewithriyad/syndic/issues/8),
+[#6](https://github.com/swaptechbd/syndic/issues/6) and
+[#8](https://github.com/swaptechbd/syndic/issues/8),
 [@eren-998](https://github.com/eren-998) for the Play Protect guide,
 [@jochenkirstaetter](https://github.com/jochenkirstaetter) for testing on a
 Pixel and the Linux port in progress, and everyone who reported problems on
@@ -533,10 +533,10 @@ slow or unsteady connections and show how far they are.
 
 | Download | For | Needs |
 |---|---|---|
-| [Syndic-0.1.3-x64-setup.exe](https://github.com/codewithriyad/syndic/releases/download/v0.1.3/Syndic-0.1.3-x64-setup.exe) | Windows | Windows 11, 64-bit |
-| [Syndic-0.1.3-android.apk](https://github.com/codewithriyad/syndic/releases/download/v0.1.3/Syndic-0.1.3-android.apk) | Android | Android 8.0 or newer |
+| [Syndic-0.1.3-x64-setup.exe](https://github.com/swaptechbd/syndic/releases/download/v0.1.3/Syndic-0.1.3-x64-setup.exe) | Windows | Windows 11, 64-bit |
+| [Syndic-0.1.3-android.apk](https://github.com/swaptechbd/syndic/releases/download/v0.1.3/Syndic-0.1.3-android.apk) | Android | Android 8.0 or newer |
 
-Both are listed with their SHA-256 hashes in [SHA256SUMS.txt](https://github.com/codewithriyad/syndic/releases/download/v0.1.3/SHA256SUMS.txt).
+Both are listed with their SHA-256 hashes in [SHA256SUMS.txt](https://github.com/swaptechbd/syndic/releases/download/v0.1.3/SHA256SUMS.txt).
 Installed copies update themselves. If **Update** in 0.1.2 or earlier closes
 Syndic and nothing happens, install this version from the link above
 once; updates after it work from the app.
@@ -589,10 +589,10 @@ an update or a restart.
 
 | Download | For | Needs |
 |---|---|---|
-| [Syndic-0.1.2-x64-setup.exe](https://github.com/codewithriyad/syndic/releases/download/v0.1.2/Syndic-0.1.2-x64-setup.exe) | Windows | Windows 11, 64-bit |
-| [Syndic-0.1.2-android.apk](https://github.com/codewithriyad/syndic/releases/download/v0.1.2/Syndic-0.1.2-android.apk) | Android | Android 8.0 or newer |
+| [Syndic-0.1.2-x64-setup.exe](https://github.com/swaptechbd/syndic/releases/download/v0.1.2/Syndic-0.1.2-x64-setup.exe) | Windows | Windows 11, 64-bit |
+| [Syndic-0.1.2-android.apk](https://github.com/swaptechbd/syndic/releases/download/v0.1.2/Syndic-0.1.2-android.apk) | Android | Android 8.0 or newer |
 
-Both are listed with their SHA-256 hashes in [SHA256SUMS.txt](https://github.com/codewithriyad/syndic/releases/download/v0.1.2/SHA256SUMS.txt).
+Both are listed with their SHA-256 hashes in [SHA256SUMS.txt](https://github.com/swaptechbd/syndic/releases/download/v0.1.2/SHA256SUMS.txt).
 Installed copies update themselves.
 
 ### Fixed
@@ -629,10 +629,10 @@ back permissions, and Graphite as the phone's default look.
 
 | Download | For | Needs |
 |---|---|---|
-| [Syndic-0.1.1-x64-setup.exe](https://github.com/codewithriyad/syndic/releases/download/v0.1.1/Syndic-0.1.1-x64-setup.exe) | Windows | Windows 11, 64-bit |
-| [Syndic-0.1.1-android.apk](https://github.com/codewithriyad/syndic/releases/download/v0.1.1/Syndic-0.1.1-android.apk) | Android | Android 8.0 or newer |
+| [Syndic-0.1.1-x64-setup.exe](https://github.com/swaptechbd/syndic/releases/download/v0.1.1/Syndic-0.1.1-x64-setup.exe) | Windows | Windows 11, 64-bit |
+| [Syndic-0.1.1-android.apk](https://github.com/swaptechbd/syndic/releases/download/v0.1.1/Syndic-0.1.1-android.apk) | Android | Android 8.0 or newer |
 
-Both are listed with their SHA-256 hashes in [SHA256SUMS.txt](https://github.com/codewithriyad/syndic/releases/download/v0.1.1/SHA256SUMS.txt).
+Both are listed with their SHA-256 hashes in [SHA256SUMS.txt](https://github.com/swaptechbd/syndic/releases/download/v0.1.1/SHA256SUMS.txt).
 Installed copies update themselves.
 
 ### Changed
@@ -676,10 +676,10 @@ encrypted, with no account and no cloud service.
 
 | Download | For | Needs |
 |---|---|---|
-| [Syndic-0.1.0-x64-setup.exe](https://github.com/codewithriyad/syndic/releases/download/v0.1.0/Syndic-0.1.0-x64-setup.exe) | Windows | Windows 11, 64-bit |
-| [Syndic-0.1.0-android.apk](https://github.com/codewithriyad/syndic/releases/download/v0.1.0/Syndic-0.1.0-android.apk) | Android | Android 8.0 or newer |
+| [Syndic-0.1.0-x64-setup.exe](https://github.com/swaptechbd/syndic/releases/download/v0.1.0/Syndic-0.1.0-x64-setup.exe) | Windows | Windows 11, 64-bit |
+| [Syndic-0.1.0-android.apk](https://github.com/swaptechbd/syndic/releases/download/v0.1.0/Syndic-0.1.0-android.apk) | Android | Android 8.0 or newer |
 
-Both are listed with their SHA-256 hashes in [SHA256SUMS.txt](https://github.com/codewithriyad/syndic/releases/download/v0.1.0/SHA256SUMS.txt).
+Both are listed with their SHA-256 hashes in [SHA256SUMS.txt](https://github.com/swaptechbd/syndic/releases/download/v0.1.0/SHA256SUMS.txt).
 
 The Android app is signed with the project's release key. The Windows
 installer isn't code-signed yet, so SmartScreen asks once: choose **More
@@ -901,4 +901,4 @@ testing. It builds on Windows and Linux.
 - Windows adds its own copy button to some code notifications, so a popup can
   show two.
 
-See [Known limitations](https://github.com/codewithriyad/syndic/blob/main/docs/guide/known-limitations.md) for the details.
+See [Known limitations](https://github.com/swaptechbd/syndic/blob/main/docs/guide/known-limitations.md) for the details.

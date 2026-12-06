@@ -75,7 +75,7 @@ These come from the plan and will grow into a full style guide:
 ## Questions and ideas
 
 Questions, ideas that need talking through, and "how do I…" belong in
-[Discussions](https://github.com/codewithriyad/syndic/discussions), not issues.
+[Discussions](https://github.com/swaptechbd/syndic/discussions), not issues.
 
 ## Reporting bugs
 

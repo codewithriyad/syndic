@@ -14,8 +14,8 @@ Syndic connects your phone and desktop seamlessly. I build cool stuff
 in the open on [𝕏 @thisisriyad688007_](https://x.com/thisisriyad688007_), so come see what's next.
 Feedback, bugs or ideas? DM me directly.
 
-[![Latest release](https://img.shields.io/github/v/release/codewithriyad/syndic?label=download)](https://github.com/codewithriyad/syndic/releases/latest)
-[![CI](https://github.com/codewithriyad/syndic/actions/workflows/ci.yml/badge.svg)](https://github.com/codewithriyad/syndic/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/swaptechbd/syndic?label=download)](https://github.com/swaptechbd/syndic/releases/latest)
+[![CI](https://github.com/swaptechbd/syndic/actions/workflows/ci.yml/badge.svg)](https://github.com/swaptechbd/syndic/actions/workflows/ci.yml)
 [![Apps: GPL-3.0-or-later](https://img.shields.io/badge/apps-GPL--3.0--or--later-blue)](LICENSE)
 [![Core: MPL-2.0](https://img.shields.io/badge/core-MPL--2.0-blue)](LICENSE)
 
@@ -38,11 +38,11 @@ of new features I wanted that I think you'll enjoy having too.
 
 | | Download | Needs |
 |---|---|---|
-| **Windows (x64)** | [Installer (.exe)](https://github.com/codewithriyad/syndic/releases/download/v0.1.7/Syndic-0.1.7-x64-setup.exe) | Windows 10 (2004+) or 11, 64-bit Intel or AMD (Phone as webcam needs Windows 11) |
-| **Windows (ARM64)** | [Installer (.exe)](https://github.com/codewithriyad/syndic/releases/download/v0.1.7/Syndic-0.1.7-arm64-setup.exe) | Windows 11 on ARM (Snapdragon) |
-| **Linux (x86_64)** | [One command](#on-linux), or a [.deb](https://github.com/codewithriyad/syndic/releases/download/v0.1.7/syndic_0.1.7_amd64.deb), [.rpm](https://github.com/codewithriyad/syndic/releases/download/v0.1.7/syndic-0.1.7-1.x86_64.rpm), [AppImage](https://github.com/codewithriyad/syndic/releases/download/v0.1.7/Syndic-0.1.7-x86_64.AppImage) or [.tar.gz](https://github.com/codewithriyad/syndic/releases/download/v0.1.7/Syndic-0.1.7-linux-x86_64.tar.gz) | Ubuntu 24.04 or newer, Debian 13, Fedora 40 or newer, 64-bit Intel or AMD |
-| **macOS** | [App (.dmg)](https://github.com/codewithriyad/syndic/releases/download/v0.1.7/Syndic-0.1.7-macos.dmg) | macOS 14 or newer (Preview) |
-| **Android** | [App (.apk)](https://github.com/codewithriyad/syndic/releases/download/v0.1.7/Syndic-0.1.7-android.apk) | Android 8.0 or newer |
+| **Windows (x64)** | [Installer (.exe)](https://github.com/swaptechbd/syndic/releases/download/v0.1.8/Syndic-0.1.8-x64-setup.exe) | Windows 10 (2004+) or 11, 64-bit Intel or AMD (Phone as webcam needs Windows 11) |
+| **Windows (ARM64)** | [Installer (.exe)](https://github.com/swaptechbd/syndic/releases/download/v0.1.8/Syndic-0.1.8-arm64-setup.exe) | Windows 11 on ARM (Snapdragon) |
+| **Linux (x86_64)** | [One command](#on-linux), or a [.deb](https://github.com/swaptechbd/syndic/releases/download/v0.1.8/syndic_0.1.8_amd64.deb), [.rpm](https://github.com/swaptechbd/syndic/releases/download/v0.1.8/syndic-0.1.8-1.x86_64.rpm), [AppImage](https://github.com/swaptechbd/syndic/releases/download/v0.1.8/Syndic-0.1.8-x86_64.AppImage) or [.tar.gz](https://github.com/swaptechbd/syndic/releases/download/v0.1.8/Syndic-0.1.8-linux-x86_64.tar.gz) | Ubuntu 24.04 or newer, Debian 13, Fedora 40 or newer, 64-bit Intel or AMD |
+| **macOS** | [App (.dmg)](https://github.com/swaptechbd/syndic/releases/download/v0.1.8/Syndic-0.1.8-macos.dmg) | macOS 14 or newer (Preview) |
+| **Android** | [App (.apk)](https://github.com/swaptechbd/syndic/releases/download/v0.1.8/Syndic-0.1.8-android.apk) | Android 8.0 or newer |
 
 The apps update themselves from GitHub Releases and check every download
 against its SHA-256 sums.
@@ -53,7 +53,7 @@ One command installs Syndic with everything it needs, and shows each
 step as it goes:
 
 ```bash
-curl -fsSL https://github.com/codewithriyad/syndic/releases/latest/download/install.sh | sh
+curl -fsSL https://github.com/swaptechbd/syndic/releases/latest/download/install.sh | sh
 ```
 
 It picks the package for your system (.deb with apt, .rpm with dnf or zypper,
@@ -304,7 +304,7 @@ Releases are built by CI from a `v*` tag; see
 ## Questions and ideas
 
 Ask questions, share ideas and show your setup in
-[Discussions](https://github.com/codewithriyad/syndic/discussions). Issues are for
+[Discussions](https://github.com/swaptechbd/syndic/discussions). Issues are for
 bugs and agreed feature work.
 
 ## Contributing

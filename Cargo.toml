@@ -13,11 +13,11 @@ members = [
 ]
 
 [workspace.package]
-version = "0.1.7"
+version = "0.1.8"
 edition = "2024"
 rust-version = "1.97"
 authors = ["The Syndic contributors"]
-repository = "https://github.com/codewithriyad/syndic"
+repository = "https://github.com/swaptechbd/syndic"
 
 # Each release's name, from a bee's life (0.1 Pollen, …); the release
 # workflow puts it in the release's title.
