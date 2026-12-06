@@ -979,7 +979,7 @@ FocusScope {
                                             variant: "tonal"
                                             size: "sm"
                                             Accessible.name: "Open Android release page in browser"
-                                            onClicked: Qt.openUrlExternally("https://github.com/codewithriyad/syndic/releases/latest")
+                                            onClicked: Qt.openUrlExternally("https://github.com/swaptechbd/syndic/releases/latest")
                                         }
 
                                         Button {
@@ -991,7 +991,7 @@ FocusScope {
                                             size: "sm"
                                             Accessible.name: "Copy Android release URL"
                                             onClicked: {
-                                                AppController.copyText("https://github.com/codewithriyad/syndic/releases/latest")
+                                                AppController.copyText("https://github.com/swaptechbd/syndic/releases/latest")
                                                 copied = true
                                                 resetCopyUrlTimer.restart()
                                             }

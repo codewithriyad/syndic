@@ -511,7 +511,7 @@ NativeWindow {
                 font.pixelSize: 13
                 font.underline: true
                 color: window.honey
-                text: "github.com/codewithriyad/syndic/releases/latest"
+                text: "github.com/swaptechbd/syndic/releases/latest"
                 Accessible.role: Accessible.Link
                 Accessible.name: qsTr("Open the Android app download page")
                 Accessible.onPressAction: Setup.openAndroidPage()
@@ -607,7 +607,7 @@ NativeWindow {
                             anchors.fill: parent
                             anchors.margins: -6
                             cursorShape: Qt.PointingHandCursor
-                            onClicked: Qt.openUrlExternally("https://github.com/codewithriyad/syndic/blob/main/docs/guide/privacy-and-security.md")
+                            onClicked: Qt.openUrlExternally("https://github.com/swaptechbd/syndic/blob/main/docs/guide/privacy-and-security.md")
                         }
                     }
                 }

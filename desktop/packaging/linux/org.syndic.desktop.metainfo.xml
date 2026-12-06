@@ -21,8 +21,8 @@
     </ul>
   </description>
   <launchable type="desktop-id">syndic.desktop</launchable>
-  <url type="homepage">https://github.com/codewithriyad/syndic</url>
-  <url type="bugtracker">https://github.com/codewithriyad/syndic/issues</url>
+  <url type="homepage">https://github.com/swaptechbd/syndic</url>
+  <url type="bugtracker">https://github.com/swaptechbd/syndic/issues</url>
   <provides>
     <binary>syndic-desktop</binary>
     <mediatype>x-scheme-handler/syndic</mediatype>
